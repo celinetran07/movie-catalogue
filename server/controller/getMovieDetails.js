@@ -19,12 +19,17 @@ const jsonData = {
     }
 }
 
-async function getAllDetails(movieTitle){
+async function getMovieDetails(req, res, movieTitle){
     try {
-        
+        res.status(200).json(jsonData);
     }
     catch(err){
         console.log(err);
         res.sendStatus(404);
     }
 }
+
+
+module.exports = {
+    getMovieDetails,
+};
