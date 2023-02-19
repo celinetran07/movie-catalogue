@@ -14,7 +14,7 @@ function MovieCard(){
         <div className="MovieCard">
             <div className="MovieImage" ref={dropdownRef}>
                 <img src={movie.Poster !== 'N/A'} alt={movie.Title} onMouseOver={() => setMovieDropDown(true)} />
-                {isMovieDropDown && <Details />}
+                {isMovieDropDown && <DetailsHover />}
             </div>
             <div className="MovieTitle">
                 <p> {movie.title}</p>
