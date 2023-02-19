@@ -1,27 +1,33 @@
 // This will be a function to get the movie details from the database
 // For now, I will be reading a hardcoded json that mocks the db for testing purposes.
 const jsonData = {
-    "01": {
-        "Title": "Spider-Man: No Way Home",
-        "Release_Date": "2021-12-15",
-        "Overview": "Peter Parker is unmasked and no longer able to separate his normal life from the high-stakes of bein...",
-        "Vote_Average": 8.3,
-        "Original_Language": "en",
-        "Genre" : "Action, Adventure, Science Fiction"
-    },
-    "02": {
-        "Title": "The Batman",
-        "Release_Date": "2022-03-01",
-        "Overview": "In his second year of fighting crime, Batman uncovers corruption in Gotham City that connects to his...",
-        "Vote_Average": 8.1,
-        "Original_Language": "en",
-        "Genre" : "Crime, Mystery, Thriller"
-    }
+    "movies": [
+        {
+            "Title": "Spider-Man: No Way Home",
+            "Release_Date": "2021-12-15",
+            "Overview": "Peter Parker is unmasked and no longer able to separate his normal life from the high-stakes of bein...",
+            "Vote_Average": 8.3,
+            "Original_Language": "en",
+            "Genre" : "Action, Adventure, Science Fiction"
+        },
+        {
+            "Title": "The Batman",
+            "Release_Date": "2022-03-01",
+            "Overview": "In his second year of fighting crime, Batman uncovers corruption in Gotham City that connects to his...",
+            "Vote_Average": 8.1,
+            "Original_Language": "en",
+            "Genre" : "Crime, Mystery, Thriller"
+        }
+    ]
 }
 
 async function getMovieDetails(req, res, movieTitle){
     try {
-        res.status(200).json(jsonData);
+        for (let movie in jsonData.movies){
+            if (jsonData.movies[movie].Title == movieTitle){
+                res.status(200).json(jsonData.movies[movie]);
+            }
+        }
     }
     catch(err){
         console.log(err);
@@ -33,3 +39,4 @@ async function getMovieDetails(req, res, movieTitle){
 module.exports = {
     getMovieDetails,
 };
+

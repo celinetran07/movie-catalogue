@@ -9,6 +9,6 @@ app.get("/", (req, res) => {
     res.send("Hello World!");
 });
 
-app.get('/details', (req, res) => movieDetails.getMovieDetails(req, res, "no"));
+app.get("/details/:title", (req, res) => movieDetails.getMovieDetails(req, res, req.params.title));
 
 module.exports = app;
