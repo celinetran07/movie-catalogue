@@ -17,14 +17,6 @@ const jsonData = {
             "Vote_Average": 8.1,
             "Original_Language": "en",
             "Genre" : "Crime, Mystery, Thriller"
-        },
-        {
-            "Title": "The Batman",
-            "Release_Date": "2022-03-01",
-            "Overview": "In his second year of fighting crime, Batman uncovers corruption in Gotham City that connects to his...",
-            "Vote_Average": 8.1,
-            "Original_Language": "en",
-            "Genre" : "Crime, Mystery, Thriller"
         }
     ]
 }
@@ -34,7 +26,7 @@ async function getMovieByKeyword(req, res, movieTitle){
     try {
         let response = new Array();
         for (let movie in jsonData.movies){
-            if (jsonData.movies[movie].Title.includes(movieTitle)){
+            if (jsonData.movies[movie].Title.toLowerCase().includes(movieTitle.toLowerCase())){
                 response.push(jsonData.movies[movie]);
             }
         }
