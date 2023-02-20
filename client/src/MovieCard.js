@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef } from React;
 import { HoverOver } from './HoverOver';
 
-function MovieCard(){
-    const [movie, setMovie] = useState();
+function MovieCard({movie}){
     const dropdownRef = useRef(null);
     const [isMovieDropDown, setMovieDropDown] = useState(false);
     const closeHoverMenu = () => {
@@ -14,7 +13,7 @@ function MovieCard(){
         <div className="MovieCard">
             <div className="MovieImage" ref={dropdownRef}>
                 <img src={movie.Poster !== 'N/A'} alt={movie.Title} onMouseOver={() => setMovieDropDown(true)} />
-                {isMovieDropDown && <DetailsHover />}
+                {isMovieDropDown && <DetailsHover movie={movie}/>}
             </div>
             <div className="MovieTitle">
                 <p> {movie.title}</p>
