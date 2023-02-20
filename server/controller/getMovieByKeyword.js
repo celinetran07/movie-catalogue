@@ -17,6 +17,14 @@ const jsonData = {
             "Vote_Average": 8.1,
             "Original_Language": "en",
             "Genre" : "Crime, Mystery, Thriller"
+        },
+        {
+            "Title": "The Batman",
+            "Release_Date": "2022-03-01",
+            "Overview": "In his second year of fighting crime, Batman uncovers corruption in Gotham City that connects to his...",
+            "Vote_Average": 8.1,
+            "Original_Language": "en",
+            "Genre" : "Crime, Mystery, Thriller"
         }
     ]
 }
@@ -24,11 +32,13 @@ const jsonData = {
 // This function checks if the titles of movies from db include the title entered by the user 
 async function getMovieByKeyword(req, res, movieTitle){
     try {
+        let response = new Array();
         for (let movie in jsonData.movies){
             if (jsonData.movies[movie].Title.includes(movieTitle)){
-                res.status(200).json(jsonData.movies[movie]);
+                response.push(jsonData.movies[movie]);
             }
         }
+        res.status(200).json(response);
     }
     catch(err){
         console.log(err);
