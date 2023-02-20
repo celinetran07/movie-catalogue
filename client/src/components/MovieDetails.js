@@ -2,10 +2,12 @@ import {useState, useEffect} from "react";
 
 function MovieDetails(props) {
   const [movieDetails, setMovieDetails] = useState([]);
+  // The title of the clicked movie will be passed through props 
+  const movieTitle = "The Batman";
 
   useEffect(() => {data()}, []);
   const data = async() => {
-    const response = await fetch("http://localhost:8080/details/The%20Batman");
+    const response = await fetch("http://localhost:8080/details/"+movieTitle);
     setMovieDetails(await response.json());
   };
   
