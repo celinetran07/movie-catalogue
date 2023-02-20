@@ -2,33 +2,65 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import './App.css'
 
+import { GoogleLogin } from '@react-oauth/google';
+
+
 function App() {
-  const [count, setCount] = useState(0)
+  
+const [username, setUserName] = useState("");
 
   return (
     <div className="App">
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src="/vite.svg" className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://reactjs.org" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+         <h2>Welcome {username ? username : "Anonymous"}</h2>
+       {!username && <GoogleLogin
+        onSuccess={handleLogin}
+        onError={handleError}
+         /> }
+        {username && <button onClick={handleLogout}>Logout</button> } 
+        <button onClick={protectedRoute}>Test protected</button>
+
+        <h2> Hello </h2>
+
     </div>
-  )
+    
+  );
 }
+
+const handleLogin = async googleData => {
+  const res = await fetch("/auth", {
+      method: "POST",
+      body: JSON.stringify({
+      token: googleData.credential
+    }),
+    headers: {
+      "Content-Type": "application/json"
+    }
+  })
+  const data = await res.json()
+  setUserName(data.user.name);
+  // we will come back to this, since our server will be replying with our info
+}
+
+  const handleError = error => {
+    console.log(error)
+  }
+
+  const handleLogout = async () => {
+    await fetch("/logout");
+    setUserName("");
+  }
+
+  const protectedRoute = async () => {
+    const response = await fetch("/protected");
+    if (response.status === 200) {
+      alert("You are authorized to see this!");
+    } else if (response.status === 401)  {
+      alert("You are not authorized to see this!");
+    } else {
+      alert("Something went wrong!");
+    }
+  }
+
+
 
 export default App
