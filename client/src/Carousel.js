@@ -1,14 +1,8 @@
 import { useState, useEffect } from 'react';
 import MovieCard from './MovieCard';
 
-function Carousel() {
-    const [movies, setMovies] = useState([]);
-    const fetchData = async () => {
-        const response = await fetch();
-        const data = await response.json();
-
-        setMovies = (data.Search);
-    }
+function Carousel(props) {
+    const {movies} = props;
     const [currentIndex, setCurrentIndex] = useState(0);
     const [length, setLength] = useState(movies.length);
     useEffect(() => {
