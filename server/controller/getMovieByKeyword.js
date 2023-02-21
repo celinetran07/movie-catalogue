@@ -23,14 +23,15 @@ const jsonData = {
 // This function checks if the titles of movies from db include the title entered by the user 
 async function getMovieByKeyword(req, res, movieTitle) {
     try {
+        let response = new Array();
         for (let movie in jsonData.movies) {
-            if (jsonData.movies[movie].Title.includes(movieTitle)) {
-                res.status(200).json(jsonData.movies[movie]);
-                console.log("found movie")
+            if (jsonData.movies[movie].Title.toLowerCase().includes(movieTitle.toLowerCase())) {
+                response.push(jsonData.movies[movie]);
             }
         }
+        res.status(200).json(response);
     } catch (err) {
-        console.log("movie not found:" + err);
+        console.log(err);
         res.sendStatus(404);
     }
 }
