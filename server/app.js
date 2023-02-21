@@ -32,7 +32,6 @@
 
  app.get("/search/:title", (req, res) => {
      getMovieByKeyword.getMovieByKeyword(req, res, req.params.title)
-     console.log("dddd" + req.params.title)
  });
 
  module.exports = app;
