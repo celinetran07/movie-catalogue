@@ -5,20 +5,22 @@ function SearchMovie() {
   const [input, setInput] = useState({
     movie: ""
   });
-	const [output, setOutput] = useState([])
+	const [output, setOutput] = useState([]);
 
+	
   
-  async function handleClick(event) {
-    event.preventDefault();
-	  console.log(input.movie);
+	async function handleClick(event) {
+		event.preventDefault();
 
-	  const url = new URL("http://localhost:8081/");
-	  let response = await fetch(url);
-	  let data = await response.json();
-	  setOutput(data);
-
-	  console.log("wat: "+ Object.values(data[1]));
-  }
+		const fetchMovie = fetch(`http://localhost:8081/search/${input.movie}`);
+		console.log(`http://localhost:8081/search/${input.movie}`)
+		fetchMovie.then(response => {
+			return response.json();
+		}).then(data => {
+			setOutput(data);
+			console.log("data: " + data)
+			console.log("what is this" + output)});
+		}
 
 	function handleChange(event) {
     const { name, value } = event.target;
@@ -45,15 +47,13 @@ function SearchMovie() {
 			  <button className="search_button" onClick={handleClick}>
 			  <FontAwesomeIcon icon={faMagnifyingGlass}/>
 			  </button>
-			  {Object.values(output[0]).map((value, index) => {
-        return (
-          <div key={index}>
-            <h2>{value}</h2>
-
-            <hr />
-          </div>
-        );
-      })} 
+			  { 
+    Object.keys(output).map((title, i) => (
+        <li className="travelcompany-input" key={i}>
+            <span className="input-label">{ title[i] }</span>
+        </li>
+    ))
+}  
       </form>
     </div>
   );

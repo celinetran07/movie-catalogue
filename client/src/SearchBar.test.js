@@ -1,0 +1,1 @@
+import { SearchMovie } from './SearchBar';
