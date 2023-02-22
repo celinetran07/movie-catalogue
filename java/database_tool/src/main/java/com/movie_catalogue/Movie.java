@@ -11,21 +11,24 @@ public class Movie {
     public String overview;
     public double vote_average;
     public String[] genre;
+    public String imageUrl;
 
-    public Movie(String title, Date release_date, String overview, double vote_average, String[] genre) {
+    public Movie(String title, Date release_date, String overview, double vote_average, String[] genre, String imageUrl) {
         this.title = title;
         this.release_date = release_date;
         this.overview = overview;
         this.vote_average = vote_average;
         this.genre = genre;
+        this.imageUrl = imageUrl;
     }
 
-    public Movie(String title, String release_date, String overview, double vote_average, String genre) {
+    public Movie(String title, String release_date, String overview, double vote_average, String genre, String imageUrl) {
         this.title = title;
         this.release_date = toDate(release_date);
         this.overview = overview;
         this.vote_average = vote_average;
         this.genre = toStringArr(genre);
+        this.imageUrl = imageUrl;
     }
 
     private Date toDate(String dateStr) {
@@ -46,7 +49,8 @@ public class Movie {
             +"\nRelease Date: "+ this.release_date 
             +"\nOverview: "+ this.overview 
             +"\nVote Average: "+ this.vote_average 
-            +"\nGenre: "+ Arrays.toString(this.genre) +"\n"; 
+            +"\nGenre: "+ Arrays.toString(this.genre) 
+            +"\nImage URL: "+ this.imageUrl;
         return str;
     }
 }

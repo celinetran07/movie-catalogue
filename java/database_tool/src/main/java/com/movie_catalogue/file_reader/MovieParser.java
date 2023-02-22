@@ -12,7 +12,7 @@ public class MovieParser {
         for (String str : movieStrings) {
             String[] row = getRowValues(str);
             System.out.println(str);
-            movies.add(new Movie(row[1], row[0], row[2], Double.parseDouble(row[5]), row[7]));
+            movies.add(new Movie(row[1], row[0], row[2], Double.parseDouble(row[5]), row[7], row[8]));
         }
         return movies;
     }
