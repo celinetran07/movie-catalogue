@@ -6,7 +6,7 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 
 public class Movie {
-    String title;
+    public String title;
     public Date release_date;
     public String overview;
     public double vote_average;
