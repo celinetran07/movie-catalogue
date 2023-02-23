@@ -3,9 +3,13 @@ const session = require("express-session");
 const { OAuth2Client } = require('google-auth-library');
 const dotenv = require('dotenv');
 dotenv.config();
+
 const app = express();
 
-const users = new Array();
+
+const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+
+const users = [];
 
 
 app.post("/auth", async(req, res) => {
@@ -82,11 +86,6 @@ app.get("/logout", isAuthenticated, function(req, res, next) {
         res.sendStatus(200);
     });
 });
-
-
-
-
-
 
 app.get("/", (req, res) => {
     res.send("Hello World!");
