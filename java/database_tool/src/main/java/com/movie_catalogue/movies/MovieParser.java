@@ -1,9 +1,7 @@
-package com.movie_catalogue.file_reader;
+package com.movie_catalogue.movies;
 
 import java.util.LinkedList;
 import java.util.List;
-
-import com.movie_catalogue.Movie;
 
 public class MovieParser {
 
