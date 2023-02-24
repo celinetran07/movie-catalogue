@@ -14,6 +14,9 @@ public class Movie {
     public List<String> genre;
     public String imageUrl;
 
+    // Required for MongoDB.
+    public Movie() {}
+
     public Movie(String title, Date release_date, String overview, double vote_average, List<String> genre, String imageUrl) {
         this.title = title;
         this.release_date = release_date;
