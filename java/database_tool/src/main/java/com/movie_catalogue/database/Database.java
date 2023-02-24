@@ -58,29 +58,49 @@ public class Database {
      * @param List<Movie> movies A list of movies to insert into the database.
      */
     public void upload(List<Movie> movies) {
+        // Try resource helps with cleanup after the resource is done being used.
         try (MongoClient mongoClient = MongoClients.create(env.getAtlasUri())) {
+            // Connect to the database and collection
             MongoDatabase db = mongoClient.getDatabase(this.databaseName).withCodecRegistry(pojoCodecRegistry);
             MongoCollection<Movie> collection = db.getCollection(this.collectionName, Movie.class);
-            if (!(movies = filter(movies)).isEmpty())
-            collection.insertMany(filter(movies));
+
+            // If there are any movies to add, they will be added.
+            movies = filter(movies);
+            if (!movies.isEmpty())
+                collection.insertMany(movies);
         }
     }
 
+    /**
+     * Get all movies currently stored in the database.
+     * 
+     * @return A list made up of all movies in the database.
+     */
     public List<Movie> getMovies() {
         try (MongoClient mongoClient = MongoClients.create(env.getAtlasUri())) {
             MongoDatabase db = mongoClient.getDatabase(this.databaseName).withCodecRegistry(pojoCodecRegistry);
             MongoCollection<Movie> collection = db.getCollection(this.collectionName, Movie.class);
 
+            // Create the list that will be populated.
             List<Movie> dbMovies = new ArrayList<>();
             collection.find().into(dbMovies);
             return dbMovies;
         }
     }
 
+    /**
+     * Remove all movies that are currently in the database from the list.
+     * 
+     * @param List<Movie> movies A list of movies that needs to be filtered.
+     * @return A filtered list of movies containing only movies that are not in the database.
+     */
     private List<Movie> filter(List<Movie> movies) {
+        // Get the movies in the database.
         List<Movie> dbMovies = getMovies();
+        // Temporary list of movies that will be removed.
         List<Movie> remove = new ArrayList<Movie>();
         for (Movie movie : movies) {
+            // Check if two movies have the same poster image.
             if (dbMovies.stream().anyMatch(o -> movie.imageUrl.equals(o.imageUrl)))
                 remove.add(movie);
         }
