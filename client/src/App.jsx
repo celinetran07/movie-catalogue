@@ -1,7 +1,6 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import './App.css'
-
+import React, { useState } from 'react';
+import reactLogo from './assets/react.svg';
+import './App.css';
 import { GoogleLogin } from '@react-oauth/google';
 
 function App() {
