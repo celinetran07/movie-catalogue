@@ -32,11 +32,21 @@ public class Database {
     private String databaseName;
     private String collectionName;
 
+    /**
+     * Default constructor will use environment variables for the database.
+     */
     public Database() {
+        // Check if the environment variables exist.
+        if (env.getDbName() == null || env.getColName() == null)
+            throw new IllegalArgumentException("JAVA_DB or JAVA_COL does not exist in .env");
+        // Get and assign environment variables.
         this.databaseName = env.getDbName();
         this.collectionName = env.getColName();
     }
 
+    /**
+     * Default constructor can be overidden by providing a database name and collection name.
+     */
     public Database(String databaseName, String collectionName) {
         this.databaseName = databaseName;
         this.collectionName = collectionName;
@@ -45,6 +55,7 @@ public class Database {
     /**
      * Inserts a list of movies into the database.
      * 
+     * @param List<Movie> movies A list of movies to insert into the database.
      */
     public void upload(List<Movie> movies) {
         try (MongoClient mongoClient = MongoClients.create(env.getAtlasUri())) {

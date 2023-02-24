@@ -1,4 +1,4 @@
-package com.movie_catalogue.movies;
+package com.movie_catalogue.movie;
 
 import java.util.LinkedList;
 import java.util.List;
