@@ -4,54 +4,35 @@ import './App.css'
 
 import { GoogleLogin } from '@react-oauth/google';
 
-
 function App() {
-  
-const [username, setUserName] = useState("");
+  const [username, setUserName] = useState("");
 
-  return (
-    <div className="App">
-         <h2>Welcome {username ? username : "Anonymous"}</h2>
-       {!username && <GoogleLogin
-        onSuccess={handleLogin}
-        onError={handleError}
-         /> }
-        {username && <button onClick={handleLogout}>Logout</button> } 
-        <button onClick={protectedRoute}>Test protected</button>
-
-        <h2> Hello </h2>
-
-    </div>
-    
-  );
-}
-
-const handleLogin = async googleData => {
-  const res = await fetch("/auth", {
-      method: "POST",
-      body: JSON.stringify({
-      token: googleData.credential
-    }),
-    headers: {
-      "Content-Type": "application/json"
-    }
-  })
-  const data = await res.json()
-  setUserName(data.user.name);
-  // we will come back to this, since our server will be replying with our info
-}
+  const handleLogin = async googleData => {
+    const res = await fetch("api/auth", {
+        method: "POST",
+        body: JSON.stringify({
+        token: googleData.credential
+      }),
+      headers: {
+        "Content-Type": "application/json"
+      }
+    })
+    const data = await res.json()
+    setUserName(data.user.name);
+    // we will come back to this, since our server will be replying with our info
+  }
 
   const handleError = error => {
     console.log(error)
   }
 
   const handleLogout = async () => {
-    await fetch("/logout");
+    await fetch("api/logout");
     setUserName("");
   }
 
   const protectedRoute = async () => {
-    const response = await fetch("/protected");
+    const response = await fetch("api/protected");
     if (response.status === 200) {
       alert("You are authorized to see this!");
     } else if (response.status === 401)  {
@@ -61,6 +42,18 @@ const handleLogin = async googleData => {
     }
   }
 
-
+  return (
+    <div className="App">
+      <h2>Welcome {username ? username : "Anonymous"}</h2>
+      {!username && <GoogleLogin
+        onSuccess={handleLogin}
+        onError={handleError}
+      /> }
+      <button onClick={handleLogout}>Logout</button> 
+      <button onClick={protectedRoute}>Test protected</button>
+      <h2> Hello </h2>
+    </div>
+  );
+}
 
 export default App

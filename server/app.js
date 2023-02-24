@@ -1,11 +1,31 @@
 const express = require("express");
 const session = require("express-session");
 const { OAuth2Client } = require('google-auth-library');
+const bodyParser = require("body-parser");
 const dotenv = require('dotenv');
 dotenv.config();
 const app = express();
 
-const users = new Array();
+const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+
+const users = [];
+
+app.use(bodyParser.json());
+
+// Use the session middleware, expires after 20 minutes
+app.use(session({
+    secret: process.env.SECRET, //used to sign the session id
+    name: 'id', //name of the session id cookie
+    saveUninitialized: false, //don't create session until something stored
+    resave: false,
+    cookie: {
+        maxAge: 120000, //time in ms
+        //should only sent over https, but set to false for testing and dev on localhost
+        secure: false,
+        httpOnly: true, //can't be accessed via JS
+        sameSite: 'strict' //only sent for requests to same origin
+    }
+}));
 
 
 app.post("/auth", async(req, res) => {
@@ -39,20 +59,6 @@ app.post("/auth", async(req, res) => {
 
 });
 
-// Use the session middleware, expires after 20 minutes
-app.use(session({
-    secret: process.env.SECRET, //used to sign the session id
-    name: 'id', //name of the session id cookie
-    saveUninitialized: false, //don't create session until something stored
-    resave: false,
-    cookie: {
-        maxAge: 120000, //time in ms
-        //should only sent over https, but set to false for testing and dev on localhost
-        secure: false,
-        httpOnly: true, //can't be accessed via JS
-        sameSite: 'strict' //only sent for requests to same origin
-    }
-}));
 
 //middleware to verify the session
 function isAuthenticated(req, res, next) {
@@ -67,7 +73,8 @@ app.get("/protected",
     isAuthenticated,
     function(req, res) {
         //would actually be doing something
-        res.sendStatus(200);
+        res.status(200).send(`${req.session.user} is authenticated`);
+
     }
 );
 
@@ -82,10 +89,6 @@ app.get("/logout", isAuthenticated, function(req, res, next) {
         res.sendStatus(200);
     });
 });
-
-
-
-
 
 
 app.get("/", (req, res) => {
