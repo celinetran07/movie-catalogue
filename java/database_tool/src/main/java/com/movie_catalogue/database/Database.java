@@ -15,7 +15,8 @@ import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
-import com.movie_catalogue.movies.Movie;
+import com.movie_catalogue.EnvironmentGetter;
+import com.movie_catalogue.movie.Movie;
 
 /**
  * Creates a database object that can be used to get and store items.
@@ -30,6 +31,11 @@ public class Database {
     private EnvironmentGetter env = new EnvironmentGetter();
     private String databaseName;
     private String collectionName;
+
+    public Database() {
+        this.databaseName = env.getDbName();
+        this.collectionName = env.getColName();
+    }
 
     public Database(String databaseName, String collectionName) {
         this.databaseName = databaseName;

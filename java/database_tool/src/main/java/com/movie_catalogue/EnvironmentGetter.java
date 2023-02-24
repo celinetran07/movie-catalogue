@@ -1,4 +1,4 @@
-package com.movie_catalogue.database;
+package com.movie_catalogue;
 
 import io.github.cdimascio.dotenv.Dotenv;
 
@@ -8,5 +8,13 @@ public class EnvironmentGetter {
 
     public String getAtlasUri() {
         return dotenv.get("ATLAS_URI");
+    }
+
+    public String getDbName() {
+        return dotenv.get("JAVA_DB");
+    }
+
+    public String getColName() {
+        return dotenv.get("JAVA_COL");
     }
 }
