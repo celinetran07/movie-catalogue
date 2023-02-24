@@ -2,6 +2,7 @@ package com.movie_catalogue.movies;
 
 import java.util.Arrays;
 import java.util.Date;
+import java.util.List;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 
@@ -10,10 +11,10 @@ public class Movie {
     public Date release_date;
     public String overview;
     public double vote_average;
-    public String[] genre;
+    public List<String> genre;
     public String imageUrl;
 
-    public Movie(String title, Date release_date, String overview, double vote_average, String[] genre, String imageUrl) {
+    public Movie(String title, Date release_date, String overview, double vote_average, List<String> genre, String imageUrl) {
         this.title = title;
         this.release_date = release_date;
         this.overview = overview;
@@ -27,7 +28,7 @@ public class Movie {
         this.release_date = toDate(release_date);
         this.overview = overview;
         this.vote_average = vote_average;
-        this.genre = toStringArr(genre);
+        this.genre = toStringList(genre);
         this.imageUrl = imageUrl;
     }
 
@@ -40,8 +41,8 @@ public class Movie {
         }
     }
 
-    private String[] toStringArr(String str) {
-        return str.split(",");
+    private List<String> toStringList(String str) {
+        return Arrays.asList(str.split(","));
     }
 
     public String toString() {
@@ -49,8 +50,16 @@ public class Movie {
             +"\nRelease Date: "+ this.release_date 
             +"\nOverview: "+ this.overview 
             +"\nVote Average: "+ this.vote_average 
-            +"\nGenre: "+ Arrays.toString(this.genre) 
+            +"\nGenre: "+ getGenreString()
             +"\nImage URL: "+ this.imageUrl;
         return str;
+    }
+
+    private String getGenreString() {
+        String genreString = "[ ";
+        for (String str : this.genre)
+            genreString += str +",";
+        genreString += " ]";
+        return genreString;
     }
 }
