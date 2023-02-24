@@ -1,4 +1,4 @@
-package com.movie_catalogue;
+package com.movie_catalogue.movies;
 
 import java.util.Arrays;
 import java.util.Date;
