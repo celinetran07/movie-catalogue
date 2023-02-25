@@ -4,12 +4,12 @@ const DetailsHover = ({ movie }) => {
     return (
         <div className="DetailsHover">
             <div>
-                <p> {movie.Title} </p>
-                <h4> {movie.Year} </h4>
+                <p> {movie.title} </p>
+                <h4> {movie.release_date} </h4>
             </div>
-            <div> <p> {movie.Description} </p></div>
+            <div> <p> {movie.overview} </p></div>
             <div>
-                <span> {movie.rating} </span>
+                <span> {movie.vote_average} </span>
             </div>
         </div>
     );

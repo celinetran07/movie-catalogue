@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import MovieCard from './MovieCard';
 
-function Carousel(props) {
-    const { movies, show, infiniteLoop } = props;
+function Carousel({movies, show, infiniteLoop}) {
+
     //Index for tracking movies
     const [currentIndex, setCurrentIndex] = useState(0);
     const [length, setLength] = useState(movies.length);
@@ -13,12 +13,12 @@ function Carousel(props) {
 
     const [touchPosition, setTouchPosition] = useState(null);
 
-     /**
-     * Setting the length to be the length of the array of the movies
-     */
-    useEffect(() => {
+    /**
+    * Setting the length to be the length of the array of the movies
+    */
+   useEffect(() => {
         setLength(movies.length);
-        setIsRepeating(infiniteLoop && movies.length > show);
+        setIsRepeating(infiniteLoop && Object.keys(movies).length > show);
     }, [movies, infiniteLoop, show]);
 
     useEffect(() => {
@@ -76,7 +76,7 @@ function Carousel(props) {
 
     const renderExtraPrev = () => {
         let output = [];
-        for (let index = 0; index < show; index++){
+        for (let index = 0; index < show; index++) {
             output.push(movies[length - 1 - index]);
         }
         output.reverse();
@@ -85,44 +85,15 @@ function Carousel(props) {
 
     const renderExtraNext = () => {
         let output = [];
-        for (let index = 0; index < show; index++){
+        for (let index = 0; index < show; index++) {
             output.push(movies[index]);
         }
         return output;
     }
-
-    return (
-        <div className="carousel-container">
-            <div className='carousel-wrapper'>
-                {
-                    (isRepeating || currentIndex > 0) &&
-                    <button className='left-arrow' onClick={prev}> &lt; </button>
-                }
-                <div className='carousel-content-wrapper' onTouchStart={handleTouch} onTouchMove={handleTouchSwipe}>
-                    <div className={`carousel-content show-${show}`} style={{ transform: `translateX(-${currentIndex * 100}%)`, transition: !transitionOn ? 'none' : undefined }}
-                        onTransitionEnd={() => handleTransition()}>
-                        {
-                            (length > show && isRepeating) &&
-                            renderExtraPrev()
-                        }
-                        {movies.map((movie) => (<MovieCard movie={movie} />))}
-                        {
-                            (length > show && isRepeating) &&
-                            renderExtraNext()
-                        }
-                    </div>
-                </div>
-                {
-                    (isRepeating || currentIndex < (length - show)) &&
-                    <button className='right-arrow' onClick={next}> &gt; </button>
-                }
-            </div>
-        </div>
-    );
-}
-   /**
-    * function that when pressing the right button will display the next 6 movies
-    */
+    
+    /**
+     * function that when pressing the right button will display the next 6 movies
+     */
     const next = () => {
         if (isRepeating || currentIndex < (length - show)) {
             setCurrentIndex(prevState => prevState + 1);
@@ -136,4 +107,34 @@ function Carousel(props) {
             setCurrentIndex(prevState => prevState - 1);
         }
     }
+
+    return (
+        <div className="carousel-container">
+            <div className='carousel-wrapper'>
+                {
+                    (isRepeating || currentIndex > 0) &&
+                    <button className='left-arrow' onClick={prev}> &lt; </button>
+                }
+                 <div className='carousel-content-wrapper' onTouchStart={handleTouch} onTouchMove={handleTouchSwipe}>
+                     <div className={`carousel-content show-${show}`} style={{ transform: `translateX(-${currentIndex * 100}%)`, transition: !transitionOn ? 'none' : undefined }}
+                        onTransitionEnd={() => handleTransition()}> 
+                        {
+                            (length > show && isRepeating) &&
+                            renderExtraPrev()
+                        }
+                        { movies.map(movie => (<MovieCard movie={movie} />)) }
+                        {
+                           (length > show && isRepeating) &&
+                           renderExtraNext()
+                        }
+                    </div>
+                </div>
+                {
+                    (isRepeating || currentIndex < (length - show)) &&
+                    <button className='right-arrow' onClick={next}> &gt; </button>
+                }
+            </div>
+        </div>
+    );
+}
 export default Carousel;

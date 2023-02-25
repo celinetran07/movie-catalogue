@@ -1,18 +1,27 @@
-import logo from './logo.svg';
 import './App.css';
-import { useState } from 'React';
+import { useState, useEffect } from 'react';
 import Carousel from './Carousel';
 
 function App() {
   const [allMovies, setAllMovies] = useState([]);
   const fetchMovies = async () => {
-    let response = await fetch("");
-    let data = await response.json();
+  try {
+    const response = await fetch("http://localhost:8080/movies/movies/");
+    const data = await response.json();
     setAllMovies(data);
+  } catch (error) {
+    console.error(error);
   }
+}
+useEffect(() => {
+  fetchMovies();
+}, []);
+  
+  console.log(allMovies);
+  
   return (
     <div className="App">
-      <Carousel show={6} infiniteLoop={true} />
+      <Carousel movies={allMovies} show={6} infiniteLoop={true} />
     </div>
   );
 }
