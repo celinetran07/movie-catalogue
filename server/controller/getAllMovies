@@ -5,7 +5,7 @@ const db = new DB();
 const collectionmovies = 'movies';
 
 /**
- * This method gets all comments and the usernames from MongoDB
+ * This method gets all Movies title and image from MongoDB or cache
  * @param req The request object
  * @param res The response object
  * @author Harout Dabbaghian
@@ -29,7 +29,7 @@ async function getAllMovie(req, res) {
 }
 
 /**
- * This method gets all comments and the usernames from MongoDB
+ * This method gets all Movies title and image from MongoDB
  * @returns [Object] The comments data
  * @author Harout Dabbaghian
  */
@@ -37,11 +37,7 @@ async function getAllMoviesDataMongo() {
     try {
         const collection = db.db.collection(collectionmovies);
         //get only the name and image of the movie
-        const movies = await collection.find({}, { projection: { _id: 0, title: 1, imageUrl: 1 } }).toArray();
-
- 
-
-     
+        const movies = await collection.find({}, { projection: { _id: 0, title: 1, imageUrl: 1 } }).toArray();  
         return movies;
     } catch (err) {
         throw Error('Error in getAllMoviesDataMongo' + err);
