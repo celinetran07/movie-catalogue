@@ -23,7 +23,7 @@ function Carousel(props) {
 
     useEffect(() => {
         if (isRepeating) {
-            if (currentIndex === show || currentIndex === lenght) {
+            if (currentIndex === show || currentIndex === length) {
                 setTransitionOn(true);
             }
         }
