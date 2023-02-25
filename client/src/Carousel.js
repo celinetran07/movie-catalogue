@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import MovieCard from './MovieCard';
 
 function Carousel(props) {
-    const {movies} = props;
+    const {movies, show} = props;
     const [currentIndex, setCurrentIndex] = useState(0);
     const [length, setLength] = useState(movies.length);
     const [touchPosition, setTouchPosition] = useState(null)
@@ -37,12 +37,12 @@ function Carousel(props) {
                     <button className='left-arrow' onClick={prev}> &lt; </button>
                 }
                 <div className='carousel-content-wrapper' onTouchStart={handleTouch} onTouchMove={handleTouchSwipe}>
-                    <div className='carousel-content' style={{ transform: `translateX(-${currentIndex * 100}%)` }}>
+                    <div className={`carousel-content show-${show}`} style={{ transform: `translateX(-${currentIndex * 100}%)` }}>
                         {movies.map((movie) => (<MovieCard movie={movie} />))}
                     </div>
                 </div>
                 {
-                    currentIndex < (length - 1) &&
+                    currentIndex < (length - show) &&
                     <button className='right-arrow' onClick={next}> &gt; </button>
                 }
             </div>
@@ -51,7 +51,7 @@ function Carousel(props) {
 }
 
 const next = () => {
-    if (currentIndex < (length - 1)) {
+    if (currentIndex < (length - show)) {
         setCurrentIndex(prevState => prevState + 1);
     }
 }
