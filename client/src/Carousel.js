@@ -5,6 +5,26 @@ function Carousel(props) {
     const {movies} = props;
     const [currentIndex, setCurrentIndex] = useState(0);
     const [length, setLength] = useState(movies.length);
+    const [touchPosition, setTouchPosition] = useState(null)
+    const handleTouch = (e) => {
+        const touchHeld = e.touches[0].clientX
+        setTouchPosition(touchHeld)
+    }
+    const handleTouchSwipe = (e) => {
+        const touchHeld = touchPosition
+        if (touchHeld === null) {
+            return
+        }
+        const currentMove = e.touches[0].clientX
+        const newCurrentMove = touchHeld - currentMove
+        if (currentMove > 5) {
+            next()
+        }
+        if (diff < -5) {
+            prev()
+        }
+        setTouchPosition(null)
+    }
     useEffect(() => {
         fetchData();
         setLength(movies.length);
@@ -16,7 +36,7 @@ function Carousel(props) {
                     currentIndex > 0 &&
                     <button className='left-arrow' onClick={prev}> &lt; </button>
                 }
-                <div className='carousel-content-wrapper'>
+                <div className='carousel-content-wrapper' onTouchStart={handleTouch} onTouchMove={handleTouchSwipe}>
                     <div className='carousel-content' style={{ transform: `translateX(-${currentIndex * 100}%)` }}>
                         {movies.map((movie) => (<MovieCard movie={movie} />))}
                     </div>
