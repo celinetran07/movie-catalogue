@@ -17,11 +17,10 @@ useEffect(() => {
   fetchMovies();
 }, []);
   
-  console.log(allMovies);
   
   return (
     <div className="App">
-      <Carousel movies={allMovies} show={6} infiniteLoop={true} />
+      {allMovies.map(movies => (<Carousel movies={movies} show={6} infiniteLoop={true} />))}
     </div>
   );
 }
