@@ -53,4 +53,51 @@ public class Controller {
             this.dbMovies = this.database.getMovies();
         return this.dbMovies;
     }
+
+    /**
+     * Return the next movieAmnt movies depending on pageIndex.
+     * 
+     * @param pageIndex Index of the page to display.
+     * @param movieAmnt Amount of movies to display per page.
+     * @return List<Movie> sublist representing desired page.
+     */
+    private List<Movie> paginate(int pageIndex, int movieAmnt, List<Movie> movies) {
+        int high = pageIndex * movieAmnt;
+        int low = high - movieAmnt;
+        return movies.subList(low, high - 1);
+    }
+
+    /**
+     * Create a string containing the appropriate amount of movies for pagination display.
+     * 
+     * @param pageIndex Index of the page to display.
+     * @param movieAmnt Amount of movies to display per page.
+     * @param local To use the local file, use true.
+     * @return String
+     */
+    public String printPagination(int pageIndex, int movieAmnt, boolean local) {
+        String str = "";
+        String listName = "Database";
+        List<Movie> movies;
+        // Select the correct collection to display from.
+        if (local) {
+            movies = this.localMovies;
+            listName = "Local File";
+        } else
+            movies = this.dbMovies;
+        // Printing    
+        str += "Movies from "+ listName;
+        str += "Showing "+ movieAmnt +" movies per page:\n";
+        for (Movie movie : paginate(pageIndex, movieAmnt, movies))
+            str += movie;
+        str += "Page: ["+ pageIndex +"]";
+        return str;
+    }
+
+    /**
+     * Upload all movies in specified file to database.
+     */
+    public void uploadMovies() {
+        this.database.upload(this.getLocalMovies());
+    }
 }
