@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import MovieCard from './MovieCard';
+import './Carousel.css';
 
 function Carousel({movies, show, infiniteLoop}) {
 
@@ -122,7 +123,7 @@ function Carousel({movies, show, infiniteLoop}) {
                             (length > show && isRepeating) &&
                             renderExtraPrev()
                         }
-                        { <MovieCard movie={movies} />}
+                        { movies.map(movie => (<MovieCard movie={movie} />))}
                         {
                            (length > show && isRepeating) &&
                            renderExtraNext()

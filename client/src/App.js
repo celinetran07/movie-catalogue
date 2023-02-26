@@ -20,7 +20,7 @@ useEffect(() => {
   
   return (
     <div className="App">
-      {allMovies.map(movies => (<Carousel movies={movies} show={6} infiniteLoop={true} />))}
+      <Carousel movies={allMovies} show={6} infiniteLoop={true} />
     </div>
   );
 }
