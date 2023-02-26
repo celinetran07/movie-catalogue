@@ -81,10 +81,10 @@ public class Controller {
         List<Movie> movies;
         // Select the correct collection to display from.
         if (local) {
-            movies = this.localMovies;
+            movies = getLocalMovies();
             listName = "Local File";
         } else
-            movies = this.dbMovies;
+            movies = getDbMovies();
         // Printing    
         str += "Movies from "+ listName;
         str += "Showing "+ movieAmnt +" movies per page:\n";
