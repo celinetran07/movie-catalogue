@@ -24,6 +24,8 @@ public class Controller {
     private List<Movie> dbMovies;
     private boolean fileSelected = false;
 
+    private final int MOVIE_AMNT = 10;
+
     public String manageResponse(String userResponse, Scanner reader) {
         String status = "";
         if (userResponse.equals("1")) {
@@ -35,11 +37,16 @@ public class Controller {
                 System.err.println(e.getMessage());
             }
         } else if (userResponse.equals("2")) {
-            final int movieAmnt = 10;
+            int index = 1;
             do {
-                int index = 1;
-                System.out.println(printPagination(index, movieAmnt, false));
+                System.out.println(printPagination(index, MOVIE_AMNT, false));
                 userResponse = reader.nextLine();
+                try {
+                    index = Integer.parseInt(userResponse);
+                } catch(NumberFormatException e) {
+                    System.out.println("Invalid entry: "+ userResponse);
+                }
+                System.out.println("Press 'q' to exit.");
             } while(!userResponse.equals("q"));
         }
         return status;
@@ -64,7 +71,7 @@ public class Controller {
     /**
      * Return boolean representing if a valid file is selected.
      */
-    private boolean getFileSelected() {
+    public boolean getFileSelected() {
         return this.fileSelected;
     }
 
@@ -106,8 +113,10 @@ public class Controller {
      */
     private List<Movie> paginate(int pageIndex, int movieAmnt, List<Movie> movies) {
         int high = pageIndex * movieAmnt;
+        if (high > movies.size())
+            high = movies.size();
         int low = high - movieAmnt;
-        return movies.subList(low, high - 1);
+        return movies.subList(low, high);
     }
 
     /**
@@ -128,6 +137,12 @@ public class Controller {
             listName = "Local File";
         } else
             movies = getDbMovies();
+        
+        if (pageIndex == 0)
+            pageIndex = 1;
+        if (pageIndex * MOVIE_AMNT > movies.size())
+            pageIndex = (int) Math.ceil(movies.size() / (double) MOVIE_AMNT);
+
         // Printing    
         str += "Movies from "+ listName;
         str += "Showing "+ movieAmnt +" movies per page:\n";

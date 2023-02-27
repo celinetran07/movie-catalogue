@@ -84,7 +84,8 @@ public class Movie {
             +"\nOverview: "+ this.overview 
             +"\nVote Average: "+ this.vote_average 
             +"\nGenre: "+ getGenreString()
-            +"\nImage URL: "+ this.imageUrl;
+            +"\nImage URL: "+ this.imageUrl 
+            +"\n";
         return str;
     }
 
