@@ -1,42 +1,54 @@
-// This will be a function to get the movie details from the database
-// For now, I will be reading a hardcoded json that mocks the db for testing purposes.
-const jsonData = {
-    "movies": [
-        {
-            "Title": "Spider-Man: No Way Home",
-            "Release_Date": "2021-12-15",
-            "Overview": "Peter Parker is unmasked and no longer able to separate his normal life from the high-stakes of bein...",
-            "Vote_Average": 8.3,
-            "Original_Language": "en",
-            "Genre" : "Action, Adventure, Science Fiction"
-        },
-        {
-            "Title": "The Batman",
-            "Release_Date": "2022-03-01",
-            "Overview": "In his second year of fighting crime, Batman uncovers corruption in Gotham City that connects to his...",
-            "Vote_Average": 8.1,
-            "Original_Language": "en",
-            "Genre" : "Crime, Mystery, Thriller"
-        }
-    ]
-}
+const DB = require('../db/db');
+const cache = require('memory-cache');
+const db = new DB();
 
-async function getMovieDetails(req, res, movieTitle){
+const collectionmovies = 'movies';
+
+/**
+ * This method gets one movie information from MongoDB or cache
+ * @param req The request object
+ * @param res The response object
+ * @param title The movie title (req.params.title)
+ * @author Amina Turdalieva
+ */
+async function getMovieDetails(req, res, title) {
     try {
-        for (let movie in jsonData.movies){
-            if (jsonData.movies[movie].Title == movieTitle){
-                res.status(200).json(jsonData.movies[movie]);
-            }
+        let movie = cache.get(title);
+        console.log(`getMovie '${title}' from cache`);
+        if (!movie) {
+            console.log(`getMovieDataMongo '${title}' before cache`);
+            // Get Data From Database
+            movie = await getMovieDataMongo(title);
+            // Cache Data
+            cache.put(title, movie);
         }
-    }
-    catch(err){
-        console.log(err);
-        res.sendStatus(404);
+        if (movie) {
+          res.status(200).json(movie);
+        } else {
+          res.sendStatus(404);
+        }
+    } catch (err) {
+        console.error(err);
+        res.sendStatus(500);
     }
 }
 
+/**
+ * This method gets one movie information from MongoDB
+ * @returns [Object] The movie data
+ * @author Amina Turdalieva
+ */
+async function getMovieDataMongo(title) {
+    try {
+        const collection = db.db.collection(collectionmovies);
+        //if title exist in the database, send all its info
+        const movie = await collection.find({ title: title }).toArray();
+        return movie;
+    } catch (err) {
+        throw Error('Error in getMovieDataMongo' + err);
+    }
+}
 
 module.exports = {
     getMovieDetails,
 };
-
