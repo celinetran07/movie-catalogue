@@ -1,5 +1,6 @@
 package com.movie_catalogue;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.List;
 
@@ -22,7 +23,8 @@ public class Controller {
     private List<Movie> dbMovies;
 
     public Controller(String path) {
-        this.path = path;
+        File file = new File(path);
+        this.path = file.getAbsolutePath();
     }
 
     /**
