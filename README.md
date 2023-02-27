@@ -10,10 +10,17 @@
 ## Main Web Application
 ### Main Application Features
 - Display all movies
+- Search all movies based on keyword
+- GET Api to get all movies title and imageURL
+- GET api to get specific movie info when hovering over them ( title: 1, overview: 1, release_date: 1, vot)e_average: 
+- GET api to get all the details of specific movies (title, overview, release_date, genre, average_vote)
+- GET api for searching movies by title (title, imageURL)
 
 ### Main Application Known Bugs
 - Very heavy to get all movies
 - Bugs surrounding Carousel and Hover features for movies
+- Search API can be improved, for now it fetches the whole db and then checks if the title contains the substring entered by the user(heavy and slow computation). Could be improved to fetch only the movies that contain the substring in db directly through a regex expression.
+- CSS not done yet
 
 ## Java Database Tool
 ### Java Tool Prerequisites
@@ -25,3 +32,4 @@
 - Only upload movies that are not already in the database (currently based off of `imageUrl` field)
 - Paginated display of movies in Database and local movies (if a file has been selected)
 - Ability to insert movies into the database from a local CSV file
+
