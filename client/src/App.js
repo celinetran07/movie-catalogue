@@ -7,7 +7,7 @@ function App() {
   const [allMovies, setAllMovies] = useState([]);
   const fetchMovies = async () => {
   try {
-    const response = await fetch("http://localhost:8080/movies/movies/");
+    const response = await fetch("./movies/movies/");
     const data = await response.json();
     setAllMovies(data);
   } catch (error) {
