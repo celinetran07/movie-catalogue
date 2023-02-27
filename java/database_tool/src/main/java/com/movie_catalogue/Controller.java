@@ -3,6 +3,7 @@ package com.movie_catalogue;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
+import java.util.Scanner;
 
 import com.movie_catalogue.database.Database;
 import com.movie_catalogue.file_reader.CsvReader;
@@ -21,10 +22,50 @@ public class Controller {
 
     private List<Movie> localMovies;
     private List<Movie> dbMovies;
+    private boolean fileSelected = false;
 
-    public Controller(String path) {
+    public String manageResponse(String userResponse, Scanner reader) {
+        String status = "";
+        if (userResponse.equals("1")) {
+            try {
+                String path = reader.nextLine();
+                selectFile(path);
+                status = "File "+ path +" successfully selected.";
+            } catch(IOException e) {
+                System.err.println(e.getMessage());
+            }
+        } else if (userResponse.equals("2")) {
+            final int movieAmnt = 10;
+            do {
+                int index = 1;
+                System.out.println(printPagination(index, movieAmnt, false));
+                userResponse = reader.nextLine();
+            } while(!userResponse.equals("q"));
+        }
+        return status;
+    }
+
+    /**
+     * File that will be read to get movies.
+     * 
+     * @param path Path of the file that will be read.
+     */
+    private void selectFile(String path) throws IOException {
         File file = new File(path);
-        this.path = file.getAbsolutePath();
+        if (file.exists()) {
+            this.path = file.getAbsolutePath();
+            this.fileSelected = true;
+        } else {
+            // Throw exception if file is invalid.
+            throw new IOException("File "+ this.path +"does not exist.");
+        }
+    }
+
+    /**
+     * Return boolean representing if a valid file is selected.
+     */
+    private boolean getFileSelected() {
+        return this.fileSelected;
     }
 
     /**
@@ -77,7 +118,7 @@ public class Controller {
      * @param local To use the local file, use true.
      * @return String
      */
-    public String printPagination(int pageIndex, int movieAmnt, boolean local) {
+    private String printPagination(int pageIndex, int movieAmnt, boolean local) {
         String str = "";
         String listName = "Database";
         List<Movie> movies;
@@ -91,7 +132,7 @@ public class Controller {
         str += "Movies from "+ listName;
         str += "Showing "+ movieAmnt +" movies per page:\n";
         for (Movie movie : paginate(pageIndex, movieAmnt, movies))
-            str += movie;
+            str += movie +"\n";
         str += "Page: ["+ pageIndex +"]";
         return str;
     }
@@ -99,7 +140,7 @@ public class Controller {
     /**
      * Upload all movies in specified file to database.
      */
-    public void uploadMovies() {
+    private void uploadMovies() {
         this.database.upload(this.getLocalMovies());
     }
 }
