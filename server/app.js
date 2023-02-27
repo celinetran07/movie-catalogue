@@ -1,13 +1,14 @@
 let cors = require("cors");
 const express = require('express');
 const app = express();
+const path = require("path");
 let movieDetails = require("./controller/getMovieDetails")
 let getMovieByKeyword = require("./controller/getMovieByKeyword")
 
 app.use(cors());
 
 app.get("/", (req, res) => {
-    res.send("Hello World!");
+    res.sendFile(path.resolve("../client/build/index.html"));
 });
 const compression = require("compression");
 const movies = require('./routes/movies');
