@@ -26,6 +26,12 @@ public class Controller {
 
     private final int MOVIE_AMNT = 10;
 
+    /**
+     * Manage user resposne from main application.
+     * 
+     * @param userResponse Response from System.in.
+     * @param reader Scanner used to read user input.
+     */
     public String manageResponse(String userResponse, Scanner reader) {
         String status = "";
         if (userResponse.equals("1")) {
@@ -37,19 +43,34 @@ public class Controller {
                 System.err.println(e.getMessage());
             }
         } else if (userResponse.equals("2")) {
-            int index = 1;
-            do {
-                System.out.println(printPagination(index, MOVIE_AMNT, false));
-                userResponse = reader.nextLine();
-                try {
-                    index = Integer.parseInt(userResponse);
-                } catch(NumberFormatException e) {
-                    System.out.println("Invalid entry: "+ userResponse);
-                }
-                System.out.println("Press 'q' to exit.");
-            } while(!userResponse.equals("q"));
+            managePagination(false, reader);
+        } else if (userResponse.equals("3")) {
+            managePagination(true, reader);
+        } else if (userResponse.equals("4")) {
+            uploadMovies();
         }
         return status;
+    }
+
+    /**
+     * Manage user input during pagination.
+     * 
+     * @param local True for local movies, false for database.
+     * @param reader Scanner to read user input.
+     */
+    private void managePagination(boolean local, Scanner reader) {
+        int index = 1;
+        String userResponse;
+        do {
+            System.out.println(printPagination(index, MOVIE_AMNT, local));
+            userResponse = reader.nextLine();
+            try {
+                index = Integer.parseInt(userResponse);
+            } catch(NumberFormatException e) {
+                System.out.println("Invalid entry: "+ userResponse +"\n");
+            }
+            System.out.println("Press 'q' to exit.");
+        } while(!userResponse.equals("q"));
     }
 
     /**
