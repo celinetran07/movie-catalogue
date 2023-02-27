@@ -2,10 +2,10 @@ import {useState, useEffect} from 'react';
 
 const DetailsHover = ({ movieInfo }) => {
     const [movieAdditionalInfo, setMovieAdditionalInfo] = useState();
-    const API_URL = "http://localhost:8080/movies/movies/";
+    const API_URL = "./movies/movies/";
     const fetchMoviesInfo = async () => {
         try {
-            const response = await fetch("http://localhost:8080/movies/movies/The Batman");
+            const response = await fetch("./movies/movies/The Batman");
             console.log(response.json());
             const data = await response.json();
             console.log(data);
