@@ -23,6 +23,6 @@
     "mongodb": "^4.13.0"
   },
   "devDependencies": {
-    "jest": "^29.4.3"   
+    "jest": "^29.4.3"
   }
 }
