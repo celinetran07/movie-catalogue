@@ -7,7 +7,7 @@ function MovieDetails(props) {
 
   useEffect(() => {data()}, []);
   const data = async() => {
-    const response = await fetch("http://localhost:8080/details/"+movieTitle);
+    const response = await fetch("http://localhost:8081/details/"+movieTitle);
     setMovieDetails(await response.json());
   };
   

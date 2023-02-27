@@ -1,7 +1,8 @@
 import './App.css';
 import SearchMovie from './SearchBar';
 import MovieDetails from './components/MovieDetails';
-import { useState } from 'React';
+import { useState } from 'react';
+import React from 'react';
 import Carousel from './Carousel';
 
 function App() {

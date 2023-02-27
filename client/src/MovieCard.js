@@ -1,5 +1,6 @@
-import { useState, useEffect, useRef } from React;
-import { HoverOver } from './HoverOver';
+import { useState, useEffect, useRef } from 'react';
+import HoverOver from './HoverOver';
+import DetailsHover from './DetailsHover'
 
 function MovieCard({movie}){
     const dropdownRef = useRef(null);
