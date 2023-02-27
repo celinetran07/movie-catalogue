@@ -45,5 +45,5 @@ async function getAllMoviesDataMongo() {
 }
 
 module.exports = {
-    getAllMovie,
+    getAllMovie, getAllMoviesDataMongo
 };
