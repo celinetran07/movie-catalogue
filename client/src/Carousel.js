@@ -3,7 +3,6 @@ import MovieCard from './MovieCard';
 import './Carousel.css';
 
 function Carousel({movies, show, infiniteLoop}) {
-
     //Index for tracking movies
     const [currentIndex, setCurrentIndex] = useState(0);
     const [length, setLength] = useState(movies.length);
