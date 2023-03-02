@@ -7,9 +7,9 @@ let getMovieByKeyword = require("./controller/getMovieByKeyword")
 
 app.use(cors());
 
-app.get("/", (req, res) => {
-    res.sendFile(path.resolve("../client/build/index.html"));
-});
+// app.get("/", (req, res) => {
+//     res.sendFile(path.resolve("../client/build/index.html"));
+// });
 const compression = require("compression");
 const movies = require('./routes/movies');
 
