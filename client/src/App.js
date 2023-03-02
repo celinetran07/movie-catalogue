@@ -10,7 +10,6 @@ function App() {
     const response = await fetch("http://localhost:8080/movies/movies/");
     const data = await response.json();
     setAllMovies(data);
-    console.log(typeof(allMovies));
   } catch (error) {
     console.error(error);
   }
@@ -29,11 +28,12 @@ const [carouselSeven, setCarouselSeven] = useState([]);
 
 useEffect(() => {
   const moviesSplit = [];
-  console.log(allMovies[0])
   for (let i=0; i<18; i++){
-    //moviesSplit[i] = Object.entries(allMovies[i]);
+    if(allMovies[i] !== undefined){
+    moviesSplit[i] = allMovies[Math.floor(Math.random() * 9827)].imageUrl;
+    
     //Math.random(9827)
-    //console.log("AAAAAAAAAAAAAAA" + moviesSplit[i]);
+    }
   }
     setCarouselOne(moviesSplit);
 }, [allMovies]);
@@ -41,7 +41,7 @@ useEffect(() => {
   return (
     <div className="App">
       <SearchMovie/>
-      <Carousel movies={allMovies} show={6} infiniteLoop={true} />
+      <Carousel movies={carouselOne} show={6} infiniteLoop={true} />
     </div>
   );
 }

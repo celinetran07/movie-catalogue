@@ -27,12 +27,9 @@ function MovieCard({movie}){
     return(
         <div className="MovieCard">
             <div className="MovieImage" ref={dropdownRef}>
-                <img src={movie.imageUrl} alt={movie.title} onMouseOver={() => setMovieDropDown(true)} />
+                <img src={movie} alt="movie poster" onMouseOver={() => setMovieDropDown(true)} />
                 {/* {isMovieDropDown &&<DetailsHover movieInfo={movie}/>} */}
                 <button onClick={ e=> showDetails(e)}> See more details ... </button>
-            </div>
-            <div className="MovieTitle">
-                <p> {movie.title}</p>
             </div>
             {isShown && <MovieDetails title={movie.title} closeDetails={closeDetails} />} 
         </div>
