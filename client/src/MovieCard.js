@@ -21,7 +21,7 @@ function MovieCard({ movie }) {
   };
 
   const closeDetails = (event) => {
-    event.preventDefault();
+    event.preventDefault(); 
     setIsShown(false);
   };
 
