@@ -12,7 +12,7 @@ function SearchMovie() {
   const [output, setOutput] = useState([]);
 
   const fetchMovie = async (movie) => {
-	const url = `./search/${movie}`;
+	const url = `./movies/search/${movie}`;
 	let response = await fetch(url);
 	let data = await response.json();
 	  setOutput(data);
