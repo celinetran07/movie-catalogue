@@ -33,8 +33,8 @@ async function getMoviesByGenre(req, res, genre) {
 }
 
 /**
- * This method gets all Movies title and image from MongoDB containing the substring entered by the user in search bar
- * @param req movieTitle
+ * This method gets all Movies title and image from MongoDB containing the genre chosen by the user
+ * @param req movieGenre
  * @returns [Object] The movies data
  * @author Amina Turdalieva
  */
