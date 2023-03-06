@@ -17,31 +17,29 @@ function App() {
 useEffect(() => {
   fetchMovies();
 }, []);
-  
-const [carouselOne, setCarouselOne] = useState([]);
-const [carouselTwo, setCarouselTwo] = useState([]);
-const [carouselThree, setCarouselThree] = useState([]);
-const [carouselFour, setCarouselFour] = useState([]);
-const [carouselFive, setCarouselFive] = useState([]);
-const [carouselSix, setCarouselSix] = useState([]);
-const [carouselSeven, setCarouselSeven] = useState([]);
 
+//Creating a 2d array that holds 7 arrays. 
+const [carouselArray, setCarouselArray] = useState([[],[],[],[],[],[],[]]);
+
+/**
+ * Made a useEffect that populates a temp 2d array filled with random movies which is then used to populate the carouselArray prop
+ */
 useEffect(() => {
-  const moviesSplit = [];
-  for (let i=0; i<18; i++){
-    if(allMovies[i] !== undefined){
-    moviesSplit[i] = allMovies[Math.floor(Math.random() * 9827)].imageUrl;
-    
-    //Math.random(9827)
+  const moviesSplit = [[],[],[],[],[],[],[]];
+  for (let i=0; i<7; i++){
+    for(let j=0; j<18; j++){
+      if(allMovies[i] !== undefined){
+        moviesSplit[i][j] = allMovies[Math.floor(Math.random() * 9827)].imageUrl;
+    }
     }
   }
-    setCarouselOne(moviesSplit);
+    setCarouselArray(moviesSplit);
 }, [allMovies]);
 
   return (
     <div className="App">
       <SearchMovie/>
-      <Carousel movies={carouselOne} show={6} infiniteLoop={true} />
+      {carouselArray.map((movieArray) => <Carousel movies={movieArray} show={6} infiniteLoop={true} />)}
     </div>
   );
 }
