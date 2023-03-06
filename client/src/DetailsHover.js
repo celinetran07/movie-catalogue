@@ -2,10 +2,11 @@ import {useState, useEffect} from 'react';
 
 const DetailsHover = ({ movieInfo }) => {
     const [movieAdditionalInfo, setMovieAdditionalInfo] = useState();
-    const API_URL = "./movies/movies/";
+    console.log(movieInfo);
+    //const API_URL = "./movies/movies/";
     const fetchMoviesInfo = async () => {
         try {
-            const response = await fetch("./movies/movies/The Batman");
+            const response = await fetch("./movies/movies/"`${movieInfo.imageUrl}`);
             console.log(response.json());
             const data = await response.json();
             console.log(data);

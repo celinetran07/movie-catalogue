@@ -7,7 +7,7 @@ const express = require('express');
 const router = express.Router();
 
 router.get('/movies', getAllMoviesController.getAllMovie);
-router.get('/movies/:title', getMovieController.getMovie);
+router.get('/movies/:imageUrl', getMovieController.getMovie);
 router.get('/', (req, res) => res.send("Hello World!"));
 router.get("/details/:title", (req, res) => movieDetails.getMovieDetails(req, res, req.params.title));
 router.get("/search/:title", (req, res) => getMovieByKeyword.getMovieByKeyword(req, res, req.params.title));

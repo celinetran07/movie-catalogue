@@ -7,7 +7,7 @@ function App() {
   const [allMovies, setAllMovies] = useState([]);
   const fetchMovies = async () => {
   try {
-    const response = await fetch("http://localhost:8080/movies/movies/");
+    const response = await fetch("./movies/movies/");
     const data = await response.json();
     setAllMovies(data);
   } catch (error) {
@@ -29,7 +29,7 @@ useEffect(() => {
   for (let i=0; i<7; i++){
     for(let j=0; j<18; j++){
       if(allMovies[i] !== undefined){
-        moviesSplit[i][j] = allMovies[Math.floor(Math.random() * 9827)].imageUrl;
+        moviesSplit[i][j] = allMovies[Math.floor(Math.random() * allMovies.length)].imageUrl;
     }
     }
   }
