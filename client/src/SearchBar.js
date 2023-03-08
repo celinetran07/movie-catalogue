@@ -16,10 +16,7 @@ function SearchMovie() {
       const url = `./movies/search/${movie}`;
       let response = await fetch(url);
       let data = await response.json();
-      setOutput(data);
-      console.log("the data: " + data)
-      const test1 = output.map((image,index) => image[index])
-      console.log("the test2: " + test1)
+    setOutput(data);
     } catch (error) {
       console.error(error)
     } 
@@ -56,7 +53,10 @@ function SearchMovie() {
           <FontAwesomeIcon icon={faMagnifyingGlass} />
         </button>
         <div className="search_result">
-        { output.map((image) => <MovieCard movie={image} />)}
+          {Object.keys(output).map((image, index) =>
+            (<div key={index}>
+            <MovieCard movie={output[image]} />
+            </div>))}
         </div>
       </form>
     </div>
