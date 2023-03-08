@@ -51,7 +51,7 @@ test-backend:
   script:
     - cd server && npm run test
 
-assign-prod-variables:
+deploy-to-production:
   variables:
     AZ_SP_ID: $PROD_AZ_SP_ID
     AZ_SP_SECRET: $PROD_AZ_SP_SECRET
@@ -61,7 +61,7 @@ assign-prod-variables:
     - if: $CI_COMMIT_BRANCH =~ /^Sprint[0-9]/
   extends: .deploy
 
-assign-dev-variables:
+deploy-to-development:
   variables:
     AZ_SP_ID: $DEV_AZ_SP_ID
     AZ_SP_SECRET: $DEV_AZ_SP_SECRET
