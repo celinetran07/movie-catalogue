@@ -11,6 +11,8 @@ const bodyParser = require("body-parser");
 const dotenv = require('dotenv');
 dotenv.config();
 
+app.use(cors());
+
 
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
@@ -98,7 +100,6 @@ app.get("/logout", isAuthenticated, function(req, res, next) {
 
 
 
-app.use(cors());
 
 app.get("/", (req, res) => {
     res.sendFile(path.resolve("../client/build/index.html"));
