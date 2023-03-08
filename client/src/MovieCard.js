@@ -8,7 +8,8 @@ function MovieCard({ movie }) {
   const dropdownRef = useRef(null);
   const [isMovieDropDown, setMovieDropDown] = useState(false);
   const [isShown, setIsShown] = useState(false);
-
+  console.log("image url:" + movie.imageUrl);
+  console.log("title:"+movie.title);
   const closeHoverMenu = () => {
     setMovieDropDown(false);
   };
@@ -28,7 +29,7 @@ function MovieCard({ movie }) {
     return(
         <div className="MovieCard">
             <div className="MovieImage" ref={dropdownRef}>
-                <img src={movie} alt="movie poster" onMouseOver={() => setMovieDropDown(true)} />
+                <img src={movie.imageUrl} alt="movie poster" onMouseOver={() => setMovieDropDown(true)} />
                 {/* {isMovieDropDown &&<DetailsHover movieInfo={movie}/>} */}
                 <button onClick={ e=> showDetails(e)}> See more details ... </button>
             </div>
