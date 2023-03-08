@@ -2,7 +2,7 @@ import './App.css';
 import { useState, useEffect } from 'react';
 import Carousel from './Carousel';
 import SearchMovie from './SearchBar';
-import WatchList from './components/WatchList';
+import MovieFilter from './components/MovieFilter';
 
 function App() {
   const [allMovies, setAllMovies] = useState([]);
@@ -41,6 +41,7 @@ useEffect(() => {
     <div className="App">
       <WatchList/>
       <SearchMovie/>
+      <MovieFilter></MovieFilter>
       {carouselArray.map((movieArray) => <Carousel movies={movieArray} show={6} infiniteLoop={true} />)}
     </div>
   );

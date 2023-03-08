@@ -51,17 +51,40 @@ test-backend:
   script:
     - cd server && npm run test
 
-deploy-to-azure:
+# Will assign production variables before running the deploy job
+deploy-to-production:
+  variables:
+    AZ_SP_ID: $PROD_AZ_SP_ID
+    AZ_SP_SECRET: $PROD_AZ_SP_SECRET
+    AZ_TENANT: $PROD_AZ_TENANT
+    APP_NAME: $PROD_APP_NAME
+  # Only runs on certain branches
+  rules:
+    - if: $CI_COMMIT_BRANCH =~ /^Sprint[0-9]/
+  extends: .deploy
+
+# Will assign development variables before running the deploy job
+deploy-to-development:
+  variables:
+    AZ_SP_ID: $DEV_AZ_SP_ID
+    AZ_SP_SECRET: $DEV_AZ_SP_SECRET
+    AZ_TENANT: $DEV_AZ_TENANT
+    APP_NAME: $DEV_APP_NAME
+  # Only runs on the development branch
+  rules:
+    - if: $CI_COMMIT_BRANCH == "development"
+  extends: .deploy
+
+# All variables will be set in the above jobs and used during deployment to Azure
+.deploy:
   stage: deploy
   image:  mcr.microsoft.com/azure-cli
   dependencies:
     - build-frontend
     - build-backend
-  only:
-    - main
-    - staging
-    - Sprint1
   before_script:
+    # Echo the APP_NAME to help with debugging if the deployment does not reach the intended target
+    - echo $APP_NAME
     - "az login --allow-no-subscriptions --service-principal -u $AZ_SP_ID -p $AZ_SP_SECRET --tenant $AZ_TENANT"
   script:
     - zip -r deploy.zip client/build server ./package.json
