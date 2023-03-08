@@ -51,6 +51,21 @@ test-backend:
   script:
     - cd server && npm run test
 
+assign-deploy-variables:
+  variables:
+    AZ_SP_ID: $DEV_AZ_SP_ID
+    AZ_SP_SECRET: $DEV_AZ_SP_SECRET
+    AZ_TENANT: $DEV_AZ_TENANT
+    APP_NAME: $DEV_APP_NAME
+  rules:
+    - if $CI_COMMIT_BRANCH =~ /^Sprint[0-9]/
+
+test-echo:
+  stage: test
+  script:
+    - echo "${APP_NAME}"
+
+
 deploy-to-production:
   stage: deploy
   image:  mcr.microsoft.com/azure-cli
