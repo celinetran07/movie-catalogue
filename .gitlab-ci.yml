@@ -51,17 +51,29 @@ test-backend:
   script:
     - cd server && npm run test
 
-assign-deploy-variables:
+assign-prod-variables:
+  variables:
+    AZ_SP_ID: $PROD_AZ_SP_ID
+    AZ_SP_SECRET: $PROD_AZ_SP_SECRET
+    AZ_TENANT: $PROD_AZ_TENANT
+    APP_NAME: $PROD_APP_NAME
+  rules:
+    - if: $CI_COMMIT_BRANCH =~ /^Sprint[0-9]/
+  extends: .test-echo
+
+assign-dev-variables:
   variables:
     AZ_SP_ID: $DEV_AZ_SP_ID
     AZ_SP_SECRET: $DEV_AZ_SP_SECRET
     AZ_TENANT: $DEV_AZ_TENANT
-    APP_NAME: $DEV_APP_NAME
+    TEST_APP_NAME: $DEV_APP_NAME
   rules:
-    - if: $CI_COMMIT_BRANCH =~ /^Sprint[0-9]/
     - if: $CI_COMMIT_BRANCH == "development-environment"
+  extends: .test-echo
+
+.test-echo:
   script:
-    - echo "${APP_NAME}"
+    - echo "${TEST_APP_NAME}"
 
 deploy-to-production:
   stage: deploy
