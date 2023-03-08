@@ -58,10 +58,9 @@ assign-deploy-variables:
     AZ_TENANT: $DEV_AZ_TENANT
     APP_NAME: $DEV_APP_NAME
   rules:
-    - if $CI_COMMIT_BRANCH =~ /^Sprint[0-9]/
-  extends: .test-echo
+    - if: $CI_COMMIT_BRANCH =~ /^Sprint[0-9]/
 
-.test-echo:
+test-echo:
   stage: test
   script:
     - echo "${APP_NAME}"
