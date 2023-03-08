@@ -77,9 +77,6 @@ assign-dev-variables:
   dependencies:
     - build-frontend
     - build-backend
-  only:
-    - main
-    - staging
   before_script:
     - echo $APP_NAME
     - "az login --allow-no-subscriptions --service-principal -u $AZ_SP_ID -p $AZ_SP_SECRET --tenant $AZ_TENANT"
