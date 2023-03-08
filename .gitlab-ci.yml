@@ -59,23 +59,19 @@ assign-prod-variables:
     APP_NAME: $PROD_APP_NAME
   rules:
     - if: $CI_COMMIT_BRANCH =~ /^Sprint[0-9]/
-  extends: .test-echo
+  extends: .deploy
 
 assign-dev-variables:
   variables:
     AZ_SP_ID: $DEV_AZ_SP_ID
     AZ_SP_SECRET: $DEV_AZ_SP_SECRET
     AZ_TENANT: $DEV_AZ_TENANT
-    TEST_APP_NAME: $DEV_APP_NAME
+    APP_NAME: $DEV_APP_NAME
   rules:
     - if: $CI_COMMIT_BRANCH == "development-environment"
-  extends: .test-echo
+  extends: .deploy
 
-.test-echo:
-  script:
-    - echo "${TEST_APP_NAME}"
-
-deploy-to-production:
+.deploy:
   stage: deploy
   image:  mcr.microsoft.com/azure-cli
   dependencies:
@@ -85,6 +81,7 @@ deploy-to-production:
     - main
     - staging
   before_script:
+    - echo $APP_NAME
     - "az login --allow-no-subscriptions --service-principal -u $AZ_SP_ID -p $AZ_SP_SECRET --tenant $AZ_TENANT"
   script:
     - zip -r deploy.zip client/build server ./package.json
