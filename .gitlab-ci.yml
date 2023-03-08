@@ -68,7 +68,7 @@ deploy-to-development:
     AZ_TENANT: $DEV_AZ_TENANT
     APP_NAME: $DEV_APP_NAME
   rules:
-    - if: $CI_COMMIT_BRANCH == "development-environment"
+    - if: $CI_COMMIT_BRANCH == "development"
   extends: .deploy
 
 .deploy:
