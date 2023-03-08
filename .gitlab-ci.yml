@@ -60,13 +60,8 @@ assign-deploy-variables:
   rules:
     - if: $CI_COMMIT_BRANCH =~ /^Sprint[0-9]/
     - if: $CI_COMMIT_BRANCH == "development-environment"
-  extends: .test-echo
-
-.test-echo:
-  stage: test
   script:
     - echo "${APP_NAME}"
-
 
 deploy-to-production:
   stage: deploy
