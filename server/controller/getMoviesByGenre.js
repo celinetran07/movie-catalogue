@@ -42,7 +42,7 @@ async function getMoviesByGenreMongo(movieGenre) {
     try {
         const collection = db.db.collection(collectionmovies);
         //get only the name and image of the movie
-        const movies = await collection.find({genre: {$regex: movieGenre, $options: "$i"}}, { projection: { _id: 0, title: 1, imageUrl: 1 } }).toArray();  
+        const movies = await collection.find({genre: {$regex: movieGenre, $options: "$i"}}, { projection: { _id: 1, imageUrl: 1 } }).toArray();  
         return movies;
     } catch (err) {
         throw Error('Error in getAllMoviesDataMongo' + err);

@@ -2,11 +2,11 @@ import {useState, useEffect} from "react";
 
 function MovieDetails(props) {
   const [movieDetails, setMovieDetails] = useState([]);
-  const movieTitle = props.title;
+  const movieId = props.id;
 
   useEffect(() => {data()}, []);
   const data = async() => {
-    const response = await fetch("./movies/details/"+movieTitle);
+    const response = await fetch("./movies/details/"+movieId);
     let data = await response.json();
     setMovieDetails(data[0]);
   };

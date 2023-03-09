@@ -2,7 +2,6 @@ import {useState, useEffect} from "react";
 import Carousel from '../Carousel';
 
 function MovieFilter(props) {
-  const [moviesByGenre, setMoviesByGenre] = useState([]);
   const [carouselArray, setCarouselArray] = useState([[],[],[],[],[],[],[]]);
 
   const fetchMoviesByGenre = async(genre) => {
@@ -12,25 +11,12 @@ function MovieFilter(props) {
     for (let i=0; i<7; i++){
       for(let j=0; j<18; j++){
         if(data[i] !== undefined){
-          moviesSplit[i][j] = data[Math.floor(Math.random() * data.length)].imageUrl; 
+          moviesSplit[i][j] = data[Math.floor(Math.random() * data.length)]; 
+          console.log(moviesSplit)
         }
       }
     }
-    setCarouselArray(moviesSplit);
-    // let a = 0;
-    // let movieRow = new Array(18);
-    // console.log("length" + data.length);
-    // for (let i=0; i<data.length; i++){
-    //   console.log(data[i].imageUrl);
-    //   movieRow[i%18] = data[i].imageUrl;
-    //   if(i%18 === 0){
-    //     moviesSplit[a] = movieRow;
-    //     movieRow = [];
-    //     console.log("a" + a);
-    //     a++;
-    //   }
-    // }
-    setCarouselArray(moviesSplit);
+    setCarouselArray(moviesSplit); 
   };
 
   async function handleClick(event) {

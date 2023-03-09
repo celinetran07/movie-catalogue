@@ -122,7 +122,7 @@ function Carousel({movies, show, infiniteLoop}) {
                             (length > show && isRepeating) &&
                             renderExtraPrev()
                         }
-                        { movies.map((image) => <MovieCard movie={image.imageUrl} />)}
+                        { movies.map((image) => <MovieCard movie={image} />)}
                         {
                            (length > show && isRepeating) &&
                            renderExtraNext()
