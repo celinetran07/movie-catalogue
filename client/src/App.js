@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import Carousel from './Carousel';
 import SearchMovie from './SearchBar';
 import MovieFilter from './components/MovieFilter';
+import WatchList from './components/WatchList'
 
 function App() {
   const [allMovies, setAllMovies] = useState([]);
@@ -30,7 +31,7 @@ useEffect(() => {
   for (let i=0; i<7; i++){
     for(let j=0; j<18; j++){
       if(allMovies[i] !== undefined){
-        moviesSplit[i][j] = allMovies[Math.floor(Math.random() * 9827)].imageUrl;
+        moviesSplit[i][j] = allMovies[Math.floor(Math.random() * 9827)];
     }
     }
   }
@@ -39,6 +40,7 @@ useEffect(() => {
 
   return (
     <div className="App">
+      <WatchList/>
       <SearchMovie/>
       <MovieFilter></MovieFilter>
       {carouselArray.map((movieArray) => <Carousel movies={movieArray} show={6} infiniteLoop={true} />)}

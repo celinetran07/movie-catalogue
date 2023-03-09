@@ -12,7 +12,7 @@ function MovieFilter(props) {
     for (let i=0; i<7; i++){
       for(let j=0; j<18; j++){
         if(data[i] !== undefined){
-          moviesSplit[i][j] = data[Math.floor(Math.random() * data.length)].imageUrl; 
+          moviesSplit[i][j] = data[Math.floor(Math.random() * data.length)]; 
         }
       }
     }
