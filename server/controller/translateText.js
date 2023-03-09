@@ -1,7 +1,5 @@
 const fetch = require('node-fetch');
 
-
-
 function callApi(text) {
     const encodedParams = new URLSearchParams();
     encodedParams.append("q", text);
@@ -49,8 +47,6 @@ async function translateLangauge(req, res) {
         res.sendStatus(500);
     }
 }
-
-
 
 module.exports = {
     translateLangauge
