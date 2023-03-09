@@ -2,8 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import HoverOver  from './HoverOver';
 import DetailsHover from "./DetailsHover";
 import './MovieCard.css';
-import MovieDetails from "./components/MovieDetails.js";
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 function MovieCard({movie}){
     const dropdownRef = useRef(null);
@@ -16,37 +15,14 @@ function MovieCard({movie}){
 
     HoverOver(dropdownRef, closeHoverMenu);
 
-    const showDetails = (event) => {  
-        setIsShown(true);
-    }
-    
-    const closeDetails = (event) => {
-        setIsShown(false);
-    }    
-    
-
     return(
         <div className="MovieCard">
             <div className="MovieImage" ref={dropdownRef}> 
-                <img src={movie.imageUrl} alt="movie poster" onMouseOver={() => setMovieDropDown(true)} onClick={ e=> showDetails(e)}/>
                 {/* {isMovieDropDown &&<DetailsHover movieInfo={movie}/>} */}
+                <Link to='/details' state={{id : movie._id}}>
+                    <img src={movie.imageUrl} alt="movie poster" onMouseOver={() => setMovieDropDown(true)}/>
+                </Link>
             </div>
-            {isShown && 
-            <BrowserRouter>
-            <Routes>
-              <Route exact path='*' element={<ul>
-                  <br />
-                  <li>
-                    <Link target='_blank'>
-                      Open First Component
-                    </Link>
-                  </li>
-                  <br />
-                </ul>}>
-              </Route>
-              <Route path='*' target='_blank' element={<MovieDetails id={movie._id} closeDetails={closeDetails} />}></Route>
-            </Routes>
-          </BrowserRouter>} 
         </div>
     );
 }
