@@ -2,7 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import HoverOver  from './HoverOver';
 import DetailsHover from "./DetailsHover";
 import './MovieCard.css';
-import MovieDetails from "./components/MovieDetails.js"
+import MovieDetails from "./components/MovieDetails.js";
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 
 function MovieCard({movie}){
     const dropdownRef = useRef(null);
@@ -30,7 +31,22 @@ function MovieCard({movie}){
                 <img src={movie.imageUrl} alt="movie poster" onMouseOver={() => setMovieDropDown(true)} onClick={ e=> showDetails(e)}/>
                 {/* {isMovieDropDown &&<DetailsHover movieInfo={movie}/>} */}
             </div>
-            {isShown && <MovieDetails id={movie._id} closeDetails={closeDetails} />} 
+            {isShown && 
+            <BrowserRouter>
+            <Routes>
+              {/* <Route exact path='*' element={<ul>
+                  <br />
+                  <li>
+                    <Link target='_blank'>
+                      Open First Component
+                    </Link>
+                  </li>
+                  <br />
+                </ul>}>
+              </Route> */}
+              <Route path='*' target='_blank' element={<MovieDetails id={movie._id} closeDetails={closeDetails} />}></Route>
+            </Routes>
+          </BrowserRouter>} 
         </div>
     );
 }

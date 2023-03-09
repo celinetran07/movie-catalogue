@@ -12,7 +12,6 @@ function MovieFilter(props) {
       for(let j=0; j<18; j++){
         if(data[i] !== undefined){
           moviesSplit[i][j] = data[Math.floor(Math.random() * data.length)]; 
-          console.log(moviesSplit)
         }
       }
     }
