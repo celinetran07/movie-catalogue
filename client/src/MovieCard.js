@@ -27,14 +27,14 @@ function MovieCard({movie}){
 
     return(
         <div className="MovieCard">
-            <div className="MovieImage" ref={dropdownRef}>
+            <div className="MovieImage" ref={dropdownRef}> 
                 <img src={movie.imageUrl} alt="movie poster" onMouseOver={() => setMovieDropDown(true)} onClick={ e=> showDetails(e)}/>
                 {/* {isMovieDropDown &&<DetailsHover movieInfo={movie}/>} */}
             </div>
             {isShown && 
             <BrowserRouter>
             <Routes>
-              {/* <Route exact path='*' element={<ul>
+              <Route exact path='*' element={<ul>
                   <br />
                   <li>
                     <Link target='_blank'>
@@ -43,7 +43,7 @@ function MovieCard({movie}){
                   </li>
                   <br />
                 </ul>}>
-              </Route> */}
+              </Route>
               <Route path='*' target='_blank' element={<MovieDetails id={movie._id} closeDetails={closeDetails} />}></Route>
             </Routes>
           </BrowserRouter>} 
