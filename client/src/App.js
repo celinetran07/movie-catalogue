@@ -70,7 +70,8 @@ function App() {
             cookiePolicy={"single_host_origin"}
             responseType="code,token"
             scope="https://www.googleapis.com/auth/userinfo.profile"
-          />
+          >
+          </GoogleLogin>
         )}
         <button onClick={handleLogout}>Logout</button>
         <button onClick={protectedRoute}>Test protected</button>
