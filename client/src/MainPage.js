@@ -4,6 +4,7 @@ import Carousel from './Carousel';
 import SearchMovie from './SearchBar';
 import MovieFilter from './components/MovieFilter';
 import MoviesSortedByVotes from './components/MoviesSortedByVotes';
+import MoviesSortedByTitles from './components/MoviesSortedByTitles';
 
 function MainPage() {
   const [allMovies, setAllMovies] = useState([]);
@@ -44,6 +45,7 @@ useEffect(() => {
     <SearchMovie/>
      <MovieFilter></MovieFilter> 
      <MoviesSortedByVotes/>
+     <MoviesSortedByTitles/>
     {carouselArray.map((movieArray) => <Carousel movies={movieArray} show={6} infiniteLoop={true} />)}
     </div>
   );
