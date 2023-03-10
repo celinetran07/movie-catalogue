@@ -5,7 +5,7 @@ const db = new DB();
 const collectionmovies = 'movies';
 
 /**
- * This method gets all Movies title and image from MongoDB or cache by genre
+ * This method gets all Movies id, image and vote_averagefrom MongoDB or cache ordered by votes average
  * @param req The request object
  * @param res The response object
  * @author Amina Turdalieva
@@ -35,12 +35,12 @@ async function getMoviesByVotes(req, res) {
 }
 
 /**
- * This method gets all Movies title and image from MongoDB containing the genre chosen by the user
+ * This method gets all Movies id, image and vote_average from MongoDB ordered by votes from high to low
  * @param req movieGenre
- * @returns [Object] The movies data
+ * @returns [Object] The movies id, imageUrl and vote_average
  * @author Amina Turdalieva
  */
-async function getMoviesByGenreMongo(order) {
+async function getMoviesByGenreMongo() {
     try {
         const collection = db.db.collection(collectionmovies);
         //get only the name and image of the movie
