@@ -1,27 +1,34 @@
 {
-  "name": "movie-catalogue",
-  "version": "1.0.0",
-  "description": "Final project for 620 Web Development.",
-  "main": "app.js",
-  "scripts": {
-    "start": "cd server && node bin/www",
-    "test": "cd server && npm run test",
-    "build": "cd client && npm install && npm run build && cd ../server && npm install"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://gitlab.com/dawson2223/620-w23/s01/TeamE/movie-catalogue"
-  },
-  "contributors": [
-    "Mathieu Laramée Pelosse",
-    "Mate Barabas",
-    "Harout Dabbaghian",
-    "Amina Turdalieva",
-    "Céline Tran"
-  ],
-  "license": "ISC",
-  "bugs": {
-    "url": "https://gitlab.com/dawson2223/620-w23/s01/TeamE/movie-catalogue/issues"
-  },
-  "homepage": "https://gitlab.com/dawson2223/620-w23/s01/TeamE/movie-catalogue#readme"
+    "name": "movie-catalogue",
+    "version": "1.0.0",
+    "description": "Final project for 620 Web Development.",
+    "main": "app.js",
+    "scripts": {
+        "start": "cd server && node bin/www",
+        "test": "cd server && npm run test",
+        "build": "cd client && npm install && npm run build && cd ../server && npm install"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://gitlab.com/dawson2223/620-w23/s01/TeamE/movie-catalogue"
+    },
+    "contributors": [
+        "Mathieu Laramée Pelosse",
+        "Mate Barabas",
+        "Harout Dabbaghian",
+        "Amina Turdalieva",
+        "Céline Tran"
+    ],
+    "license": "ISC",
+    "bugs": {
+        "url": "https://gitlab.com/dawson2223/620-w23/s01/TeamE/movie-catalogue/issues"
+    },
+    "homepage": "https://gitlab.com/dawson2223/620-w23/s01/TeamE/movie-catalogue#readme",
+    "dependencies": {
+        "react-router": "^6.8.2",
+        "react-router-dom": "^6.8.2",
+        "route": "^0.2.5",
+        "router": "^1.3.8",
+        "switch": "^0.0.0"
+    }
 }
