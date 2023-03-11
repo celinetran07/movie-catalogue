@@ -1,7 +1,7 @@
 import './App.css';
 import { useState, useEffect } from 'react';
 import Carousel from './Carousel';
-import SearchMovie from './SearchBar';
+import SearchBar from './SearchBar';
 import MovieFilter from './components/MovieFilter';
 import MoviesSortedByVotes from './components/MoviesSortedByVotes';
 import MoviesSortedByTitles from './components/MoviesSortedByTitles';
@@ -42,11 +42,11 @@ useEffect(() => {
 
   return (
     <div className="App">
-    <SearchMovie/>
-     <MovieFilter></MovieFilter> 
-     <MoviesSortedByVotes/>
-     <MoviesSortedByTitles/>
-    {carouselArray.map((movieArray) => <Carousel movies={movieArray} show={6} infiniteLoop={true} />)}
+      <SearchBar/>
+      <MovieFilter/> 
+      <MoviesSortedByVotes/>
+      <MoviesSortedByTitles/>
+      {carouselArray.map((movieArray) => <Carousel movies={movieArray} show={6} infiniteLoop={true} />)}
     </div>
   );
 }

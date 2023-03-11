@@ -1,8 +1,8 @@
 import './App.css';
 import MovieDetails from "./components/MovieDetails.js";
-import {Routes, Route} from 'react-router';
-import { BrowserRouter} from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import MainPage from './MainPage';
+import SearchResults from './components/SearchResults.js';
 
 /**
  * This is the main component that creates routes 
@@ -12,12 +12,13 @@ import MainPage from './MainPage';
 function App() {
   return (
     <div className="App">
-      <BrowserRouter>
+      <Router>
         <Routes>
-          <Route exact path='/' element={<MainPage/>}/>
-          <Route path='/details' element={<MovieDetails />}/>
+          <Route exact path='/' element={<MainPage/>} />
+          <Route path='/details' element={<MovieDetails />} />
+          <Route path='/results' element={<SearchResults />} />
         </Routes>
-      </BrowserRouter>
+      </Router>
     </div>
   );
 }

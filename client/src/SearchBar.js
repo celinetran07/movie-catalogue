@@ -2,30 +2,22 @@ import React, { useState } from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import './SearchBar.css';
-import MovieCard from './MovieCard';
+import { useNavigate } from 'react-router-dom';
 
-function SearchMovie() {
+function SearchBar() {
   const [input, setInput] = useState({
     movie: "",
   });
+  const navigate = useNavigate();
 
-  const [output, setOutput] = useState([]);
-
-  const fetchMovie = async (movie) => {
-    try {
-      const url = `./movies/search/${movie}`;
-      let response = await fetch(url);
-      let data = await response.json();
-    setOutput(data);
-    } catch (error) {
-      console.error(error)
-    } 
-	};
-	
   async function handleClick(event) {
     event.preventDefault();
-	fetchMovie(input.movie);
-  }
+    navigate('/results', {
+      state: {
+        movie: input.movie,
+      }
+    });
+  };
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -35,7 +27,7 @@ function SearchMovie() {
         [name]: value,
       };
     });
-  }
+  };
 
   return (
     <div>
@@ -49,19 +41,13 @@ function SearchMovie() {
           value={input.name}
           onChange={handleChange}
         />
-        <button className="search_button" onClick={handleClick}>
+          <button className="search_button" onClick={handleClick}>
           <FontAwesomeIcon icon={faMagnifyingGlass} />
-        </button>
-        <div className="search_result">
-          {Object.keys(output).map((image, index) =>
-            (<div key={index}>
-            <MovieCard movie={output[image]} />
-            </div>))}
-        </div>
+          </button>
       </form>
     </div>
   );
 }
 
-export default SearchMovie;
+export default SearchBar;
 
