@@ -6,7 +6,7 @@
 - Amina Turdalieva
 - Céline Tran
 
-## Sprint 1
+# Sprint 1
 ## Main Web Application
 ### Main Application Features
 - Display all movies
@@ -33,3 +33,8 @@
 - Paginated display of movies in Database and local movies (if a file has been selected)
 - Ability to insert movies into the database from a local CSV file
 
+# Sprint 2
+## Backend
+- GitLab pipeline deploys to different environments based on branch name
+- Server and Client node modules are cached during build
+- Client now proxies to Server for faster development
