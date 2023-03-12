@@ -4,9 +4,20 @@ const dotenv = require('dotenv');
 
 dotenv.config();
 
+/**
+ * Create .env file in root directory and add the following:
+ * REDIS_URL
+ */
+
 const redisURL = process.env.REDIS_URL;
 let instance;
 
+
+/**
+ * Main database object. Used to connect and interact with database.
+ * 
+ * @author Harout Dabbaghian
+ */
 class RedisClient {
   constructor() {
     if (!instance) {
@@ -19,6 +30,10 @@ class RedisClient {
     return instance;
   }
 
+
+/**
+ * Close the database connection.
+ */
   async close() {
     await instance.client.quit();
     instance = null;

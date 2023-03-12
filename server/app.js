@@ -15,7 +15,7 @@ const session = require('express-session');
 const RedisStore = connectRedis.default;
 
 
-const RedisClient = require('./redis/db');
+const RedisClient = require('./db/redis/db');
 const redisClient = new RedisClient().client;
 
 dotenv.config();
@@ -97,8 +97,6 @@ app.get("/", (req, res) => {
 app.get("/details/:title", (req, res) => movieDetails.getMovieDetails(req, res, req.params.title));
 
 app.get("/search/:title", (req, res) => getMovieByKeyword.getMovieByKeyword(req, res, req.params.title));
-
-
 
 // Routes
 app.use('/movies', movies);
