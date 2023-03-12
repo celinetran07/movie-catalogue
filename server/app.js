@@ -2,9 +2,6 @@ const cors = require("cors");
 const express = require('express');
 const app = express();
 const path = require("path");
-const movieDetails = require("./controller/getMovieDetails");
-const getMovieByKeyword = require("./controller/getMovieByKeyword");
-const { OAuth2Client } = require('google-auth-library');
 const bodyParser = require("body-parser");
 const dotenv = require('dotenv');
 const compression = require("compression");
@@ -43,20 +40,15 @@ app.use(session({
     }
 }));
 
+// Routes
 app.use('/google', auth);
 
+app.use('/movies', movies);
 
 app.get("/", (req, res) => {
     res.sendFile(path.resolve("../client/build/index.html"));
 });
 
-
-app.get("/details/:title", (req, res) => movieDetails.getMovieDetails(req, res, req.params.title));
-
-app.get("/search/:title", (req, res) => getMovieByKeyword.getMovieByKeyword(req, res, req.params.title));
-
-// Routes
-app.use('/movies', movies);
 
 // Default 404 route
 app.use((req, res) => res.sendStatus(404));

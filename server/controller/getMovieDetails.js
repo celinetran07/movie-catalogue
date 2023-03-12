@@ -1,6 +1,7 @@
 const DB = require('../db/mongo/db');
 const cache = require('memory-cache');
 const db = new DB();
+var mongoObjId = require("mongodb").ObjectId
 
 const collectionmovies = 'movies';
 
@@ -11,16 +12,16 @@ const collectionmovies = 'movies';
  * @param title The movie title (req.params.title)
  * @author Amina Turdalieva
  */
-async function getMovieDetails(req, res, title) {
+async function getMovieDetails(req, res, id) {
     try {
-        let movie = cache.get(title);
-        console.log(`getMovie '${title}' from cache`);
+        let movie = cache.get(id);
+        console.log(`getMovie '${id}' from cache`);
         if (!movie) {
-            console.log(`getMovieDataMongo '${title}' before cache`);
+            console.log(`getMovieDataMongo '${id}' before cache`);
             // Get Data From Database
-            movie = await getMovieDataMongo(title);
+            movie = await getMovieDataMongo(id);
             // Cache Data
-            cache.put(title, movie);
+            cache.put(id, movie);
         }
         if (movie) {
           res.status(200).json(movie);
@@ -38,11 +39,11 @@ async function getMovieDetails(req, res, title) {
  * @returns [Object] The movie data
  * @author Amina Turdalieva
  */
-async function getMovieDataMongo(title) {
+async function getMovieDataMongo(id) {
     try {
         const collection = db.db.collection(collectionmovies);
-        //if title exist in the database, send all its info
-        const movie = await collection.find({ title: title }).toArray();
+        //if id exist in the database, send all its info
+        const movie = await collection.find({ _id : mongoObjId(id) }).toArray();
         return movie;
     } catch (err) {
         throw Error('Error in getMovieDataMongo' + err);
