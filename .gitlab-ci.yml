@@ -88,5 +88,5 @@ deploy-to-development:
     - "az login --allow-no-subscriptions --service-principal -u $AZ_SP_ID -p $AZ_SP_SECRET --tenant $AZ_TENANT"
   script:
     - zip -r deploy.zip client/build server ./package.json
-    - "az webapp config appsettings set --resource-group $RESOURCE_GROUP_NAME --name $APP_NAME --settings ATLAS_URI=$ATLAS_URI DB_NAME=$DB_NAME AZURE_SAS=$AZURE_SAS AZURE_CONTAINER=$AZURE_CONTAINER AZURE_RESOURCE=$AZURE_RESOURCE"
+    - "az webapp config appsettings set --resource-group $RESOURCE_GROUP_NAME --name $APP_NAME --settings ATLAS_URI=$ATLAS_URI DB_NAME=$DB_NAME AZURE_SAS=$AZURE_SAS AZURE_CONTAINER=$AZURE_CONTAINER AZURE_RESOURCE=$AZURE_RESOURCE REACT_APP_GOOGLE_CLIENT_ID=$GOOGLE_CLIENT_ID GOOGLE_CLIENT_ID=$GOOGLE_CLIENT_ID REDIS_URL=$REDIS_URL SECRET=$SECRET"
     - "az webapp deployment source config-zip --resource-group $RESOURCE_GROUP_NAME --name $APP_NAME --src deploy.zip"

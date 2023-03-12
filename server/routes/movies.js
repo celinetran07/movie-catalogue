@@ -5,7 +5,6 @@ let getMovieByKeyword = require("../controller/getMovieByKeyword");
 let getMoviesByGenre = require("../controller/getMoviesByGenre");
 let getMoviesByVotes = require("../controller/getMoviesByVotes");
 let getMoviesByTitles = require("../controller/getMoviesByTitles");
-const path = require('path');
 const express = require('express');
 const router = express.Router();
 
