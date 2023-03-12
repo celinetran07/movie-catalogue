@@ -21,7 +21,7 @@ function App() {
 
   const fetchUser = async () => {
     try {
-      const response = await fetch("./auth/user/");
+      const response = await fetch("./google/auth/user/");
       const data = await response.json();
       if (data && data.user && data.user.name) {
         setUserName(data.user.name);
@@ -29,7 +29,6 @@ function App() {
         setUserName("");
       }
     } catch (error) {
-      console.error(error);
       setUserName("");
     }
   };
@@ -40,7 +39,7 @@ function App() {
   }, []);
 
   const handleLogin = async (googleData) => {
-    const res = await fetch("./auth/", {
+    const res = await fetch("./google/auth/", {
       method: "POST",
       body: JSON.stringify({
         token: googleData.credential,
@@ -58,12 +57,12 @@ function App() {
   };
 
   const handleLogout = async () => {
-    await fetch("./logout/");
+    await fetch("./google/logout/");
     setUserName("");
   };
 
   const protectedRoute = async () => {
-    const response = await fetch("./protected/");
+    const response = await fetch("./google/protected/");
     if (response.status === 200) {
       alert("You are authorized to see this!");
     } else if (response.status === 401) {
