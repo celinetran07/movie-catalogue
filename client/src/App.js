@@ -19,8 +19,24 @@ function App() {
     }
   };
 
+  const fetchUser = async () => {
+    try {
+      const response = await fetch("./auth/user/");
+      const data = await response.json();
+      if (data && data.user && data.user.name) {
+        setUserName(data.user.name);
+      } else {
+        setUserName("");
+      }
+    } catch (error) {
+      console.error(error);
+      setUserName("");
+    }
+  };
+
   useEffect(() => {
     fetchMovies();
+    fetchUser();
   }, []);
 
   const handleLogin = async (googleData) => {
