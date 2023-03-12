@@ -91,16 +91,7 @@ function MainPage() {
   }, [allMovies]);
 
   return (
-    <>
-      <div className="App">
-        <SearchMovie />
-        <MovieFilter />
-        <MoviesSortedByVotes />
-        <MoviesSortedByTitles />
-        {carouselArray.map((movieArray) => (
-          <Carousel movies={movieArray} show={6} infiniteLoop={true} />
-        ))}
-      </div>
+    <><>
       <div className="App">
         <h2>Welcome {username ? username : 'Anonymous'}</h2>
         {!username && (
@@ -117,6 +108,14 @@ function MainPage() {
         <button onClick={handleLogout}>Logout</button>
         <button onClick={protectedRoute}>Test protected</button>
         <h2> Hello </h2>
+      </div></><div className="App">
+        <SearchMovie />
+        <MovieFilter />
+        <MoviesSortedByVotes />
+        <MoviesSortedByTitles />
+        {carouselArray.map((movieArray) => (
+          <Carousel movies={movieArray} show={6} infiniteLoop={true} />
+        ))}
       </div></>
   );
 }
