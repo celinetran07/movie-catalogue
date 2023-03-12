@@ -1,6 +1,15 @@
 const { OAuth2Client } = require('google-auth-library');
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
+
+/**
+ * Middleware to check if user is authenticated
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * @author: Harout Dabbaghian
+ * @returns 401 if user is not authenticated
+ */
 const isAuthenticated = (req, res, next) => {
     if (!req.session.user) {
         return res.sendStatus(401); // unauthorized
@@ -8,6 +17,15 @@ const isAuthenticated = (req, res, next) => {
     next();
 };
 
+/**
+ * Authenticates user using google auth
+ * @param {*} req 
+ * @param {*} res 
+ * @returns 200 if user is authenticated
+ * @returns 401 if user is not authenticated
+ * @returns 500 if there is an error
+ * @author: Harout Dabbaghian
+ */
 const authenticateUser = async (req, res) => {
     const { token } = req.body;
     const ticket = await client.verifyIdToken({
@@ -28,6 +46,14 @@ const authenticateUser = async (req, res) => {
     });
 };
 
+/**
+ * Logs out user by destroying session
+ * @param {*} req 
+ * @param {*} res 
+ * @returns 200 if user is logged out
+ * @returns 500 if there is an error
+ * @author: Harout Dabbaghian
+ */
 const logoutUser = (req, res) => {
     req.session.destroy(function (err) {
         if (err) {
