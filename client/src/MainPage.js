@@ -1,7 +1,6 @@
 import './App.css';
 import { useState, useEffect } from 'react';
 import Carousel from './Carousel';
-import SearchBar from './SearchBar';
 import MovieFilter from './components/MovieFilter';
 import MoviesSortedByVotes from './components/MoviesSortedByVotes';
 import MoviesSortedByTitles from './components/MoviesSortedByTitles';
@@ -42,7 +41,6 @@ useEffect(() => {
 
   return (
     <div className="App">
-      <SearchBar/>
       <MovieFilter/> 
       <MoviesSortedByVotes/>
       <MoviesSortedByTitles/>
