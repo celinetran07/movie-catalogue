@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
-import './SearchBar.css';
+import '../SearchBar.css';
 import { useNavigate } from 'react-router-dom';
 
 function SearchBar() {
