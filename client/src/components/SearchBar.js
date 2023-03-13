@@ -5,18 +5,31 @@ import '../SearchBar.css';
 import { useNavigate } from 'react-router-dom';
 
 function SearchBar() {
-  const [input, setInput] = useState({
+  let [input, setInput] = useState({
     movie: "",
   });
   const navigate = useNavigate();
 
+  let fetchMovie = async (movie) => {
+    try {
+      const url = `./movies/search/${movie}`;
+      let response = await fetch(url);
+      let data = await response.json();
+
+      navigate('/results', {
+        state: {
+          movies: data,
+        }
+      });
+
+    } catch (error) {
+      console.error(error)
+    } 
+	};
+
   async function handleClick(event) {
     event.preventDefault();
-    navigate('/results', {
-      state: {
-        movie: input.movie,
-      }
-    });
+    fetchMovie(input.movie);
   };
 
   function handleChange(event) {
@@ -41,7 +54,7 @@ function SearchBar() {
           value={input.name}
           onChange={handleChange}
         />
-          <button className="search_button" onClick={handleClick}>
+        <button className="search_button" onClick={handleClick}>
           <FontAwesomeIcon icon={faMagnifyingGlass} />
           </button>
       </form>

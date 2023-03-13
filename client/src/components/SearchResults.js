@@ -1,25 +1,10 @@
-import React, { useState, useEffect } from "react";
 import MovieCard from "../MovieCard";
 import { useLocation } from "react-router";
 import "../SearchBar.css";
 
-function SearchResults() {
-  const [output, setOutput] = useState([]);
+function SearchResults() { 
   const location = useLocation();
-  const movie = location.state?.movie;
-
-  useEffect(() => {
-    data();
-  }, []);
-  const data = async () => {
-    try {
-      const response = await fetch(`./movies/search/${movie}`);
-      let data = await response.json();
-      setOutput(data);
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  const movies = location.state?.movies;
 
   return (
     <div className="movie-page">
@@ -27,11 +12,11 @@ function SearchResults() {
         <div className="header">
           <h1>Search Results</h1>
         </div>
-        {output.length > 0 ? (
+        {movies.length > 0 ? (
           <div className="movie-grid">
-            {Object.keys(output).map((image, index) => (
+            {Object.keys(movies).map((movie, index) => (
               <div key={index}>
-                <MovieCard movie={output[image]} />
+                <MovieCard movie={movies[movie]} />
               </div>
             ))}
           </div>
