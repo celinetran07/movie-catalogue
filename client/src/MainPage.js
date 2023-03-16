@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { GoogleLogin } from '@react-oauth/google';
 import Carousel from './Carousel';
-import SearchMovie from './SearchBar';
-import MovieFilter from './components/MovieFilter';
-import MoviesSortedByVotes from './components/MoviesSortedByVotes';
-import MoviesSortedByTitles from './components/MoviesSortedByTitles';
+import Nav from './Nav';
+import './MainPage.scss';
 
 function MainPage() {
   const [username, setUserName] = useState('');
@@ -109,10 +107,9 @@ function MainPage() {
         <button onClick={protectedRoute}>Test protected</button>
         <h2> Hello </h2>
       </div></><div className="App">
-        <SearchMovie />
-        <MovieFilter />
-        <MoviesSortedByVotes />
-        <MoviesSortedByTitles />
+        <div className="Nav-bar">
+          <Nav />
+        </div>
         {carouselArray.map((movieArray) => (
           <Carousel movies={movieArray} show={6} infiniteLoop={true} />
         ))}
