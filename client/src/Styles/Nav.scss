@@ -1,0 +1,23 @@
+ $nav-color: #00897B;
+ .Nav{
+     background-color: $nav-color;
+     box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+     display: flex;
+     width:auto;
+     height:120px;
+ }
+ .Search{
+    flex:1;
+ }
+ .filter{
+    flex:1;
+ }
+ .sort-votes{
+    flex:left;
+ }
+ .logIn{
+    flex:right;
+ }
+ .sort-titles{
+    flex:left;
+ }
