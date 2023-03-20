@@ -5,8 +5,17 @@ import SearchMovie from './SearchBar';
 import MovieFilter from './components/MovieFilter';
 import MoviesSortedByVotes from './components/MoviesSortedByVotes';
 import MoviesSortedByTitles from './components/MoviesSortedByTitles';
+import { useTranslation, Trans } from 'react-i18next';
+
+// used for static translation
+const lngs = {
+  en: { nativeName: 'English' },
+  fr: { nativeName: 'French' }
+};
 
 function MainPage() {
+  const { t, i18n} = useTranslation();
+
   const [username, setUserName] = useState('');
   const [allMovies, setAllMovies] = useState([]);
 
@@ -93,6 +102,20 @@ function MainPage() {
   return (
     <><>
       <div className="App">
+        <div>
+            {Object.keys(lngs).map((lng) => (
+              <button key={lng} style={{ fontWeight: i18n.resolvedLanguage === lng ? 'bold' : 'normal' }} type="submit" onClick={() => i18n.changeLanguage(lng)}>
+                {lngs[lng].nativeName}
+              </button>
+            ))}
+        </div>
+        {/* Testing language translation with  */}
+        <p>
+          <Trans i18nKey="description.part1">
+            Edit <code>src/App.js</code> and save to reload.
+          </Trans>
+        </p>
+        {t('description.part2')}
         <h2>Welcome {username ? username : 'Anonymous'}</h2>
         {!username && (
           <GoogleLogin
