@@ -2,6 +2,11 @@ import MovieCard from "../MovieCard";
 import { useLocation } from "react-router";
 import "../SearchBar.css";
 
+/**
+ * This will render a react page containing the results from the search bar.
+ * @returns React App Component containing all movie cards found from the user's search.
+ * @author Celine Tran
+ */
 function SearchResults() { 
   const location = useLocation();
   const movies = location.state?.movies;

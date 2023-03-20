@@ -1,6 +1,12 @@
 import SearchBar from "./SearchBar";
 import '../NavBar.css';
 import { Link } from "react-router-dom";
+
+/**
+ * This is the navigation bar for the website. 
+ * @returns React App Component listing link to all user accessible pages.
+ * @author Celine Tran
+ */
 function NavBar() {
 	return (
 		<nav>

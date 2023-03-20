@@ -4,6 +4,11 @@ import MovieCard from "../MovieCard";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSquareXmark } from "@fortawesome/free-solid-svg-icons";
 
+/**
+ * This is the implementation of the watchlist. It will look through the API containing the user's watchlist movies and display its moviecards.
+ * @returns React App Component containing the search form and a submit button.
+ * @author Celine Tran
+ */
 function WatchList() {
   //fetches movies from search movies with word <man> as temporary sample
   const [output, setOutput] = useState([]);

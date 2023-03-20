@@ -4,6 +4,11 @@ import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import '../SearchBar.css';
 import { useNavigate } from 'react-router-dom';
 
+/**
+ * This is the implementation of the search bar. It will look through the API for the movie entered by the user on form submit.
+ * @returns React App Component containing the search form and a submit button.
+ * @author Celine Tran
+ */
 function SearchBar() {
   let [input, setInput] = useState({
     movie: "",
