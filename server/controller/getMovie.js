@@ -1,4 +1,4 @@
-const DB = require('../db/db');
+const DB = require('../db/mongo/db');
 const cache = require('memory-cache');
 const db = new DB();
 
@@ -38,11 +38,11 @@ async function getMovie(req, res) {
  * @returns [Object] The movie data
  * @author Harout Dabbaghian
  */
-async function getMovieDataMongo(title) {
+async function getMovieDataMongo(imageUrl) {
     try {
         const collection = db.db.collection(collectionmovies);
         //if title exist in the database, send it description, year, rating, title
-        const movies = await collection.find({ title: title }, { projection: { _id: 0, title: 1, overview: 1, release_date: 1, vote_average: 1 } }).toArray();
+        const movies = await collection.find({ imageUrl: imageUrl }, { projection: { _id: 0, title: 1, overview: 1, release_date: 1, vote_average: 1 } }).toArray();
         return movies;
     } catch (err) {
         throw Error('Error in getMovieDataMongo' + err);

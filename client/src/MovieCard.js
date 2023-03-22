@@ -1,40 +1,29 @@
-import { useState, useEffect, useRef } from 'react';
-import HoverOver  from './HoverOver';
+import { useState, useEffect, useRef } from "react";
+import HoverOver from "./HoverOver";
 import DetailsHover from "./DetailsHover";
 import './MovieCard.css';
-import MovieDetails from "./components/MovieDetails.js"
+import { Link } from 'react-router-dom';
 
-function MovieCard({movie}){
-    const dropdownRef = useRef(null);
-    const [isMovieDropDown, setMovieDropDown] = useState(false);
-    const [isShown, setIsShown] = useState(false);
-    
-    const closeHoverMenu = () => {
-        setMovieDropDown(false);
-    };
+function MovieCard({ movie }) {
+  const dropdownRef = useRef(null);
+  const [isMovieDropDown, setMovieDropDown] = useState(false);
+  const [isShown, setIsShown] = useState(false);
+  console.log("image url:" + movie.imageUrl);
+  console.log("title:"+movie.title);
+  const closeHoverMenu = () => {
+    setMovieDropDown(false);
+  };
 
-    HoverOver(dropdownRef, closeHoverMenu);
-
-    const showDetails = (event) => {   
-        setIsShown(true);
-    }
-    
-    const closeDetails = (event) => {
-        setIsShown(false);
-    }    
-    
+  HoverOver(dropdownRef, closeHoverMenu);
 
     return(
         <div className="MovieCard">
-            <div className="MovieImage" ref={dropdownRef}>
-                <img src={movie.imageUrl} alt={movie.title} onMouseOver={() => setMovieDropDown(true)} />
+            <div className="MovieImage" ref={dropdownRef}> 
                 {/* {isMovieDropDown &&<DetailsHover movieInfo={movie}/>} */}
-                <button onClick={ e=> showDetails(e)}> See more details ... </button>
+                <Link to='/details' state={{id : movie._id}}>
+                    <img src={movie.imageUrl} alt="movie poster" onMouseOver={() => setMovieDropDown(true)}/>
+                </Link>
             </div>
-            <div className="MovieTitle">
-                <p> {movie.title}</p>
-            </div>
-            {isShown && <MovieDetails title={movie.title} closeDetails={closeDetails} />} 
         </div>
     );
 }

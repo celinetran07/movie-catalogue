@@ -6,7 +6,7 @@
 - Amina Turdalieva
 - Céline Tran
 
-## Sprint 1
+# Sprint 1
 ## Main Web Application
 ### Main Application Features
 - Display all movies
@@ -32,4 +32,27 @@
 - Only upload movies that are not already in the database (currently based off of `imageUrl` field)
 - Paginated display of movies in Database and local movies (if a file has been selected)
 - Ability to insert movies into the database from a local CSV file
+
+# Sprint 2
+
+## Frontend
+- Google-Auth setup on client-side
+
+
+## Backend
+- GitLab pipeline deploys to different environments based on branch name
+- Server and Client node modules are cached during build
+- Client now proxies to Server for faster development
+
+### DB
+- Integrated Redis DB on server-side for faster data retrieval and improved performance
+
+### Google Auth
+- Modularized Google-Auth process on server-side for improved maintainability and code reuse
+- Added new routes for Google on server-side, defining endpoints and HTTP methods for Google-related requests
+- Overall enhancements to application functionality and performance, improving user experience
+
+### Dynamic translation
+- Conducted an investigation into the Translation API and created a prototype for it.
+
 

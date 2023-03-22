@@ -3,7 +3,6 @@ import MovieCard from './MovieCard';
 import './Carousel.css';
 
 function Carousel({movies, show, infiniteLoop}) {
-
     //Index for tracking movies
     const [currentIndex, setCurrentIndex] = useState(0);
     const [length, setLength] = useState(movies.length);
@@ -81,7 +80,7 @@ function Carousel({movies, show, infiniteLoop}) {
             output.push(movies[length - 1 - index]);
         }
         output.reverse();
-        return output;
+        //return output;
     }
 
     const renderExtraNext = () => {
@@ -89,7 +88,7 @@ function Carousel({movies, show, infiniteLoop}) {
         for (let index = 0; index < show; index++) {
             output.push(movies[index]);
         }
-        return output;
+        //return output;
     }
     
     /**
@@ -123,7 +122,7 @@ function Carousel({movies, show, infiniteLoop}) {
                             (length > show && isRepeating) &&
                             renderExtraPrev()
                         }
-                        { <MovieCard movie={movies} />}
+                        { movies.map((image) => <MovieCard movie={image} />)}
                         {
                            (length > show && isRepeating) &&
                            renderExtraNext()
