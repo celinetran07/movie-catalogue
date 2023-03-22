@@ -26,7 +26,9 @@ i18n
             vote: 'Vote average', 
             genre: 'Genres', 
             sortTitle: 'Sort By Title a-z', 
-            sortVotes: 'Sort By Votes'
+            sortVotes: 'Sort By Votes', 
+            home:'Home', 
+            watchlist: 'Watchlist'
           }
         }
       },
@@ -44,7 +46,9 @@ i18n
             vote: 'Moyenne des votes', 
             genre: 'Genre', 
             sortTitle: 'Trier Par Titre a-z',
-            sortVotes: 'Trier Par Votes'
+            sortVotes: 'Trier Par Votes', 
+            home:'Accueil', 
+            watchlist: 'À regarder', 
           }
         }
       }, 
@@ -62,7 +66,9 @@ i18n
             vote: 'Средний балл', 
             genre: 'Жанр', 
             sortTitle: 'Сортировать по названию а-я',
-            sortVotes: 'Сортировать по голосам'
+            sortVotes: 'Сортировать по голосам',
+            home:'Домашняя страница', 
+            watchlist: 'Cмотреть'
           }
         }
       },       

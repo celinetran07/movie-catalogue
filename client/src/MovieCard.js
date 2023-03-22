@@ -8,8 +8,6 @@ function MovieCard({ movie }) {
   const dropdownRef = useRef(null);
   const [isMovieDropDown, setMovieDropDown] = useState(false);
   const [isShown, setIsShown] = useState(false);
-  console.log("image url:" + movie.imageUrl);
-  console.log("title:"+movie.title);
   const closeHoverMenu = () => {
     setMovieDropDown(false);
   };

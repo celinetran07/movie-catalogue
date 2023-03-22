@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { GoogleLogin } from '@react-oauth/google';
 import Carousel from './Carousel';
-import SearchMovie from './SearchBar';
 import MovieFilter from './components/MovieFilter';
 import MoviesSortedByVotes from './components/MoviesSortedByVotes';
 import MoviesSortedByTitles from './components/MoviesSortedByTitles';
@@ -126,7 +125,6 @@ function MainPage() {
         <button onClick={protectedRoute}>{t('description.test')}</button>
         <h2> {t('description.hello')} </h2>
       </div></><div className="App">
-        <SearchMovie />
         <MovieFilter />
         <MoviesSortedByVotes />
         <MoviesSortedByTitles />
