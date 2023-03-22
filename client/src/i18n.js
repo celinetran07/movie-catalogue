@@ -15,19 +15,25 @@ i18n
       en: {
         translation: {
           description: {
-            part1: 'Edit <1>src/App.js</1> and save to reload.',
-            part2: 'Learn React'
+            part1: 'Hello',
+            part2: 'Search',
+            part3: 'Welcome', 
+            part4: 'Logout', 
+            part5: 'Test Protected',
           }
         }
       },
       fr: {
         translation: {
           description: {
-            part1: 'Modifie <1>src/App.js</1> et sauvegarde pour rafraichir',
-            part2: 'Apprend React'
+            part1: 'Bonjour',
+            part2: 'Recherche', 
+            part3: 'Bienvenue', 
+            part4: 'Déconnection', 
+            part5: 'Test protégé'
           }
         }
-      }
+      },    
     }
   });
 

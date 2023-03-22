@@ -3,8 +3,11 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import './SearchBar.css';
 import MovieCard from './MovieCard';
+import { useTranslation, Trans } from 'react-i18next';
 
 function SearchMovie() {
+  const { t, i18n} = useTranslation();
+
   const [input, setInput] = useState({
     movie: "",
   });
@@ -45,7 +48,7 @@ function SearchMovie() {
           className="search_input"
           id="search"
           type="text"
-          placeholder="Search..." 
+          placeholder={t('description.part2')}
           value={input.name}
           onChange={handleChange}
         />

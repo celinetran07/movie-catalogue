@@ -110,13 +110,13 @@ function MainPage() {
             ))}
         </div>
         {/* Testing language translation with  */}
-        <p>
+        {/* <p>
           <Trans i18nKey="description.part1">
             Edit <code>src/App.js</code> and save to reload.
           </Trans>
         </p>
-        {t('description.part2')}
-        <h2>Welcome {username ? username : 'Anonymous'}</h2>
+        {t('description.part2')} */}
+        <h2> {t('description.part3')} {username ? username : 'Anonymous'}</h2>
         {!username && (
           <GoogleLogin
             buttonText="Login"
@@ -128,9 +128,9 @@ function MainPage() {
           >
           </GoogleLogin>
         )}
-        <button onClick={handleLogout}>Logout</button>
+        <button onClick={handleLogout}> {t('description.part4')} </button>
         <button onClick={protectedRoute}>Test protected</button>
-        <h2> Hello </h2>
+        <h2> {t('description.part1')} </h2>
       </div></><div className="App">
         <SearchMovie />
         <MovieFilter />
