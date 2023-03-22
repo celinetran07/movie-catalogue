@@ -48,7 +48,7 @@ function SearchMovie() {
           className="search_input"
           id="search"
           type="text"
-          placeholder={t('description.part2')}
+          placeholder={t('description.search')}
           value={input.name}
           onChange={handleChange}
         />

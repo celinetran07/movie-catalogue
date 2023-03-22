@@ -10,7 +10,8 @@ import { useTranslation, Trans } from 'react-i18next';
 // used for static translation
 const lngs = {
   en: { nativeName: 'English' },
-  fr: { nativeName: 'French' }
+  fr: { nativeName: 'Français' }, 
+  ru: { nativeName: 'Русский' }
 };
 
 function MainPage() {
@@ -109,14 +110,7 @@ function MainPage() {
               </button>
             ))}
         </div>
-        {/* Testing language translation with  */}
-        {/* <p>
-          <Trans i18nKey="description.part1">
-            Edit <code>src/App.js</code> and save to reload.
-          </Trans>
-        </p>
-        {t('description.part2')} */}
-        <h2> {t('description.part3')} {username ? username : 'Anonymous'}</h2>
+        <h2> {t('description.welcome')} {username ? username : 'Anonymous'}</h2>
         {!username && (
           <GoogleLogin
             buttonText="Login"
@@ -128,9 +122,9 @@ function MainPage() {
           >
           </GoogleLogin>
         )}
-        <button onClick={handleLogout}> {t('description.part4')} </button>
-        <button onClick={protectedRoute}>Test protected</button>
-        <h2> {t('description.part1')} </h2>
+        <button onClick={handleLogout}> {t('description.logout')} </button>
+        <button onClick={protectedRoute}>{t('description.test')}</button>
+        <h2> {t('description.hello')} </h2>
       </div></><div className="App">
         <SearchMovie />
         <MovieFilter />
