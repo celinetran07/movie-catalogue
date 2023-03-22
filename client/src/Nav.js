@@ -1,7 +1,5 @@
 import SearchBar from './components/SearchBar';
-import MovieFilter from './components/MovieFilter';
-import MoviesSortedByVotes from './components/MoviesSortedByVotes';
-import MoviesSortedByTitles from './components/MoviesSortedByTitles';
+import Burger from './Burger';
 import './Styles/Nav.scss';
 import React, { useState, useEffect } from 'react';
 import { GoogleLogin } from '@react-oauth/google';
@@ -64,16 +62,9 @@ function Nav() {
     };
     
     return (
-        <nav className='Nav'>
-            <div className='filter'>
-                <MovieFilter />
-            </div>
-            <div className='sort-votes'>
-                <MoviesSortedByVotes />
-            </div>
-            <div className='sort-titles'>
-                <MoviesSortedByTitles />
-            </div>
+        <nav className='Nav' id='outer-container'>
+          <Burger pageWrapId={'page-wrap'} outerContainerId={'outer-container'}/>
+          <div id='page-wrap'>     
            <div className='Search'>
                 <SearchBar />
             </div>
@@ -100,6 +91,7 @@ function Nav() {
 					<li><Link to="/watchlist">Watchlist</Link></li>
 				</ul>
 			</div>
+      </div>
         </nav>
     );
 }
