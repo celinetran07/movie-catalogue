@@ -1,10 +1,11 @@
-import SearchMovie from './SearchBar';
+import SearchBar from './components/SearchBar';
 import MovieFilter from './components/MovieFilter';
 import MoviesSortedByVotes from './components/MoviesSortedByVotes';
 import MoviesSortedByTitles from './components/MoviesSortedByTitles';
 import './Styles/Nav.scss';
 import React, { useState, useEffect } from 'react';
 import { GoogleLogin } from '@react-oauth/google';
+import { Link } from "react-router-dom";
 
 
 function Nav() {
@@ -63,7 +64,7 @@ function Nav() {
     };
     
     return (
-        <div className='Nav'>
+        <nav className='Nav'>
             <div className='filter'>
                 <MovieFilter />
             </div>
@@ -74,7 +75,7 @@ function Nav() {
                 <MoviesSortedByTitles />
             </div>
            <div className='Search'>
-                <SearchMovie />
+                <SearchBar />
             </div>
             <div className="logIn">
                 <h2>Welcome {username ? username : 'Anonymous'}</h2>
@@ -84,7 +85,7 @@ function Nav() {
                         onSuccess={handleLogin}
                         onFailure={handleError}
                         cookiePolicy={"single_host_origin"}
-                        responseType="code,token"
+                        responseType="code,token" 
                         scope="https://www.googleapis.com/auth/userinfo.profile"
                     >
                     </GoogleLogin>
@@ -93,7 +94,13 @@ function Nav() {
                 <button onClick={protectedRoute}>Test protected</button>
                 <h2> Hello </h2>
             </div>
-        </div>
+            <div>
+				<ul id="navbar">
+					<li><Link to="/">Home</Link></li>
+					<li><Link to="/watchlist">Watchlist</Link></li>
+				</ul>
+			</div>
+        </nav>
     );
 }
 export default Nav;

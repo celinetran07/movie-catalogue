@@ -1,24 +1,28 @@
-import './App.css';
+import "./App.css";
+import MainPage from "./MainPage";
+import WatchList from "./components/WatchList";
 import MovieDetails from "./components/MovieDetails.js";
-import {Routes, Route} from 'react-router';
-import { BrowserRouter} from 'react-router-dom';
-import MainPage from './MainPage';
+import SearchResults from "./components/SearchResults.js";
+import { Route, Routes } from "react-router-dom";
+
 
 /**
- * This is the main component that creates routes 
- * @returns React App Component with 2 routes: Main page(on localhost:8080/) and MovieDetails (on localhost:8080/details)
- * @author Amina Turdalieva
+ * This is the main component that creates routes
+ * @returns React App Component with all routes within website such as Main page(on localhost:8080/), MovieDetails(on localhost:8080/details), etc.
+ * @author Amina Turdalieva, Celine Tran
  */
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
+    <>
+      <div className="App">
         <Routes>
-          <Route exact path='/' element={<MainPage/>}/>
-          <Route path='/details' element={<MovieDetails />}/>
+          <Route exact path="/" element={<MainPage />} />
+          <Route path="/details" element={<MovieDetails />} />
+          <Route path="/results" element={<SearchResults />} />
+          <Route path="/watchlist" element={<WatchList />} />
         </Routes>
-      </BrowserRouter>
-    </div>
+      </div>
+    </>
   );
 }
 

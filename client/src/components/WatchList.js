@@ -1,23 +1,51 @@
-import React, { useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
+import React, { useState, useEffect } from "react";
 import "../WatchList.css";
+import MovieCard from "../MovieCard";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faSquareXmark } from "@fortawesome/free-solid-svg-icons";
 
+/**
+ * This is the implementation of the watchlist. It will look through the API containing the user's watchlist movies and display its moviecards.
+ * @returns React App Component containing the search form and a submit button.
+ * @author Celine Tran
+ */
 function WatchList() {
-  const [watchListMovies, setWatchListMovies] = useState([]);
-
-  // [{"imageUrl":"https://image.tmdb.org/t/p/original/z0HOfkCxd3QhEUfC3tR0s6U4ajp.jpg","title":"The Remaining"},{"imageUrl":"https://image.tmdb.org/t/p/original/9vTf02WXyldeKN4kfwZRwwI4XbG.jpg","title":"Mainstream"},{"imageUrl":"https://image.tmdb.org/t/p/original/fz9QrK7OF4EoQbdSO8KSPgJWiZB.jpg","title":"Allan Quatermain and the Lost City of Gold"},{"imageUrl":"https://image.tmdb.org/t/p/original/tzg5AEEu1T7nFOCq4gKbGBObhdk.jpg","title":"The Main Event"}]
-  
-  const fetchWatchList = async (movie) => {
-    const url = `some path to watchlist api`;
-    let response = await fetch(url);
-    let data = await response.json();
-    setWatchListMovies(data);
+  //fetches movies from search movies with word <man> as temporary sample
+  const [output, setOutput] = useState([]);
+  useEffect(() => {
+    data();
+  }, []);
+  const data = async () => {
+    try {
+      const response = await fetch(`./movies/search/man`);
+      let data = await response.json();
+      setOutput(data);
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   return (
-    <div>
-      <p>Hello!</p>
+    <div className="movie-page">
+      <div className="container">
+        <div className="header">
+          <h1>My WatchList</h1>
+        </div>
+      {output.length > 0 ? (
+        <div className="movie-grid" >
+          {Object.keys(output).map((image, index) => (
+            <div key={index}>
+              <button className="remove-btn">
+                <FontAwesomeIcon icon={faSquareXmark} />
+              </button>
+              <MovieCard movie={output[image]} />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <h2 className="no_movies"> No movies in your watchlist, add some! </h2>
+        )}
+        </div>
     </div>
   );
 }

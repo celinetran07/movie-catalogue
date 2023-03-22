@@ -16,9 +16,6 @@ function MainPage() {
       console.error(error);
     }
   };
-
-
-
   
   useEffect(() => {
     fetchMovies();
@@ -45,7 +42,7 @@ function MainPage() {
         <div className="Nav-bar">
           <Nav />
         </div>
-        <div className="carousel-content">      
+        <div className="carousel-holder">      
         {carouselArray.map((movieArray) => (
           <Carousel movies={movieArray} show={6} infiniteLoop={true} />
         ))}
