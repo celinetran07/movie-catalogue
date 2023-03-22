@@ -1,31 +1,41 @@
 import React, { useState } from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
-import './SearchBar.css';
-import MovieCard from './MovieCard';
+import '../SearchBar.css';
+import { useNavigate } from 'react-router-dom';
 
-function SearchMovie() {
-  const [input, setInput] = useState({
+/**
+ * This is the implementation of the search bar. It will look through the API for the movie entered by the user on form submit.
+ * @returns React App Component containing the search form and a submit button.
+ * @author Celine Tran
+ */
+function SearchBar() {
+  let [input, setInput] = useState({
     movie: "",
   });
+  const navigate = useNavigate();
 
-  const [output, setOutput] = useState([]);
-
-  const fetchMovie = async (movie) => {
+  let fetchMovie = async (movie) => {
     try {
       const url = `./movies/search/${movie}`;
       let response = await fetch(url);
       let data = await response.json();
-    setOutput(data);
+
+      navigate('/results', {
+        state: {
+          movies: data,
+        }
+      });
+
     } catch (error) {
       console.error(error)
     } 
 	};
-	
+
   async function handleClick(event) {
     event.preventDefault();
-	fetchMovie(input.movie);
-  }
+    fetchMovie(input.movie);
+  };
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -35,7 +45,7 @@ function SearchMovie() {
         [name]: value,
       };
     });
-  }
+  };
 
   return (
     <div>
@@ -51,17 +61,11 @@ function SearchMovie() {
         />
         <button className="search_button" onClick={handleClick}>
           <FontAwesomeIcon icon={faMagnifyingGlass} />
-        </button>
-        <div className="search_result">
-          {Object.keys(output).map((image, index) =>
-            (<div key={index}>
-            <MovieCard movie={output[image]} />
-            </div>))}
-        </div>
+          </button>
       </form>
     </div>
   );
 }
 
-export default SearchMovie;
+export default SearchBar;
 
