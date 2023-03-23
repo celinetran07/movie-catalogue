@@ -1,8 +1,11 @@
-import {useState, useEffect} from "react";
+import {useState} from "react";
 import Carousel from '../Carousel';
 
-function MovieFilter(props) {
+let genres;
+
+function MovieFilter() {
   const [carouselArray, setCarouselArray] = useState([[],[],[],[],[],[],[]]);
+  const [genreArray, setGenres] = useState([]);
 
   const fetchMoviesByGenre = async(genre) => {
     const response = await fetch("./movies/filter/"+genre);
@@ -18,6 +21,16 @@ function MovieFilter(props) {
     setCarouselArray(moviesSplit); 
   };
 
+  // Async function used to get genres.
+  (async () => {
+    if (!genres) {
+      genres = await fetch("./movies/genres");
+      genres = await genres.json();
+      // Update the displayed genres.
+      setGenres(genres);
+    }
+  })();
+
   async function handleClick(event) {
     event.preventDefault();
 	  fetchMoviesByGenre(event.target.id);
@@ -25,23 +38,7 @@ function MovieFilter(props) {
   
   return (
     <div className="moviesFiltered">
-      <button id="action" onClick={handleClick}> Action </button>
-      <button id="adventure" onClick={handleClick}> Adventure </button>
-      <button id="animation" onClick={handleClick}> Animation </button>
-      <button id="comedy" onClick={handleClick}> Comedy </button>
-      <button id="crime" onClick={handleClick}> Crime </button>
-      <button id="drama" onClick={handleClick}> Drama </button>
-      <button id="family" onClick={handleClick}> Family </button>
-      <button id="fanstasy" onClick={handleClick}> Fantasy </button>
-      <button id="history" onClick={handleClick}> History </button>
-      <button id="horror" onClick={handleClick}> Horror </button>
-      <button id="music" onClick={handleClick}> Music </button>
-      <button id="mystery" onClick={handleClick}> Mystery </button>
-      <button id="romance" onClick={handleClick}> Romance </button>
-      <button id="science fiction" onClick={handleClick}> Science Fiction </button>
-      <button id="thriller" onClick={handleClick}> Thriller </button>
-      <button id="war" onClick={handleClick}> War </button>
-      <button id="western" onClick={handleClick}> Western </button>
+      {genreArray.map((genre) => <button id={genre} onClick={handleClick}> {genre} </button>)}
       <div className="search_result">
         {carouselArray.map((movieArray) => <Carousel movies={movieArray} show={6} infiniteLoop={true} />)}
       </div>
