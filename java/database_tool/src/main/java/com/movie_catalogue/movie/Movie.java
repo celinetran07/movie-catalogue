@@ -78,15 +78,13 @@ public class Movie {
     /**
      * Clean the genre strings individually
      * 
-     * @return A list of Strings
+     * @param genres List of genre strings
+     * @return A list of cleaned genre strings
      */
     private List<String> cleanGenres(List<String> genres) {
         for (int i = 0; i < genres.size(); i++) {
             genres.set(i, genres.get(i).replaceAll("^\\s|\"", ""));
         }
-
-        for (String str : genres)
-            System.out.println(str);
 
         return genres;
     }
