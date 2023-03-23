@@ -4,8 +4,18 @@ import Carousel from './Carousel';
 import MovieFilter from './components/MovieFilter';
 import MoviesSortedByVotes from './components/MoviesSortedByVotes';
 import MoviesSortedByTitles from './components/MoviesSortedByTitles';
+import { useTranslation, Trans } from 'react-i18next';
+
+// used for static translation
+const lngs = {
+  en: { nativeName: 'English' },
+  fr: { nativeName: 'Français' }, 
+  ru: { nativeName: 'Русский' }
+};
 
 function MainPage() {
+  const { t, i18n} = useTranslation();
+
   const [username, setUserName] = useState('');
   const [allMovies, setAllMovies] = useState([]);
 
@@ -92,7 +102,14 @@ function MainPage() {
   return (
     <><>
       <div className="App">
-        <h2>Welcome {username ? username : 'Anonymous'}</h2>
+        <div>
+            {Object.keys(lngs).map((lng) => (
+              <button key={lng} style={{ fontWeight: i18n.resolvedLanguage === lng ? 'bold' : 'normal' }} type="submit" onClick={() => i18n.changeLanguage(lng)}>
+                {lngs[lng].nativeName}
+              </button>
+            ))}
+        </div>
+        <h2> {t('description.welcome')} {username ? username : 'Anonymous'}</h2>
         {!username && (
           <GoogleLogin
             buttonText="Login"
@@ -104,8 +121,9 @@ function MainPage() {
           >
           </GoogleLogin>
         )}
-        <button onClick={handleLogout}>Logout</button>
-        <button onClick={protectedRoute}>Test protected</button>
+        <button onClick={handleLogout}> {t('description.logout')} </button>
+        <button onClick={protectedRoute}>{t('description.test')}</button>
+        <h2> {t('description.hello')} </h2>
       </div></><div className="App">
         <MovieFilter />
         <MoviesSortedByVotes />
