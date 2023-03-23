@@ -16,7 +16,7 @@ async function getAllGenres(req, res) {
         // Check if the genres are already cached.
         let genres = cache.get('genres');
         if (!genres) {
-            // TODO: Get all Genres from database
+            genres = await fetchGenres();
             cache.put('genres', genres);
         }
         // Return the json containing the genres.
@@ -39,7 +39,7 @@ async function fetchGenres() {
         const genreCol = db.db.collection(collection);
         // Get distinct genres from the genre field of movies.
         const genres = await genreCol.distinct(key);
-        return genres;
+        return cleanGenres(genres);
     } catch (err) {
         throw Error('Error while getting all Genres from the database: ' + err);
     }
@@ -64,3 +64,7 @@ function cleanGenres(arr) {
     // Create a set to remove duplicate values after cleaning
     return [...new Set(clean)];
 }
+
+module.exports = {
+    getAllGenres
+};
