@@ -45,18 +45,18 @@ const { ObjectId } = require('mongodb');
 
 async function getUserWatchlistMongo(userEmail) {
   try {
+    console.log(userEmail)
     const collection = db.db.collection(collectionwatchlist);
     const watchlist = await collection.findOne({ userID: userEmail });
-    console.log(watchlist);
+    console.log(watchlist)
     if (watchlist) {
       // Get the movie objects for the user's watchlist
       const movieIds = watchlist.movies.map(movie => new ObjectId(movie.id));
-      console.log(movieIds);
       const movieCollection = db.db.collection(collectionmovies);
       const movies = await movieCollection.find({ _id: { $in: movieIds } }).toArray();
-      console.log(movies);
       // Combine the movie objects with the watchlist data
     //   watchlist.movies = movies;
+    console.log(movies)
       return movies;
     } else {
       return null;
