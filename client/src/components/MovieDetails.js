@@ -1,24 +1,26 @@
-import {useState, useEffect} from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "react-router";
-import { useTranslation, Trans } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 /**
  * This component display all the details of a movie
  * @returns React MovieDetails Component
  * @author Amina Turdalieva
  */
-function MovieDetails(props) {
-  const { t, i18n} = useTranslation();
+function MovieDetails() {
+  const { t } = useTranslation();
 
   const [movieDetails, setMovieDetails] = useState([]);
   const location = useLocation();
   const movieId = location.state?.id;
   
-
   useEffect(() => {data()}, []);
+  
   const data = async() => {
     const response = await fetch("./movies/details/"+movieId);
     let data = await response.json();
+    // Created a comma-separated list of genres.
+    data[0].genre = data[0].genre.join(', ');
     setMovieDetails(data[0]);
   };
   
