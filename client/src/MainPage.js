@@ -10,7 +10,8 @@ import { useTranslation, Trans } from 'react-i18next';
 const lngs = {
   en: { nativeName: 'English' },
   fr: { nativeName: 'Français' }, 
-  ru: { nativeName: 'Русский' }
+  ru: { nativeName: 'Русский' }, 
+  ar: { nativeName: 'հայերեն' }
 };
 
 function MainPage() {

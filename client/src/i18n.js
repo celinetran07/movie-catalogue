@@ -25,7 +25,7 @@ i18n
             overview: 'Overview', 
             vote: 'Vote average', 
             genre: 'Genres', 
-            sortTitle: 'Sort By Title a-z', 
+            sortTitle: 'Sort By Title A-Z', 
             sortVotes: 'Sort By Votes', 
             home:'Home', 
             watchlist: 'Watchlist'
@@ -45,7 +45,7 @@ i18n
             overview: 'Aperçu',
             vote: 'Moyenne des votes', 
             genre: 'Genre', 
-            sortTitle: 'Trier Par Titre a-z',
+            sortTitle: 'Trier Par Titre A-Z',
             sortVotes: 'Trier Par Votes', 
             home:'Accueil', 
             watchlist: 'À regarder', 
@@ -65,13 +65,33 @@ i18n
             overview: 'Обзор',
             vote: 'Средний балл', 
             genre: 'Жанр', 
-            sortTitle: 'Сортировать по названию а-я',
+            sortTitle: 'Сортировать по названию A-Z',
             sortVotes: 'Сортировать по голосам',
             home:'Домашняя страница', 
             watchlist: 'Cмотреть'
           }
         }
-      },       
+      },   
+      ar: {
+        translation: {
+          description: {
+            hello: 'Բարեւ',
+            search: 'Որոնում',
+            welcome: 'Բարի գալուստ', 
+            logout: 'Դուրս գալ', 
+            test: 'Փորձարկումը պաշտպանված է',
+            title: 'Կոչում', 
+            release: 'Թողարկման ամսաթիվ',
+            overview: 'Ընդհանուր ակնարկ', 
+            vote: 'Քվեարկության միջինը', 
+            genre: 'Ժանրեր', 
+            sortTitle: 'Դասավորել ըստ վերնագրի A-Z', 
+            sortVotes: 'Դասավորել ըստ ձայների', 
+            home:'տուն', 
+            watchlist: 'Դիտացանկ'
+          }
+        }
+      },   
     }
   });
 
