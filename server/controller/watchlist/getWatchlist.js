@@ -11,6 +11,7 @@ const collectionwatchlist = 'watchlist';
  * @param res The response object
  * @param userEmail The email of the user whose watchlist to retrieve
  * @returns The user's watchlist, or a 404 response if the user has no watchlist
+ * @Author Harout Dabbaghian
  */
 async function getUserMovies(req, res, userEmail) {
     try {
@@ -38,6 +39,7 @@ async function getUserMovies(req, res, userEmail) {
  * This method gets a user's watchlist from MongoDB
  * @param userEmail The email of the user whose watchlist to retrieve
  * @returns An array of movie objects in the user's watchlist, or null if the user has no watchlist
+ * @Author Harout Dabbaghian
  */
 const { ObjectId } = require('mongodb');
 
