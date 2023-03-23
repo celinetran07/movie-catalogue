@@ -7,8 +7,6 @@ const collection = 'movies';
 
 /**
  * Get a list of genres from the movies in the database.
- * 
- * 
  * @param req Request object
  * @param res Response object containing a json array of genres
  * @author Mathieu Laramée Pelosse
@@ -26,5 +24,23 @@ async function getAllGenres(req, res) {
     } catch (err) {
         console.error(err);
         res.sendStatus(500);
+    }
+}
+
+/**
+ * Get an array of genres from movies stored in the database.
+ * @returns Array containing distinct genres in the database
+ * @author Mathieu Laramée Pelosse
+ */
+async function fetchGenres() {
+    // Key that will be used in the distinct search.
+    const key = "genre";
+    try {
+        const genreCol = db.db.collection(collection);
+        // Get distinct genres from the genre field of movies.
+        const genres = await genreCol.distinct(key);
+        return genres;
+    } catch (err) {
+        throw Error('Error while getting all Genres from the database: ' + err);
     }
 }
