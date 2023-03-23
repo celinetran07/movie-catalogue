@@ -21,7 +21,14 @@ public class MovieParser {
         for (String str : movieStrings) {
             String[] row = getRowValues(str);
             // Create the movie from the string.
-            movies.add(new Movie(row[1], row[0], row[2].replaceAll("\"", ""), Double.parseDouble(row[5]), row[7], row[8]));
+            movies.add(new Movie(
+                row[1],                                             // Title
+                row[0],                                             // Release Date
+                row[2].replaceAll("\"", ""),      // Description
+                Double.parseDouble(row[5]),                         // Vote Average
+                row[7],                                             // Genres
+                row[8]                                              // Poster URL
+            ));
         }
         return movies;
     }
