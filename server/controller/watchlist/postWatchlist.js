@@ -1,0 +1,35 @@
+const DB = require('../../db/mongo/db');
+const db = new DB();
+
+const collectionWatchlist = 'watchlist';
+
+/**
+ * This method adds a movie to a user's watchlist in MongoDB and cache
+ * @param req The request object, containing the userID and objectID of the movie to add
+ * @param res The response object
+ * @returns A success message or a 500 response if an error occurs
+ * @Author Harout Dabbaghian
+  */
+
+async function addMovieToWatchlist(userID, objectID) {
+
+  // Add the movie to the user's watchlist in MongoDB and cache
+  const collection = db.db.collection(collectionWatchlist);
+  const result = await collection.updateOne(
+    { userID: userID },
+    { $push: { movies: { id: objectID } } }
+  )
+
+  // If the user has no watchlist, create one
+  if (result.matchedCount === 0) {
+    const newWatchlist = { userID: userID, movies: [{ id: objectID }] };
+    await collection.insertOne(newWatchlist);
+  }
+
+}
+
+
+
+module.exports = {
+  addMovieToWatchlist
+};
