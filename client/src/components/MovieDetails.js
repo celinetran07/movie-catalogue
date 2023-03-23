@@ -1,5 +1,6 @@
 import {useState, useEffect} from "react";
 import { useLocation } from "react-router";
+import { useTranslation, Trans } from 'react-i18next';
 
 /**
  * This component display all the details of a movie
@@ -7,6 +8,8 @@ import { useLocation } from "react-router";
  * @author Amina Turdalieva
  */
 function MovieDetails(props) {
+  const { t, i18n} = useTranslation();
+
   const [movieDetails, setMovieDetails] = useState([]);
   const location = useLocation();
   const movieId = location.state?.id;
@@ -22,11 +25,11 @@ function MovieDetails(props) {
   return (
     <div className="movieDetails">
       <img src={movieDetails.imageUrl} alt="movie poster"/>
-      <p> Title: {movieDetails.title}</p>
-      <p> Release Date: {movieDetails.release_date}</p>
-      <p> Overview: {movieDetails.overview}</p>
-      <p> Vote averag: {movieDetails.vote_average} </p>
-      <p> Genre: {movieDetails.genre} </p>
+      <p> {t('description.title')}: {movieDetails.title}</p>
+      <p> {t('description.release')}: {movieDetails.release_date}</p>
+      <p> {t('description.overview')}: {movieDetails.overview}</p>
+      <p> {t('description.vote')}: {movieDetails.vote_average} </p>
+      <p> {t('description.genre')}: {movieDetails.genre} </p>
     </div> 
   );
 }
