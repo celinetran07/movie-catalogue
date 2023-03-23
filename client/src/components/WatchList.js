@@ -17,7 +17,7 @@ function WatchList() {
   }, []);
   const data = async () => {
     try {
-      const response = await fetch(`./movies/search/man`);
+      const response = await fetch(`./watchlist/watchlist/celine`);
       let data = await response.json();
       setOutput(data);
     } catch (error) {

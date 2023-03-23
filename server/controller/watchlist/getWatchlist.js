@@ -25,9 +25,9 @@ async function getUserMovies(req, res, userEmail) {
             cache.put(userEmail, watchlist);
         }
         if (watchlist) {
-          res.status(200).json(watchlist);
+            res.status(200).json(watchlist);
         } else {
-          res.sendStatus(404);
+            res.sendStatus(404);
         }
     } catch (err) {
         console.error(err);
@@ -44,29 +44,36 @@ async function getUserMovies(req, res, userEmail) {
 const { ObjectId } = require('mongodb');
 
 async function getUserWatchlistMongo(userEmail) {
-  try {
-    console.log(userEmail)
+    try {
+        console.log(userEmail)
+        const collection = db.db.collection(collectionwatchlist);
+        const watchlist = await collection.findOne({ userID: userEmail });
+        console.log(watchlist)
+        if (watchlist) {
+            // Get the movie objects for the user's watchlist
+            const movieIds = watchlist.movies.map(movie => new ObjectId(movie.id));
+            const movieCollection = db.db.collection(collectionmovies);
+            const movies = await movieCollection.find({ _id: { $in: movieIds } }).toArray();
+            // Combine the movie objects with the watchlist data
+            //   watchlist.movies = movies;
+            return movies;
+        } else {
+            return null;
+        }
+    } catch (err) {
+        throw new Error('Error in getUserWatchlistMongo: ' + err);
+    }
+}
+
+async function getUserWatchlistMovieId(userEmail) {
     const collection = db.db.collection(collectionwatchlist);
     const watchlist = await collection.findOne({ userID: userEmail });
-    console.log(watchlist)
-    if (watchlist) {
-      // Get the movie objects for the user's watchlist
-      const movieIds = watchlist.movies.map(movie => new ObjectId(movie.id));
-      const movieCollection = db.db.collection(collectionmovies);
-      const movies = await movieCollection.find({ _id: { $in: movieIds } }).toArray();
-      // Combine the movie objects with the watchlist data
-    //   watchlist.movies = movies;
-    console.log(movies)
-      return movies;
-    } else {
-      return null;
-    }
-  } catch (err) {
-    throw new Error('Error in getUserWatchlistMongo: ' + err);
-  }
+    return watchlist;
 }
 
 
 module.exports = {
-    getUserMovies
+    getUserMovies,
+    getUserWatchlistMongo,
+    getUserWatchlistMovieId
 };
