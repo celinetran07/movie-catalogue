@@ -4,6 +4,7 @@ import Carousel from './Carousel';
 import MovieFilter from './components/MovieFilter';
 import MoviesSortedByVotes from './components/MoviesSortedByVotes';
 import MoviesSortedByTitles from './components/MoviesSortedByTitles';
+import {Helmet} from "react-helmet";
 
 function MainPage() {
   const [username, setUserName] = useState('');
@@ -91,6 +92,10 @@ function MainPage() {
 
   return (
     <><>
+      <Helmet>
+        <meta charSet="utf-8" />
+        <title>MovyBox</title>
+      </Helmet>
       <div className="App">
         <h2>Welcome {username ? username : 'Anonymous'}</h2>
         {!username && (

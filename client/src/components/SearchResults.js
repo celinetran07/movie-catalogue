@@ -1,6 +1,7 @@
 import MovieCard from "../MovieCard";
 import { useLocation } from "react-router";
 import "../SearchBar.css";
+import {Helmet} from "react-helmet";
 
 /**
  * This will render a react page containing the results from the search bar.
@@ -8,11 +9,17 @@ import "../SearchBar.css";
  * @author Celine Tran
  */
 function SearchResults() { 
+  
   const location = useLocation();
   const movies = location.state?.movies;
 
   return (
+    
     <div className="movie-page">
+      <Helmet>
+                <meta charSet="utf-8" />
+        <title>Movie Search Results</title>
+      </Helmet>
       <div className="container">
         <div className="header">
           <h1>Search Results</h1>
@@ -29,7 +36,7 @@ function SearchResults() {
           <h2 className="no-movies">No Movies Found</h2>
         )}
       </div>
-    </div>
+      </div>
   );
 }
 
