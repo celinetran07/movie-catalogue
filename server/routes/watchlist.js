@@ -1,9 +1,12 @@
 let getWatchlist = require("../controller/watchlist/getWatchlist");
 let postWatchlist = require("../controller/watchlist/postWatchlist");
+let deleteWatchlist = require("../controller/watchlist/deleteWatchlist");
 const express = require('express');
 const router = express.Router();
 
 router.get("/watchlist/:id", (req, res) => getWatchlist.getUserMovies(req, res, req.params.id));
+
+ro
 
 router.post('/watchlist/:id', async(req, res) => {
     try {
@@ -34,6 +37,12 @@ router.post('/watchlist/:id', async(req, res) => {
         res.status(500).json({ error: 'Failed to add movie to watchlist' });
     }
 });
+
+
+router.delete('/watchlist/:id', async(req, res) => {
+    deleteWatchlist.deleteMovieFromWatchlist(req, res, req.params.id, req.body.objectID);
+});
+
 
 
 router.get('/', (req, res) => res.send("Hello World!"));

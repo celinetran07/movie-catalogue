@@ -55,7 +55,6 @@ async function getUserWatchlistMongo(userEmail) {
             const movieCollection = db.db.collection(collectionmovies);
             const movies = await movieCollection.find({ _id: { $in: movieIds } }).toArray();
             // Combine the movie objects with the watchlist data
-            //   watchlist.movies = movies;
             return movies;
         } else {
             return null;
@@ -72,8 +71,9 @@ async function getUserWatchlistMovieId(userEmail) {
 }
 
 
+
+
 module.exports = {
     getUserMovies,
-    getUserWatchlistMongo,
     getUserWatchlistMovieId
 };
