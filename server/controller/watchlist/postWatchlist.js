@@ -1,3 +1,4 @@
+const { ObjectID } = require('bson');
 const DB = require('../../db/mongo/db');
 const db = new DB();
 
@@ -9,27 +10,27 @@ const collectionWatchlist = 'watchlist';
  * @param res The response object
  * @returns A success message or a 500 response if an error occurs
  * @Author Harout Dabbaghian
-  */
+ */
 
 async function addMovieToWatchlist(userID, objectID) {
 
-  // Add the movie to the user's watchlist in MongoDB and cache
-  const collection = db.db.collection(collectionWatchlist);
-  const result = await collection.updateOne(
-    { userID: userID },
-    { $push: { movies: { id: objectID } } }
-  )
+    // Add the movie to the user's watchlist in MongoDB and cache
+    const collection = db.db.collection(collectionWatchlist);
+    const result = await collection.updateOne({ userID: userID }, {
+        $push: {
+            movies: new ObjectID(objectID)
+        }
+    })
 
-  // If the user has no watchlist, create one
-  if (result.matchedCount === 0) {
-    const newWatchlist = { userID: userID, movies: [{ id: objectID }] };
-    await collection.insertOne(newWatchlist);
-  }
+    // If the user has no watchlist, create one
+    if (result.matchedCount === 0) {
+        const newWatchlist = { userID: userID, movies: [new ObjectID(objectID)] };
+        await collection.insertOne(newWatchlist);
+    }
 
 }
 
 
-
 module.exports = {
-  addMovieToWatchlist
+    addMovieToWatchlist
 };
