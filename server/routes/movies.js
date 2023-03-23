@@ -5,6 +5,7 @@ let getMovieByKeyword = require("../controller/getMovieByKeyword");
 let getMoviesByGenre = require("../controller/getMoviesByGenre");
 let getMoviesByVotes = require("../controller/getMoviesByVotes");
 let getMoviesByTitles = require("../controller/getMoviesByTitles");
+let getRatingsByMovie = require("../controller/getRatingsByMovie");
 const express = require('express');
 const router = express.Router();
 
@@ -16,6 +17,7 @@ router.get("/search/:title", (req, res) => getMovieByKeyword.getMovieByKeyword(r
 router.get("/filter/:genre", (req, res) => getMoviesByGenre.getMoviesByGenre(req, res, req.params.genre));
 router.get("/sortVotes/", (req, res) => getMoviesByVotes.getMoviesByVotes(req, res));
 router.get("/sortTitles/", (req, res) => getMoviesByTitles.getMoviesByTitles(req, res));
+router.get("/ratings/:id", (req, res) => getRatingsByMovie.getRatingsByMovie(req, res, req.params.id));
 
 
 module.exports = router;
