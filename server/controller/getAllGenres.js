@@ -39,31 +39,31 @@ async function fetchGenres() {
         const genreCol = db.db.collection(collection);
         // Get distinct genres from the genre field of movies.
         const genres = await genreCol.distinct(key);
-        return cleanGenres(genres);
+        return genres;
     } catch (err) {
         throw Error('Error while getting all Genres from the database: ' + err);
     }
 }
 
-/**
- * Clean the genres containing spaces and double-quotes
- * @param arr Array containing genres that need to be cleaned
- * @returns Array containing cleaned and unique genres
- * @author Mathieu Laramée Pelosse
- */
-function cleanGenres(arr) {
-    // Used to store clean values
-    let clean = [];
-    arr.forEach((elem) => {
-        // Remove leading spaces and any lingering double-quotes
-        elem = elem.replace(/^\s/g, '');
-        elem = elem.replace('"', '');
-        clean.push(elem);
-    });
+// /**
+//  * Clean the genres containing spaces and double-quotes
+//  * @param arr Array containing genres that need to be cleaned
+//  * @returns Array containing cleaned and unique genres
+//  * @author Mathieu Laramée Pelosse
+//  */
+// function cleanGenres(arr) {
+//     // Used to store clean values
+//     let clean = [];
+//     arr.forEach((elem) => {
+//         // Remove leading spaces and any lingering double-quotes
+//         elem = elem.replace(/^\s/g, '');
+//         elem = elem.replace('"', '');
+//         clean.push(elem);
+//     });
     
-    // Create a set to remove duplicate values after cleaning
-    return [...new Set(clean)];
-}
+//     // Create a set to remove duplicate values after cleaning
+//     return [...new Set(clean)];
+// }
 
 module.exports = {
     getAllGenres

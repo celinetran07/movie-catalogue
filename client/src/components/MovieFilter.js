@@ -1,7 +1,7 @@
 import {useState} from "react";
 import Carousel from '../Carousel';
 
-let genres;
+let genres = [];
 
 function MovieFilter() {
   // Amount of carousels that will be rendered.
@@ -23,15 +23,16 @@ function MovieFilter() {
     }
     setCarouselArray(moviesSplit); 
   };
-
+  
   // Async function used to get genres.
-  if (!genres)
-    (async () => {
-        genres = await fetch("./movies/genres");
-        genres = await genres.json();
-        // Update the displayed genres.
-        setGenres(genres);
-    })();
+  (async () => {
+    if (genres.length === 0) {
+      genres = await fetch("./movies/genres");
+      genres = await genres.json();
+      // Update the displayed genres.
+      setGenres(genres);
+    }
+  })();
 
   async function handleClick(event) {
     event.preventDefault();
@@ -40,7 +41,7 @@ function MovieFilter() {
   
   return (
     <div className="moviesFiltered">
-      {genreArray.map((genre) => <button id={genre} onClick={handleClick}> {genre} </button>)}
+      {genres.map((genre) => <button id={genre} onClick={handleClick}> {genre} </button>)}
       <div className="search_result">
         {carouselArray.map((movieArray) => <Carousel movies={movieArray} show={6} infiniteLoop={true} />)}
       </div>
