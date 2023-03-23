@@ -28,7 +28,8 @@ i18n
             sortTitle: 'Sort By Title A-Z', 
             sortVotes: 'Sort By Votes', 
             home:'Home', 
-            watchlist: 'Watchlist'
+            watchlist: 'Watchlist', 
+            ratings: 'Average user rating'
           }
         }
       },
@@ -49,6 +50,7 @@ i18n
             sortVotes: 'Trier Par Votes', 
             home:'Accueil', 
             watchlist: 'À regarder', 
+            ratings: 'Note moyenne des utilisateurs'
           }
         }
       }, 
@@ -68,7 +70,8 @@ i18n
             sortTitle: 'Сортировать по названию A-Z',
             sortVotes: 'Сортировать по голосам',
             home:'Домашняя страница', 
-            watchlist: 'Cмотреть'
+            watchlist: 'Cмотреть', 
+            ratings: 'Средний рейтинг пользователей'
           }
         }
       },   
@@ -88,7 +91,8 @@ i18n
             sortTitle: 'Դասավորել ըստ վերնագրի A-Z', 
             sortVotes: 'Դասավորել ըստ ձայների', 
             home:'տուն', 
-            watchlist: 'Դիտացանկ'
+            watchlist: 'Դիտացանկ', 
+            ratings: 'Օգտագործողի միջին գնահատականը'
           }
         }
       },   

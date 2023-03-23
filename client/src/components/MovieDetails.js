@@ -11,6 +11,7 @@ function MovieDetails(props) {
   const { t, i18n} = useTranslation();
 
   const [movieDetails, setMovieDetails] = useState([]);
+  const [movieRatings, setMovieRatings] = useState([]);
   const location = useLocation();
   const movieId = location.state?.id;
   
@@ -21,6 +22,13 @@ function MovieDetails(props) {
     let data = await response.json();
     setMovieDetails(data[0]);
   };
+
+  useEffect(() => {ratings()}, []);
+  const ratings = async() => {
+    const response = await fetch("./movies/ratings/"+movieId);
+    let data = await response.json();
+    setMovieRatings(data[0]);
+  };
   
   return (
     <div className="movieDetails">
@@ -30,6 +38,7 @@ function MovieDetails(props) {
       <p> {t('description.overview')}: {movieDetails.overview}</p>
       <p> {t('description.vote')}: {movieDetails.vote_average} </p>
       <p> {t('description.genre')}: {movieDetails.genre} </p>
+      <p> {t('description.ratings')}: {movieRatings.avgRating} </p>
     </div> 
   );
 }
