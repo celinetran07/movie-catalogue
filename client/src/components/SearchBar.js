@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
+import { useTranslation, Trans } from 'react-i18next';
 import '../SearchBar.css';
 import { useNavigate } from 'react-router-dom';
 
@@ -10,7 +11,9 @@ import { useNavigate } from 'react-router-dom';
  * @author Celine Tran
  */
 function SearchBar() {
-  let [input, setInput] = useState({
+  const { t, i18n} = useTranslation();
+
+  const [input, setInput] = useState({
     movie: "",
   });
   const navigate = useNavigate();
@@ -55,7 +58,7 @@ function SearchBar() {
           className="search_input"
           id="search"
           type="text"
-          placeholder="Search..." 
+          placeholder={t('description.search')}
           value={input.name}
           onChange={handleChange}
         />

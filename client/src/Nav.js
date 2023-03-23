@@ -4,9 +4,17 @@ import './Styles/Nav.scss';
 import React, { useState, useEffect } from 'react';
 import { GoogleLogin } from '@react-oauth/google';
 import { Link } from "react-router-dom";
+import { useTranslation, Trans } from 'react-i18next';
 
+// used for static translation
+const lngs = {
+  en: { nativeName: 'English' },
+  fr: { nativeName: 'Français' }, 
+  ru: { nativeName: 'Русский' }
+};
 
 function Nav() {
+  const { t, i18n} = useTranslation();
     const [username, setUserName] = useState('');
       const fetchUser = async () => {
     try {
@@ -64,7 +72,14 @@ function Nav() {
     return (
         <nav className='Nav' id='outer-container'>
           <Burger pageWrapId={'page-wrap'} outerContainerId={'outer-container'}/>
-          <div id='page-wrap'>     
+          <div id='page-wrap'>
+          <div class="Translation">
+            {Object.keys(lngs).map((lng) => (
+              <button key={lng} style={{ fontWeight: i18n.resolvedLanguage === lng ? 'bold' : 'normal' }} type="submit" onClick={() => i18n.changeLanguage(lng)}>
+                {lngs[lng].nativeName}
+              </button>
+            ))}
+        </div>     
            <div className='Search'>
                 <SearchBar />
             </div>

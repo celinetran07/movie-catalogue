@@ -3,8 +3,12 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import '../SearchBar.scss';
 import MovieCard from '../MovieCard';
+import { useTranslation, Trans } from 'react-i18next';
+
 
 function MoviesSortedByTitles() {
+  const { t, i18n} = useTranslation();
+
   const [input, setInput] = useState({
     movie: "",
   });
@@ -29,7 +33,7 @@ function MoviesSortedByTitles() {
 
   return (
     <div>
-      <button onClick={handleClick}> Sort By Titles </button>
+      <button onClick={handleClick}> {t('description.sortTitle')} </button>
       <div className="search_result">
         {Object.keys(output).map((image, index) =>
           (<div key={index}>

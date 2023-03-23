@@ -1,5 +1,5 @@
 import React from 'react';
-import {slide as Menu} from 'react-burger-menu';
+import {bubble as Menu} from 'react-burger-menu';
 import MovieFilter from './components/MovieFilter';
 import MoviesSortedByVotes from './components/MoviesSortedByVotes';
 import MoviesSortedByTitles from './components/MoviesSortedByTitles';

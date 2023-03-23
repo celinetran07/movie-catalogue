@@ -5,6 +5,9 @@
      display: flex;
      width:auto;
      height:120px;
+     align-items: center;
+     padding: 20px 80px;
+    justify-content: space-between;
  }
  .Search{
     flex:1;
@@ -13,16 +16,13 @@
  .logIn{
     flex:right;
  }
-
- nav {
-   display: flex;
-   align-items: center;
-   justify-content: space-between;
-   background: #1b2430;
-   padding: 20px 80px;
-   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
-   margin-bottom: 10px;
-}
+ .Translation{
+   flex:left;
+   left: 50px;
+   top: 60px;
+   padding-top:90px;
+   padding-left: 30px;
+ }
 
 #navbar {
    display: flex;

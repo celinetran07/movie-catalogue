@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { GoogleLogin } from '@react-oauth/google';
 import Carousel from './Carousel';
 import Nav from './Nav';
-import './Styles/MainPage.scss';
+
+
 
 function MainPage() {
+  
+
+  const [username, setUserName] = useState('');
   const [allMovies, setAllMovies] = useState([]);
 
   const fetchMovies = async () => {
