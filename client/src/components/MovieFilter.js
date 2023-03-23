@@ -4,14 +4,17 @@ import Carousel from '../Carousel';
 let genres;
 
 function MovieFilter() {
-  const [carouselArray, setCarouselArray] = useState([[],[],[],[],[],[],[]]);
+  // Amount of carousels that will be rendered.
+  const NUM_CAROUSELS = 7;
+
+  const [carouselArray, setCarouselArray] = useState(Array(NUM_CAROUSELS).fill([]));
   const [genreArray, setGenres] = useState([]);
 
   const fetchMoviesByGenre = async(genre) => {
     const response = await fetch("./movies/filter/"+genre);
     let data = await response.json();
-    const moviesSplit = [[],[],[],[],[],[],[]];
-    for (let i=0; i<7; i++){
+    const moviesSplit = Array(NUM_CAROUSELS).fill().map(() => []);
+    for (let i=0; i<NUM_CAROUSELS; i++){
       for(let j=0; j<18; j++){
         if(data[i] !== undefined){
           moviesSplit[i][j] = data[Math.floor(Math.random() * data.length)]; 
@@ -22,14 +25,13 @@ function MovieFilter() {
   };
 
   // Async function used to get genres.
-  (async () => {
-    if (!genres) {
-      genres = await fetch("./movies/genres");
-      genres = await genres.json();
-      // Update the displayed genres.
-      setGenres(genres);
-    }
-  })();
+  if (!genres)
+    (async () => {
+        genres = await fetch("./movies/genres");
+        genres = await genres.json();
+        // Update the displayed genres.
+        setGenres(genres);
+    })();
 
   async function handleClick(event) {
     event.preventDefault();
