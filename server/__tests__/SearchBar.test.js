@@ -7,6 +7,6 @@ describe('GET /search/After Yang', () => {
         const response = await request(app).get("/movies/search/after y");
         expect(response).not.toBeNull();
         expect(response.statusCode).toBe(200);
-        expect(response.text).toEqual("[{\"_id\":\"63f81c43864b4c5fb2c8166f\",\"imageUrl\":\"https://image.tmdb.org/t/p/original/qjEuDeKOhA7JqaaqhLSfoS9titb.jpg\",\"title\":\"After Yang\"}]");
+        expect(response.text).toEqual("[{\"_id\":\"641cd412a2600106e3626bf5\",\"imageUrl\":\"https://image.tmdb.org/t/p/original/qjEuDeKOhA7JqaaqhLSfoS9titb.jpg\",\"title\":\"After Yang\"}]");
     })
 })

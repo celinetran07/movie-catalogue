@@ -71,7 +71,22 @@ public class Movie {
      * @return A list of strings.
      */
     private List<String> toStringList(String str) {
-        return Arrays.asList(str.split(","));
+        List<String> genres = Arrays.asList(str.split(","));
+        return cleanGenres(genres);
+    }
+
+    /**
+     * Clean the genre strings individually
+     * 
+     * @param genres List of genre strings
+     * @return A list of cleaned genre strings
+     */
+    private List<String> cleanGenres(List<String> genres) {
+        for (int i = 0; i < genres.size(); i++) {
+            genres.set(i, genres.get(i).replaceAll("^\\s|\"", ""));
+        }
+
+        return genres;
     }
 
     /**
