@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Fragment } from 'react';
 import MovieCard from './MovieCard';
 import './Carousel.css';
 
@@ -122,7 +122,7 @@ function Carousel({movies, show, infiniteLoop}) {
                             (length > show && isRepeating) &&
                             renderExtraPrev()
                         }
-                        { movies.map((image) => <MovieCard movie={image} />)}
+                        { movies.map((image,index) => <Fragment key={index}><MovieCard movie={image} /></Fragment>)}
                         {
                            (length > show && isRepeating) &&
                            renderExtraNext()

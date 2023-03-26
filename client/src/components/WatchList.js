@@ -13,8 +13,10 @@ function WatchList() {
   //fetches movies from search movies with word <man> as temporary sample
   const [output, setOutput] = useState([]);
   useEffect(() => {
+    document.title = 'WatchList';
     data();
   }, []);
+  
   const data = async () => {
     try {
       const response = await fetch(`./movies/search/man`);

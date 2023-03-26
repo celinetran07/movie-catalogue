@@ -1,7 +1,7 @@
 import MovieCard from "../MovieCard";
 import { useLocation } from "react-router";
 import "../SearchBar.css";
-import {Helmet} from "react-helmet";
+import { useEffect} from "react";
 
 /**
  * This will render a react page containing the results from the search bar.
@@ -13,13 +13,13 @@ function SearchResults() {
   const location = useLocation();
   const movies = location.state?.movies;
 
+  useEffect(() => {
+    document.title = 'My Page Title';
+  }, []);
+
   return (
     
     <div className="movie-page">
-      <Helmet>
-                <meta charSet="utf-8" />
-        <title>Movie Search Results</title>
-      </Helmet>
       <div className="container">
         <div className="header">
           <h1>Search Results</h1>

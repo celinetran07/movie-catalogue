@@ -1,4 +1,4 @@
-import {useState, useEffect} from "react";
+import {useState, useEffect, Fragment} from "react";
 import Carousel from '../Carousel';
 
 function MovieFilter(props) {
@@ -43,7 +43,12 @@ function MovieFilter(props) {
       <button id="war" onClick={handleClick}> War </button>
       <button id="western" onClick={handleClick}> Western </button>
       <div className="search_result">
-        {carouselArray.map((movieArray) => <Carousel movies={movieArray} show={6} infiniteLoop={true} />)}
+        {carouselArray.map((movieArray,index) =>
+          <Fragment key={index}>
+            <Carousel movies={movieArray} show={6} infiniteLoop={true} />
+          </Fragment>
+        )}
+            
       </div>
     </div> 
   );

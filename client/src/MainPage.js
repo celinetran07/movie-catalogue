@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Fragment } from 'react';
 import Carousel from './Carousel';
 import Nav from './Nav';
-import {Helmet} from "react-helmet";
 
 
 function MainPage() {
@@ -21,6 +20,7 @@ function MainPage() {
   };
   
   useEffect(() => {
+    document.title = "MovyBox";
     fetchMovies();
   }, []);
 
@@ -41,16 +41,14 @@ function MainPage() {
 
   return (
     <div className="content">
-      <Helmet>
-        <meta charSet="utf-8" />
-        <title>MovyBox</title>
-      </Helmet>
         <div className="Nav-bar">
           <Nav />
         </div>
         <div className="carousel-holder">      
-        {carouselArray.map((movieArray) => (
-          <Carousel movies={movieArray} show={6} infiniteLoop={true} />
+        {carouselArray.map((movieArray, index) => (
+          <Fragment key={index}>
+            <Carousel movies={movieArray} show={6} infiniteLoop={true} />
+          </Fragment>
         ))}
           </div>
       </div>
