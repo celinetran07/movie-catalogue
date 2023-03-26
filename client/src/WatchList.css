@@ -36,7 +36,7 @@
     }
 }
 
-.ctrl-btn {
+.remove-btn {
     color: #fefefe;
     background-color: transparent;
     border: none;
@@ -46,7 +46,7 @@
     margin: 0;
 }
 
-.ctrl-btn:hover {
+.remove-btn:hover {
     color: var(--secondary);
     cursor: pointer;
 }
@@ -55,4 +55,10 @@
     color: #c4c4c4;
     font-size: 3rem;
     text-align: center;
+}
+
+.btn-movie {
+    background-color: rgba(128, 128, 128, 0.515);
+    padding-bottom: 0.7cm;
+    margin-inline: 10%;
 }

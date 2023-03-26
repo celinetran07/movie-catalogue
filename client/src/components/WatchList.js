@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Fragment } from "react";
 import "../WatchList.css";
 import MovieCard from "../MovieCard";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -27,6 +27,12 @@ function WatchList() {
     }
   };
 
+  function removeMovie(e, image) {
+    e.preventDefault();
+    console.log(image._id);
+    
+  };
+
   return (
     <div className="movie-page">
       <div className="container">
@@ -35,9 +41,9 @@ function WatchList() {
         </div>
       {output.length > 0 ? (
         <div className="movie-grid" >
-          {Object.keys(output).map((image, index) => (
-            <div key={index}>
-              <button className="remove-btn">
+          {Object.keys(output).map((image) => (
+            <div className="btn-movie" key={image}>
+              <button className="remove-btn" onClick={(e) => {removeMovie(e,output[image])}} aria-label="delete-button">
                 <FontAwesomeIcon icon={faSquareXmark} />
               </button>
               <MovieCard movie={output[image]} />
