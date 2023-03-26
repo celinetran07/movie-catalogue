@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import '../SearchBar.css';
+import '../Styles/SearchResults.scss';
 import MovieCard from '../MovieCard';
-import { useTranslation, Trans } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 function MoviesSortedByVotes() {
   const { t, i18n} = useTranslation();

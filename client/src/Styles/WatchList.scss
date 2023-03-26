@@ -52,6 +52,10 @@ h1 {
 }
 
 .remove-btn:hover {
+    color: var(--secondary);
+}
+
+.remove-btn:active {
     color: rgb(3, 151, 3);
     cursor: pointer;
 }

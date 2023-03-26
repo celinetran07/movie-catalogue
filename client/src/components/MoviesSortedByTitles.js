@@ -1,7 +1,5 @@
 import React, { useState } from "react";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
-import '../SearchBar.scss';
+import '../Styles/SearchBar.scss';
 import MovieCard from '../MovieCard';
 import { useTranslation, Trans } from 'react-i18next';
 
