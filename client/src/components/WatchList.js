@@ -1,5 +1,5 @@
 import React, { useState, useEffect, Fragment } from "react";
-import "../WatchList.css";
+import "../Styles/WatchList.scss";
 import MovieCard from "../MovieCard";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSquareCheck } from "@fortawesome/free-solid-svg-icons";
@@ -33,22 +33,21 @@ function WatchList() {
   }
 
   return (
-    <Fragment>
-      <header class="header">
+    <>
+      <header className="header">
         <h1>My WatchList</h1>
       </header>
-      <main class="container">
+      <main className="container">
         {output.length > 0 ? (
-          <section class="movie-grid">
+          <section className="movie-grid">
             {Object.keys(output).map((image) => (
-              <article class="movie-card" key={image}>
+              <article className="movie-card" key={image}>
                 <button
-                  class="remove-btn"
+                  className="remove-btn"
                   onClick={(e) => {
                     removeMovie(e, output[image]);
                   }}
                   aria-label="delete-button">
-                    <FontAwesomeIcon icon="fa-light fa-square-check" />
                   <FontAwesomeIcon icon={faSquareCheck} />
                 </button>
                 <MovieCard movie={output[image]} />
@@ -56,12 +55,12 @@ function WatchList() {
             ))}
           </section>
         ) : (
-          <section class="no-movies">
+          <section className="no-movies">
             <h2>No movies in your watchlist, add some!</h2>
           </section>
         )}
       </main>
-    </Fragment>
+    </>
   );
 }
 
