@@ -14,7 +14,7 @@ function MovieDetails() {
   const location = useLocation();
   const movieId = location.state?.id;
   
-  useEffect(() => {data()}, []);
+  useEffect(() => {data()},);
   
   const data = async() => {
     const response = await fetch("./movies/details/"+movieId);

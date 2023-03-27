@@ -17,7 +17,7 @@ function FilterResults() {
 
   useEffect(() => {
     document.title = genreCapialized;
-  }, []);
+  },);
 
   return (
     <section className="content">
