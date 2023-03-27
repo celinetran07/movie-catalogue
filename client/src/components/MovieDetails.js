@@ -1,6 +1,7 @@
 import {useState, useEffect} from "react";
 import { useLocation } from "react-router";
 import { useTranslation, Trans } from 'react-i18next';
+import { Rating } from 'react-simple-star-rating'
 
 /**
  * This component display all the details of a movie
@@ -12,6 +13,8 @@ function MovieDetails(props) {
 
   const [movieDetails, setMovieDetails] = useState([]);
   const [movieRatings, setMovieRatings] = useState([]);
+  const [userRating, setUserRating] = useState([]);
+  const [readOnly, setReadOnly] = useState(false);
   const location = useLocation();
   const movieId = location.state?.id;
   
@@ -29,6 +32,15 @@ function MovieDetails(props) {
     let data = await response.json();
     setMovieRatings(data[0]);
   };
+
+  const handleRating = (rate) => {
+    console.log("rating set")
+    setUserRating(rate)
+    // stops the user from sending another rating by making the value readable only
+    setReadOnly(true);
+    // Some logic
+  }
+
   
   return (
     <div className="movieDetails">
@@ -39,6 +51,19 @@ function MovieDetails(props) {
       <p> {t('description.vote')}: {movieDetails.vote_average} </p>
       <p> {t('description.genre')}: {movieDetails.genre} </p>
       <p> {t('description.ratings')}: {movieRatings.avgRating} </p>
+      <Rating
+        onClick={handleRating}
+        ratingValue={userRating}
+        readonly={readOnly}
+        size={20}
+        label
+        transition
+        fillColor='orange'
+        emptyColor='gray'
+        className='foo' // Will remove the inline style if applied
+      />
+      {/* Use rating value */}
+      {userRating}
     </div> 
   );
 }
