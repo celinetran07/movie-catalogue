@@ -1,24 +1,30 @@
 import React, { useState } from "react";
 import '../Styles/SearchBar.scss';
-import MovieCard from '../MovieCard';
 import { useTranslation, Trans } from 'react-i18next';
-
+import { useNavigate } from "react-router-dom";
 
 function MoviesSortedByTitles() {
   const { t, i18n} = useTranslation();
+  const navigate = useNavigate();
 
-  const [input, setInput] = useState({
+  const [input, ] = useState({
     movie: "",
   });
-
-  const [output, setOutput] = useState([]);
 
   const fetchMovie = async () => {
     try {
       const url = `./movies/sortTitles/`;
       let response = await fetch(url);
       let data = await response.json();
-      setOutput(data);
+
+      navigate("/sort", {
+        state: {
+          movies: data,
+          sort: t('description.sortTitle'),
+          sortType: "title",
+        }
+      });
+
     } catch (error) {
       console.error(error)
     } 
@@ -30,16 +36,7 @@ function MoviesSortedByTitles() {
   }
 
   return (
-    <div>
       <button onClick={handleClick}> {t('description.sortTitle')} </button>
-      <div className="search_result">
-        {Object.keys(output).map((image, index) =>
-          (<div key={index}>
-            <MovieCard movie={output[image]} />
-            <p> Title {output[image].title}</p>
-            </div>))}
-        </div>
-      </div>
   );
 }
 
