@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import { useTranslation, Trans } from 'react-i18next';
-import '../Styles/SearchResults.scss';
+import '../Styles/Results.scss';
 import { useNavigate } from 'react-router-dom';
 /**
  * This is the implementation of the search bar. It will look through the API for the movie entered by the user on form submit.
@@ -51,7 +51,6 @@ function SearchBar() {
 
   return (
   <form className="search">
-  <label htmlFor="search" className="search_label">{t('description.search')}</label>
   <div className="search_wrapper">
     <input
       type="text"

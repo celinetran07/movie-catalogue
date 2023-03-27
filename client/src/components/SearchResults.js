@@ -1,7 +1,7 @@
 import MovieCard from "../MovieCard";
 import { useLocation } from "react-router";
-import "../Styles/SearchResults.scss";
-import { Fragment, useEffect } from "react";
+import "../Styles/Results.scss";
+import { useEffect } from "react";
 
 /**
  * This will render a react page containing the results from the search bar.
