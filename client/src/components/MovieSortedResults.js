@@ -28,7 +28,7 @@ function MovieSortedResults() {
           <article key={index}>
             <MovieCard movie={movies[image]} />
             {sortType === "title" ? (
-                <p> Title {movies[image].title}</p>
+              <p> Title {movies[image].title}</p>
             ) : (
               <p> Vote Average {movies[image].vote_average}</p>
             )}

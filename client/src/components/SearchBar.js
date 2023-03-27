@@ -1,17 +1,16 @@
 import React, { useState } from "react";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
-import { useTranslation, Trans } from 'react-i18next';
-import '../Styles/Results.scss';
-import { useNavigate } from 'react-router-dom';
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation, Trans } from "react-i18next";
+import "../Styles/Results.scss";
+import { useNavigate } from "react-router-dom";
 /**
  * This is the implementation of the search bar. It will look through the API for the movie entered by the user on form submit.
  * @returns React App Component containing the search form and a submit button.
  * @author Celine Tran
  */
 function SearchBar() {
-  const { t, i18n} = useTranslation();
-
+  const { t, i18n } = useTranslation();
   const [input, setInput] = useState({
     movie: "",
   });
@@ -23,21 +22,20 @@ function SearchBar() {
       let response = await fetch(url);
       let data = await response.json();
 
-      navigate('/results', {
+      navigate("/results", {
         state: {
           movies: data,
-        }
+        },
       });
-
     } catch (error) {
-      console.error(error)
-    } 
-	};
+      console.error(error);
+    }
+  };
 
   async function handleClick(event) {
     event.preventDefault();
     fetchMovie(input.movie);
-  };
+  }
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -47,27 +45,29 @@ function SearchBar() {
         [name]: value,
       };
     });
-  };
+  }
 
   return (
-  <form className="search">
-  <div className="search_wrapper">
-    <input
-      type="text"
-      name="movie"
-      id="search"
-      className="search_input"
-      value={input.name}
-      onChange={handleChange}
-      placeholder={t('description.search')}
-    />
-    <button className="search_button" onClick={handleClick} aria-label="search">
-      <FontAwesomeIcon icon={faMagnifyingGlass} />
-    </button>
-  </div>
-</form>
+    <form className="search">
+      <div className="search_wrapper">
+        <input
+          type="text"
+          name="movie"
+          id="search"
+          className="search_input"
+          value={input.name}
+          onChange={handleChange}
+          placeholder={t("description.search")}
+        />
+        <button
+          className="search_button"
+          onClick={handleClick}
+          aria-label="search">
+          <FontAwesomeIcon icon={faMagnifyingGlass} />
+        </button>
+      </div>
+    </form>
   );
 }
 
 export default SearchBar;
-
