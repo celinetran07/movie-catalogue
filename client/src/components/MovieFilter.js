@@ -1,8 +1,7 @@
-import {useState, useEffect, Fragment} from "react";
-import Carousel from '../Carousel';
+import { useNavigate } from "react-router-dom";
 
-function MovieFilter(props) {
-  const [carouselArray, setCarouselArray] = useState([[],[],[],[],[],[],[]]);
+function MovieFilter() {
+  const navigate = useNavigate();
 
   const fetchMoviesByGenre = async(genre) => {
     const response = await fetch("./movies/filter/"+genre);
@@ -15,7 +14,12 @@ function MovieFilter(props) {
         }
       }
     }
-    setCarouselArray(moviesSplit); 
+    navigate("/filter", {
+      state: {
+        movies: moviesSplit,
+        genre: genre,
+      }
+    });
   };
 
   async function handleClick(event) {
@@ -42,14 +46,6 @@ function MovieFilter(props) {
       <button id="thriller" onClick={handleClick}> Thriller </button>
       <button id="war" onClick={handleClick}> War </button>
       <button id="western" onClick={handleClick}> Western </button>
-      <div className="search_result">
-        {carouselArray.map((movieArray,index) =>
-          <Fragment key={index}>
-            <Carousel movies={movieArray} show={6} infiniteLoop={true} />
-          </Fragment>
-        )}
-            
-      </div>
     </div> 
   );
 }
