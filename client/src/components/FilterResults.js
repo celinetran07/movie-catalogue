@@ -4,8 +4,8 @@ import { Fragment, useEffect } from "react";
 import Carousel from '../Carousel';
 
 /**
- * This will render a react page containing the results from the search bar.
- * @returns React App Component containing all movie cards found from the user's search.
+ * This will render a react page containing the results from the MovieFilter.
+ * @returns React App Component containing all movie cards in carousels according to the chosen genre.
  * @author Celine Tran
  */
 function FilterResults() {
