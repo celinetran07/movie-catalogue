@@ -80,14 +80,14 @@ public class Database {
         }
     }
 
-    public void remove(String id) {
+    public void remove(String title) {
         // Try resource helps with cleanup after the resource is done being used.
         try (MongoClient mongoClient = MongoClients.create(env.getAtlasUri())) {
             // Connect to the database and collection.
             MongoDatabase db = mongoClient.getDatabase(this.databaseName);
             MongoCollection<Document> collection = db.getCollection(this.collectionName);
             // What will be removed.
-            Bson query = Filters.eq("_id", id);
+            Bson query = Filters.eq("title", title);
             DeleteResult result = collection.deleteOne(query);
 
             System.out.println(result.getDeletedCount() +" documents were deleted.");
