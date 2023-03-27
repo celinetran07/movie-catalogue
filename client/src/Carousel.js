@@ -109,8 +109,8 @@ function Carousel({movies, show, infiniteLoop}) {
     }
 
     return (
-        <div className="carousel-container">
-            <div className='carousel-wrapper'>
+        <section className="carousel-container">
+            <article className='carousel-wrapper'>
                 {
                     (isRepeating || currentIndex > 0) &&
                     <button className='left-arrow' onClick={prev}> &lt; </button>
@@ -133,8 +133,8 @@ function Carousel({movies, show, infiniteLoop}) {
                     (isRepeating || currentIndex < (length - show)) &&
                     <button className='right-arrow' onClick={next}> &gt; </button>
                 }
-            </div>
-        </div>
+            </article>
+        </section>
     );
 }
 export default Carousel;

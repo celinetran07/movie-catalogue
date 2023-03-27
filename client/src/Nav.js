@@ -71,43 +71,43 @@ function Nav() {
     
     return (
         <nav className='Nav' id='outer-container'>
-          <Burger pageWrapId={'page-wrap'} outerContainerId={'outer-container'}/>
-          <div id='page-wrap'>
-          <div className="Translation">
-            {Object.keys(lngs).map((lng) => (
-              <button key={lng} style={{ fontWeight: i18n.resolvedLanguage === lng ? 'bold' : 'normal' }} type="submit" onClick={() => i18n.changeLanguage(lng)}>
-                {lngs[lng].nativeName}
-              </button>
-            ))}
-        </div>     
-           <div className='Search'>
-                <SearchBar />
-            </div>
-            <div className="logIn">
-                <h2>Welcome {username ? username : 'Anonymous'}</h2>
-                {!username && (
-                    <GoogleLogin
-                        buttonText="Login"
-                        onSuccess={handleLogin}
-                        onFailure={handleError}
-                        cookiePolicy={"single_host_origin"}
-                        responseType="code,token" 
-                        scope="https://www.googleapis.com/auth/userinfo.profile"
-                    >
-                    </GoogleLogin>
-                )}
-                <button onClick={handleLogout}>Logout</button>
-                <button onClick={protectedRoute}>Test protected</button>
-                <h2> Hello </h2>
-            </div>
-            <div>
-				<ul id="navbar">
-					<li><Link to="/">Home</Link></li>
-					<li><Link to="/watchlist">Watchlist</Link></li>
-				</ul>
-			</div>
-      </div>
-        </nav>
+  <Burger pageWrapId={'page-wrap'} outerContainerId={'outer-container'}/>
+  <div id='page-wrap'>
+    <div className="Translation">
+      {Object.keys(lngs).map((lng) => (
+        <button key={lng} style={{ fontWeight: i18n.resolvedLanguage === lng ? 'bold' : 'normal' }} type="submit" onClick={() => i18n.changeLanguage(lng)}>
+          {lngs[lng].nativeName}
+        </button>
+      ))}
+    </div>
+    <div className='Search'>
+      <SearchBar />
+    </div>
+    <div className="logIn">
+      <h2>Welcome {username ? username : 'Anonymous'}</h2>
+      {!username && (
+        <GoogleLogin
+          buttonText="Login"
+          onSuccess={handleLogin}
+          onFailure={handleError}
+          cookiePolicy={"single_host_origin"}
+          responseType="code,token"
+          scope="https://www.googleapis.com/auth/userinfo.profile"
+        >
+        </GoogleLogin>
+      )}
+      <button onClick={handleLogout}>Logout</button>
+      <button onClick={protectedRoute}>Test protected</button>
+      <h2> Hello </h2>
+    </div>
+    <nav id='navbar'>
+      <ul>
+        <li><Link to="/">Home</Link></li>
+        <li><Link to="/watchlist">Watchlist</Link></li>
+      </ul>
+    </nav>
+  </div>
+</nav>
     );
 }
 export default Nav;

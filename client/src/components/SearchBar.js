@@ -50,22 +50,23 @@ function SearchBar() {
   };
 
   return (
-    <div>
-      <form className="search">
-        <input
-          name="movie"
-          className="search_input"
-          id="search"
-          type="text"
-          placeholder={t('description.search')}
-          value={input.name}
-          onChange={handleChange}
-        />
-        <button className="search_button" onClick={handleClick} aria-label="search">
-          <FontAwesomeIcon icon={faMagnifyingGlass} />
-          </button>
-      </form>
-    </div>
+  <form className="search">
+  <label htmlFor="search" className="search_label">{t('description.search')}</label>
+  <div className="search_wrapper">
+    <input
+      type="text"
+      name="movie"
+      id="search"
+      className="search_input"
+      value={input.name}
+      onChange={handleChange}
+      placeholder={t('description.search')}
+    />
+    <button className="search_button" onClick={handleClick} aria-label="search">
+      <FontAwesomeIcon icon={faMagnifyingGlass} />
+    </button>
+  </div>
+</form>
   );
 }
 
