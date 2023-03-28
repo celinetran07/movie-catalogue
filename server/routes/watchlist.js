@@ -6,7 +6,6 @@ const router = express.Router();
 
 router.get("/watchlist/:id", (req, res) => getWatchlist.getUserMovies(req, res, req.params.id));
 
-ro
 
 router.post('/watchlist/:id', async(req, res) => {
     try {
@@ -40,7 +39,11 @@ router.post('/watchlist/:id', async(req, res) => {
 
 
 router.delete('/watchlist/:id', async(req, res) => {
-    deleteWatchlist.deleteMovieFromWatchlist(req, res, req.params.id, req.body.objectID);
+    const { id } = req.params;
+    const { objectID } = req.body;
+    console.log(id, objectID)
+
+    deleteWatchlist.deleteMovieFromWatchlist(id, objectID);
 });
 
 
