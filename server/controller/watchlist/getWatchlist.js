@@ -68,9 +68,6 @@ async function getUserWatchlistMovieId(userEmail) {
     return watchlist;
 }
 
-
-
-
 module.exports = {
     getUserMovies,
     getUserWatchlistMovieId

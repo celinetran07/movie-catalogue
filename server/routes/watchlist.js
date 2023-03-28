@@ -1,11 +1,12 @@
-let getWatchlist = require("../controller/watchlist/getWatchlist");
-let postWatchlist = require("../controller/watchlist/postWatchlist");
-let deleteWatchlist = require("../controller/watchlist/deleteWatchlist");
+let getWatchlist = require('../controller/watchlist/getWatchlist');
+let postWatchlist = require('../controller/watchlist/postWatchlist');
+let deleteWatchlist = require('../controller/watchlist/deleteWatchlist');
 const express = require('express');
 const router = express.Router();
 
-router.get("/watchlist/:id", (req, res) => getWatchlist.getUserMovies(req, res, req.params.id));
-
+router.get('/watchlist/:id', (req, res) =>
+    getWatchlist.getUserMovies(req, res, req.params.id)
+);
 
 router.post('/watchlist/:id', async(req, res) => {
     try {
@@ -23,7 +24,9 @@ router.post('/watchlist/:id', async(req, res) => {
             return res.status(201).json({ message: 'Movie added to watchlist' });
         }
 
-        const movieExists = userWatchlist.movies.some(movie => movie.toString() === objectID);
+        const movieExists = userWatchlist.movies.some(
+            (movie) => movie.toString() === objectID
+        );
 
         if (movieExists) {
             return res.status(409).json({ error: 'Movie already in watchlist' });
@@ -37,17 +40,14 @@ router.post('/watchlist/:id', async(req, res) => {
     }
 });
 
-
 router.delete('/watchlist/:id', async(req, res) => {
     const { id } = req.params;
     const { objectID } = req.body;
-    console.log(id, objectID)
+    console.log(id, objectID);
 
     deleteWatchlist.deleteMovieFromWatchlist(id, objectID);
 });
 
-
-
-router.get('/', (req, res) => res.send("Hello World!"));
+router.get('/', (req, res) => res.send('Hello World!'));
 
 module.exports = router;

@@ -13,24 +13,21 @@ const collectionWatchlist = 'watchlist';
  */
 
 async function addMovieToWatchlist(userID, objectID) {
-
     // Add the movie to the user's watchlist in MongoDB and cache
     const collection = db.db.collection(collectionWatchlist);
     const result = await collection.updateOne({ userID: userID }, {
         $push: {
-            movies: new ObjectID(objectID)
-        }
-    })
+            movies: new ObjectID(objectID),
+        },
+    });
 
     // If the user has no watchlist, create one
     if (result.matchedCount === 0) {
         const newWatchlist = { userID: userID, movies: [new ObjectID(objectID)] };
         await collection.insertOne(newWatchlist);
     }
-
 }
 
-
 module.exports = {
-    addMovieToWatchlist
+    addMovieToWatchlist,
 };
