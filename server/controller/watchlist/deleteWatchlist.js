@@ -1,21 +1,20 @@
+const ObjectId = require('mongodb').ObjectId;
 const DB = require('../../db/mongo/db');
 const db = new DB();
 
-const collectionwatchlist = 'watchlist';
+const collectionName = 'watchlist';
 
+async function deleteMovieFromWatchlist(userID, movieId) {
 
-async function deleteMovieFromWatchlist(userID, objectID) {
-    const collection = db.db.collection(collectionwatchlist);
+    const collection = db.db.collection(collectionName);
 
     const result = await collection.updateOne({ userID: userID }, {
         $pull: {
-            movies: { id: objectID }
+            movies: new ObjectId(movieId)
         }
-    })
+    });
+
+    return result.modifiedCount;
 }
 
-
-
-module.exports = {
-    deleteMovieFromWatchlist
-};
+module.exports = { deleteMovieFromWatchlist };
