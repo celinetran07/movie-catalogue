@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
-import { useTranslation, Trans } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import "../Styles/Results.scss";
 import { useNavigate } from "react-router-dom";
 /**
@@ -10,7 +10,7 @@ import { useNavigate } from "react-router-dom";
  * @author Celine Tran
  */
 function SearchBar() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [input, setInput] = useState({
     movie: "",
   });

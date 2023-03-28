@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment } from "react";
+import React, { useState, useEffect } from "react";
 import "../Styles/WatchList.scss";
 import MovieCard from "../MovieCard";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -33,7 +33,7 @@ function WatchList() {
   }
 
   return (
-    <>
+    <article className="watchlist-page">
       <header className="header">
         <h1>My WatchList</h1>
       </header>
@@ -60,7 +60,7 @@ function WatchList() {
           </section>
         )}
       </main>
-    </>
+    </article>
   );
 }
 

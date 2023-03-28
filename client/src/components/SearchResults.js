@@ -17,11 +17,11 @@ function SearchResults() {
   }, []);
 
   return (
-    <main role="main" className="movie-page">
+    <article role="main" className="movie-page">
       <header>
         <h1>Search Results</h1>
       </header>
-      <section className="movie-grid">
+      <main className="movie-grid">
         {movies.length > 0 ? (
           <>
             {Object.keys(movies).map((movie, index) => (
@@ -33,8 +33,8 @@ function SearchResults() {
         ) : (
           <h2 className="no-movies">No Movies Found</h2>
         )}
-      </section>
-    </main>
+      </main>
+    </article>
   );
 }
 

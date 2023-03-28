@@ -16,26 +16,26 @@ function MovieSortedResults() {
 
   useEffect(() => {
     document.title = sort;
-  }, []);
+  },);
 
   return (
-    <main role="main" className="movie-page">
+    <article className="movie-page">
       <header>
         <h1>{sort}</h1>
       </header>
-      <section className="movie-grid">
+      <main className="movie-grid">
         {Object.keys(movies).map((image, index) => (
-          <article key={index}>
+          <section key={index}>
             <MovieCard movie={movies[image]} />
             {sortType === "title" ? (
               <p> Title {movies[image].title}</p>
             ) : (
               <p> Vote Average {movies[image].vote_average}</p>
             )}
-          </article>
+          </section>
         ))}
-      </section>
-    </main>
+      </main>
+    </article>
   );
 }
 

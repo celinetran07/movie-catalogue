@@ -42,10 +42,17 @@ function MovieFilter() {
   }
   
   return (
-    <div className="moviesFiltered">
+    <section className="filter-container">
       {genreArray.map((genre) =>
-        <button id={genre} onClick={handleClick}> {genre} </button>)}
-    </div> 
+        <button
+          key={genre}
+          id={genre}
+          onClick={handleClick}
+          aria-label={`Filter movies by ${genre}`}>
+          {genre}
+        </button>
+      )}
+    </section>
   );
 }
 

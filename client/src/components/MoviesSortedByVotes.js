@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from "react-router-dom";
 
 function MoviesSortedByVotes() {
-  const { t, i18n} = useTranslation();
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const [input, ] = useState({
@@ -35,7 +35,9 @@ function MoviesSortedByVotes() {
   }
 
   return (
-      <button onClick={handleClick}> {t('description.sortVotes')} </button>
+    <button onClick={handleClick} aria-label={t('description.sortVotes')}>
+      {t('description.sortVotes')}
+    </button>
   );
 }
 

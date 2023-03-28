@@ -40,18 +40,18 @@ function MainPage() {
   }, [allMovies]);
 
   return (
-    <div className="content">
-        <div className="Nav-bar">
-          <Nav />
-        </div>
-        <div className="carousel-holder">      
+    <article className="content">
+      <header className="Nav-bar">
+        <Nav />
+      </header>
+      <main className="carousel-holder">      
         {carouselArray.map((movieArray, index) => (
           <Fragment key={index}>
             <Carousel movies={movieArray} show={6} infiniteLoop={true} />
           </Fragment>
         ))}
-          </div>
-      </div>
+      </main>
+    </article>
   );
 }
 

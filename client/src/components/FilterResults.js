@@ -12,26 +12,25 @@ function FilterResults() {
   const location = useLocation();
   const movies = location.state?.movies;
   const genre = location.state?.genre;
-  const genreCapialized =
-    genre.toString().charAt(0).toUpperCase() + genre.toString().slice(1);
+  const genreCapialized = genre.toString().charAt(0).toUpperCase() + genre.toString().slice(1);
 
   useEffect(() => {
     document.title = genreCapialized;
   },);
 
   return (
-    <section className="content">
+    <article className="filtered-page">
       <header>
         <h1>{genreCapialized} Movies</h1>
       </header>
-      <div className="carousel-holder">
+      <main className="carousel-holder">
         {movies.map((movieArray, index) => (
           <Fragment key={index}>
             <Carousel movies={movieArray} show={6} infiniteLoop={true} />
           </Fragment>
         ))}
-      </div>
-    </section>
+      </main>
+    </article>
   );
 }
 

@@ -25,14 +25,14 @@ function MovieDetails() {
   };
   
   return (
-    <div className="movieDetails">
+    <section className="movieDetails">
       <img src={movieDetails.imageUrl} alt="movie poster"/>
-      <p> {t('description.title')}: {movieDetails.title}</p>
-      <p> {t('description.release')}: {movieDetails.release_date}</p>
-      <p> {t('description.overview')}: {movieDetails.overview}</p>
-      <p> {t('description.vote')}: {movieDetails.vote_average} </p>
-      <p> {t('description.genre')}: {movieDetails.genre} </p>
-    </div> 
+      <h1> {t('description.title')}: {movieDetails.title}</h1>
+      <p> <strong>{t('description.release')}:</strong> {movieDetails.release_date}</p>
+      <p> <strong>{t('description.overview')}:</strong> {movieDetails.overview}</p>
+      <p> <strong>{t('description.vote')}:</strong> {movieDetails.vote_average} </p>
+      <p> <strong>{t('description.genre')}:</strong> {movieDetails.genre} </p>
+    </section>
   );
 }
 

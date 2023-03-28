@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import '../Styles/SearchBar.scss';
-import { useTranslation, Trans } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from "react-router-dom";
 
 function MoviesSortedByTitles() {
-  const { t, i18n} = useTranslation();
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const [input, ] = useState({
@@ -36,7 +36,9 @@ function MoviesSortedByTitles() {
   }
 
   return (
-      <button onClick={handleClick}> {t('description.sortTitle')} </button>
+    <button onClick={handleClick} aria-label={t('description.sortTitle')}>
+      {t('description.sortTitle')}
+    </button>
   );
 }
 
