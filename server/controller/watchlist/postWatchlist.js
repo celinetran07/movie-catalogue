@@ -1,4 +1,4 @@
-const { ObjectID } = require('bson');
+const ObjectId = require('mongodb').ObjectId;
 const DB = require('../../db/mongo/db');
 const db = new DB();
 
@@ -17,13 +17,13 @@ async function addMovieToWatchlist(userID, objectID) {
     const collection = db.db.collection(collectionWatchlist);
     const result = await collection.updateOne({ userID: userID }, {
         $push: {
-            movies: new ObjectID(objectID),
+            movies: new ObjectId(objectID),
         },
     });
 
     // If the user has no watchlist, create one
     if (result.matchedCount === 0) {
-        const newWatchlist = { userID: userID, movies: [new ObjectID(objectID)] };
+        const newWatchlist = { userID: userID, movies: [new ObjectId(objectID)] };
         await collection.insertOne(newWatchlist);
     }
 }

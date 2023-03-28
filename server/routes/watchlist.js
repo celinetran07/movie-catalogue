@@ -43,10 +43,10 @@ router.post('/watchlist/:id', async(req, res) => {
 router.delete('/watchlist/:id', async(req, res) => {
     const { id } = req.params;
     const { objectID } = req.body;
-    console.log(id, objectID);
-
-    deleteWatchlist.deleteMovieFromWatchlist(id, objectID);
+    await deleteWatchlist.deleteMovieFromWatchlist(id, objectID);
+    res.status(200).json({ message: `Movie with ID ${objectID} deleted from watchlist ${id}` });
 });
+
 
 router.get('/', (req, res) => res.send('Hello World!'));
 
