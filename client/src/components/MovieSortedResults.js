@@ -2,6 +2,7 @@ import { useLocation } from "react-router";
 import "../Styles/Results.scss";
 import React, { useEffect } from "react";
 import MovieCard from "../MovieCard";
+import { useTranslation } from 'react-i18next';
 
 /**
  * This will render a react page containing the results from MoviesSortedByVotes or MoviesSortedByTitles.
@@ -13,6 +14,7 @@ function MovieSortedResults() {
   const movies = location.state?.movies;
   const sort = location.state?.sort;
   const sortType = location.state?.sortType;
+  const { t } = useTranslation();
 
   useEffect(() => {
     document.title = sort;
@@ -28,9 +30,9 @@ function MovieSortedResults() {
           <section key={index}>
             <MovieCard movie={movies[image]} />
             {sortType === "title" ? (
-              <p> Title {movies[image].title}</p>
+              <p> {t('description.title')}: {movies[image].title}</p>
             ) : (
-              <p> Vote Average {movies[image].vote_average}</p>
+              <p>  {t('description.vote')}: {movies[image].vote_average}</p>
             )}
           </section>
         ))}

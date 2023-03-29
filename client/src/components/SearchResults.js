@@ -2,6 +2,7 @@ import MovieCard from "../MovieCard";
 import { useLocation } from "react-router";
 import "../Styles/Results.scss";
 import { useEffect } from "react";
+import { useTranslation } from 'react-i18next';
 
 /**
  * This will render a react page containing the results from the search bar.
@@ -11,7 +12,7 @@ import { useEffect } from "react";
 function SearchResults() {
   const location = useLocation();
   const movies = location.state?.movies;
-
+  const { t } = useTranslation();
   useEffect(() => {
     document.title = "Movie Search";
   }, []);
@@ -19,7 +20,7 @@ function SearchResults() {
   return (
     <article role="main" className="movie-page">
       <header>
-        <h1>Search Results</h1>
+        <h1>{t('description.searchResults')}</h1>
       </header>
       <main className="movie-grid">
         {movies.length > 0 ? (
@@ -31,7 +32,7 @@ function SearchResults() {
             ))}
           </>
         ) : (
-          <h2 className="no-movies">No Movies Found</h2>
+          <h2 className="no-movies">{t('description.noMovies')}</h2>
         )}
       </main>
     </article>

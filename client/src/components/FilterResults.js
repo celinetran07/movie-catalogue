@@ -4,7 +4,7 @@ import { Fragment, useEffect } from "react";
 import Carousel from "../Carousel";
 
 /**
- * This will render a react page containing the results from the MovieFilter.
+ * This will render a react page containing the results from the MovieFilter API.
  * @returns React App Component containing all movie cards in carousels according to the chosen genre.
  * @author Celine Tran
  */
@@ -21,7 +21,7 @@ function FilterResults() {
   return (
     <article className="filtered-page">
       <header>
-        <h1>{genreCapialized} Movies</h1>
+        <h1>{genreCapialized}</h1>
       </header>
       <main className="carousel-holder">
         {movies.map((movieArray, index) => (
