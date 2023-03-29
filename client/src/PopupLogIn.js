@@ -3,7 +3,10 @@ import Popup from 'reactjs-popup';
 import { GoogleLogin } from '@react-oauth/google';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUser } from '@fortawesome/free-solid-svg-icons';
-
+/**
+ * function that puts all the log in elements into a popup
+ * @returns 
+ */
 function PopupLogIn(){
     const [username, setUserName] = useState('');
       const fetchUser = async () => {
