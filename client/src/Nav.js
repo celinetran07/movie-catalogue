@@ -4,7 +4,7 @@ import './Styles/Nav.scss';
 import React, { useState, useEffect } from 'react';
 import { GoogleLogin } from '@react-oauth/google';
 import { Link } from "react-router-dom";
-import { useTranslation, Trans } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 // used for static translation
 const lngs = {
@@ -84,7 +84,7 @@ function Nav() {
       <SearchBar />
     </div>
     <div className="logIn">
-      <h2>Welcome {username ? username : 'Anonymous'}</h2>
+      <h2>{t('description.welcome')} {username ? username : 'Anonymous'}</h2>
       {!username && (
         <GoogleLogin
           buttonText="Login"
@@ -96,14 +96,14 @@ function Nav() {
         >
         </GoogleLogin>
       )}
-      <button onClick={handleLogout}>Logout</button>
-      <button onClick={protectedRoute}>Test protected</button>
-      <h2> Hello </h2>
+      <button onClick={handleLogout}>{t('description.logout')}</button>
+      <button onClick={protectedRoute}>{t('description.test')}</button>
+      <h2> {t('description.hello')} </h2>
     </div>
     <nav id='navbar'>
       <ul>
-        <li><Link to="/">Home</Link></li>
-        <li><Link to="/watchlist">Watchlist</Link></li>
+        <li><Link to="/">{t('description.home')}</Link></li>
+        <li><Link to="/watchlist">{t('description.watchlist')}</Link></li>
       </ul>
     </nav>
   </div>

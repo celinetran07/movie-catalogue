@@ -3,6 +3,7 @@ import "../Styles/WatchList.scss";
 import MovieCard from "../MovieCard";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSquareCheck } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation } from 'react-i18next';
 
 /**
  * This is the implementation of the watchlist. It will look through the API containing the user's watchlist movies and display its moviecards.
@@ -12,6 +13,8 @@ import { faSquareCheck } from "@fortawesome/free-solid-svg-icons";
 function WatchList() {
   //fetches movies from search movies with word <man> as temporary sample
   const [output, setOutput] = useState([]);
+  const { t } = useTranslation();
+
   useEffect(() => {
     document.title = "WatchList";
     data();
@@ -35,7 +38,7 @@ function WatchList() {
   return (
     <article className="watchlist-page">
       <header className="header">
-        <h1>My WatchList</h1>
+        <h1>{t('description.myWatchList')}</h1>
       </header>
       <main className="container">
         {output.length > 0 ? (
@@ -56,7 +59,7 @@ function WatchList() {
           </section>
         ) : (
           <section className="no-movies">
-            <h2>No movies in your watchlist, add some!</h2>
+            <h2>{t('description.noMoviesWatchlist')}</h2>
           </section>
         )}
       </main>
