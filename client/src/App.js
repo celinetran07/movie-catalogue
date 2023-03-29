@@ -3,7 +3,10 @@ import MainPage from "./MainPage";
 import WatchList from "./components/WatchList";
 import MovieDetails from "./components/MovieDetails.js";
 import SearchResults from "./components/SearchResults.js";
+import FilterResults from "./components/FilterResults.js";
+import MovieSortedResults from "./components/MovieSortedResults";
 import { Route, Routes } from "react-router-dom";
+
 
 
 /**
@@ -20,6 +23,8 @@ function App() {
           <Route path="/details" element={<MovieDetails />} />
           <Route path="/results" element={<SearchResults />} />
           <Route path="/watchlist" element={<WatchList />} />
+          <Route path="/filter" element={<FilterResults />} />
+          <Route path="/sort" element={<MovieSortedResults/>} />
         </Routes>
       </div>
     </>

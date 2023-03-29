@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Fragment } from 'react';
 import MovieCard from './MovieCard';
 import './Carousel.css';
 
@@ -109,8 +109,8 @@ function Carousel({movies, show, infiniteLoop}) {
     }
 
     return (
-        <div className="carousel-container">
-            <div className='carousel-wrapper'>
+        <section className="carousel-container">
+            <article className='carousel-wrapper'>
                 {
                     (isRepeating || currentIndex > 0) &&
                     <button className='left-arrow' onClick={prev}> &lt; </button>
@@ -122,7 +122,7 @@ function Carousel({movies, show, infiniteLoop}) {
                             (length > show && isRepeating) &&
                             renderExtraPrev()
                         }
-                        { movies.map((image) => <MovieCard movie={image} />)}
+                        { movies.map((image,index) => <Fragment key={index}><MovieCard movie={image} /></Fragment>)}
                         {
                            (length > show && isRepeating) &&
                            renderExtraNext()
@@ -133,8 +133,8 @@ function Carousel({movies, show, infiniteLoop}) {
                     (isRepeating || currentIndex < (length - show)) &&
                     <button className='right-arrow' onClick={next}> &gt; </button>
                 }
-            </div>
-        </div>
+            </article>
+        </section>
     );
 }
 export default Carousel;

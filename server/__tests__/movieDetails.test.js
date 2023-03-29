@@ -8,7 +8,7 @@ const app = require('../app.js');
 
 describe('GET /details/The Batman', () => {
     test('testing not null /details/The Batman', async() => {
-        const response = await request(app).get("/movies/details/63f81c42864b4c5fb2c811a7");
+        const response = await request(app).get("/movies/details/641cd412a2600106e362672e");
         expect(response).not.toBeNull();
         expect(response.statusCode).toBe(200);    
     })

@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Fragment } from 'react';
 import Carousel from './Carousel';
 import Nav from './Nav';
-
 
 
 function MainPage() {
@@ -21,6 +20,7 @@ function MainPage() {
   };
   
   useEffect(() => {
+    document.title = "MovyBox";
     fetchMovies();
   }, []);
 
@@ -40,17 +40,18 @@ function MainPage() {
   }, [allMovies]);
 
   return (
-    
-  <div className="content">
-        <div className="Nav-bar">
-          <Nav />
-        </div>
-        <div className="carousel-holder">      
-        {carouselArray.map((movieArray) => (
-          <Carousel movies={movieArray} show={6} infiniteLoop={true} />
+    <article className="content">
+      <header className="Nav-bar">
+        <Nav />
+      </header>
+      <main className="carousel-holder">      
+        {carouselArray.map((movieArray, index) => (
+          <Fragment key={index}>
+            <Carousel movies={movieArray} show={6} infiniteLoop={true} />
+          </Fragment>
         ))}
-          </div>
-      </div>
+      </main>
+    </article>
   );
 }
 
