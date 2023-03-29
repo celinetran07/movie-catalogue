@@ -30,7 +30,13 @@ function MovieDetails(props) {
   const ratings = async() => {
     const response = await fetch("./movies/ratings/"+movieId);
     let data = await response.json();
-    setMovieRatings(data[0]);
+    // if no ratings have been posted yet, it will display "No user's ratings yet", if there are ratings, the average will be displayed
+    if (data[0] === undefined){    
+      setMovieRatings({_id: movieId, avgRating: "No user's ratings yet"})
+    }
+    else{
+      setMovieRatings(data[0])
+    };
   };
 
   const handleRating = (rate) => {

@@ -14,15 +14,15 @@ const collectionratings = 'ratings';
  */
 async function getRatingsByMovie(req, res, id) {
     try {
-        let rating = cache.get(id);
+        //let rating = cache.get(id);
         console.log(`getMovie '${id}' from cache`);
-        if (!rating) {
+        //if (!rating) {
             console.log(`getMovieDataMongo '${id}' before cache`);
             // Get Data From Database
             rating = await getMovieDataMongo(id);
             // Cache Data
-            cache.put(id, rating);
-        }
+            //cache.put(id, rating);
+       // }
         if (rating) {
           res.status(200).json(rating);
         } else {
