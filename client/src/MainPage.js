@@ -3,14 +3,6 @@ import Carousel from './Carousel';
 import Nav from './Nav';
 
 
-// used for static translation
-const lngs = {
-  en: { nativeName: 'English' },
-  fr: { nativeName: 'Français' }, 
-  ru: { nativeName: 'Русский' }, 
-  ar: { nativeName: 'հայերեն' }
-};
-
 function MainPage() {
   
 
