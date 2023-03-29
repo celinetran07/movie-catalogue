@@ -44,7 +44,6 @@ function MovieDetails(props) {
     setUserRating(rate)
     // stops the user from sending another rating by making the value readable only
     setReadOnly(true);
-    // Some logic
     const requestOptions = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -52,7 +51,11 @@ function MovieDetails(props) {
     };
     fetch('./movies/sendRating/'+movieId, requestOptions)
       .then(response => response.json())
-      .then(data => console.log(data));
+      .then(data => console.log(data))
+      .catch(error => {
+        this.setState({ errorMessage: error.toString() });
+        console.error('An error occured while sending the new rating', error);
+    });
   }
 
   
@@ -75,7 +78,7 @@ function MovieDetails(props) {
         fillColor='orange'
         emptyColor='gray'
       />
-      {/* Displays new rating value for testing purposes*/}
+      {/* Displays new rating value*/}
       {userRating}
     </div> 
   );
