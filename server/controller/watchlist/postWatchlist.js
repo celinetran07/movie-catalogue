@@ -1,5 +1,7 @@
 const ObjectId = require('mongodb').ObjectId;
 const DB = require('../../db/mongo/db');
+const cache = require('memory-cache');
+let getWatchlist = require('./getWatchlist');
 const db = new DB();
 
 const collectionWatchlist = 'watchlist';
@@ -26,7 +28,12 @@ async function addMovieToWatchlist(userID, objectID) {
         const newWatchlist = { userID: userID, movies: [new ObjectId(objectID)] };
         await collection.insertOne(newWatchlist);
     }
+
+    // Get the updated watchlist from MongoDB, including the newly added movie
+    const watchlist = await getWatchlist.getUserWatchlistMongo(userID);
+    cache.put(userID, watchlist);
 }
+
 
 module.exports = {
     addMovieToWatchlist,

@@ -4,7 +4,7 @@ import WatchList from "./components/WatchList";
 import MovieDetails from "./components/MovieDetails.js";
 import SearchResults from "./components/SearchResults.js";
 import { Route, Routes } from "react-router-dom";
-import NavBar from "./components/NavBar";
+
 
 /**
  * This is the main component that creates routes
@@ -14,7 +14,6 @@ import NavBar from "./components/NavBar";
 function App() {
   return (
     <>
-      <NavBar />
       <div className="App">
         <Routes>
           <Route exact path="/" element={<MainPage />} />

@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { GoogleLogin } from '@react-oauth/google';
 import Carousel from './Carousel';
-import MovieFilter from './components/MovieFilter';
-import MoviesSortedByVotes from './components/MoviesSortedByVotes';
-import MoviesSortedByTitles from './components/MoviesSortedByTitles';
+import Nav from './Nav';
+
+
 
 function MainPage() {
+  
+
   const [username, setUserName] = useState('');
   const [allMovies, setAllMovies] = useState([]);
 
@@ -18,61 +19,10 @@ function MainPage() {
       console.error(error);
     }
   };
-
-
-  const fetchUser = async () => {
-    try {
-      const response = await fetch('./google/auth/user/');
-      const data = await response.json();
-      if (data && data.user && data.user.name) {
-        setUserName(data.user.name);
-      } else {
-        setUserName('');
-      }
-    } catch (error) {
-      setUserName('');
-    }
-  };
-
   
   useEffect(() => {
     fetchMovies();
-    fetchUser();
   }, []);
-
-  const handleLogin = async (googleData) => {
-    const res = await fetch('./google/auth/', {
-      method: 'POST',
-      body: JSON.stringify({
-        token: googleData.credential,
-      }),
-      headers: {
-        'Content-Type': 'application/json',
-      },
-    });
-    const data = await res.json();
-    setUserName(data.user.name);
-  };
-
-  const handleError = (error) => {
-    console.log(error);
-  };
-
-  const handleLogout = async () => {
-    await fetch('./google/logout/');
-    setUserName('');
-  };
-
-  const protectedRoute = async () => {
-    const response = await fetch('./google/protected/');
-    if (response.status === 200) {
-      alert('You are authorized to see this!');
-    } else if (response.status === 401) {
-      alert('You are not authorized to see this!');
-    } else {
-      alert('Something went wrong!');
-    }
-  };
 
   const [carouselArray, setCarouselArray] = useState([[], [], [], [], [], [], []]);
 
@@ -90,30 +40,17 @@ function MainPage() {
   }, [allMovies]);
 
   return (
-    <><>
-      <div className="App">
-        <h2>Welcome {username ? username : 'Anonymous'}</h2>
-        {!username && (
-          <GoogleLogin
-            buttonText="Login"
-            onSuccess={handleLogin}
-            onFailure={handleError}
-            cookiePolicy={"single_host_origin"}
-            responseType="code,token"
-            scope="https://www.googleapis.com/auth/userinfo.profile"
-          >
-          </GoogleLogin>
-        )}
-        <button onClick={handleLogout}>Logout</button>
-        <button onClick={protectedRoute}>Test protected</button>
-      </div></><div className="App">
-        <MovieFilter />
-        <MoviesSortedByVotes />
-        <MoviesSortedByTitles />
+    
+  <div className="content">
+        <div className="Nav-bar">
+          <Nav />
+        </div>
+        <div className="carousel-holder">      
         {carouselArray.map((movieArray) => (
           <Carousel movies={movieArray} show={6} infiniteLoop={true} />
         ))}
-      </div></>
+          </div>
+      </div>
   );
 }
 

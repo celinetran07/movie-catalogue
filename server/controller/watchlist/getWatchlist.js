@@ -1,5 +1,6 @@
 const DB = require('../../db/mongo/db');
 const cache = require('memory-cache');
+const { ObjectId } = require('mongodb');
 const db = new DB();
 
 const collectionmovies = 'movies';
@@ -41,17 +42,17 @@ async function getUserMovies(req, res, userEmail) {
  * @returns An array of movie objects in the user's watchlist, or null if the user has no watchlist
  * @Author Harout Dabbaghian
  */
-const { ObjectId } = require('mongodb');
-
 async function getUserWatchlistMongo(userEmail) {
     try {
         const collection = db.db.collection(collectionwatchlist);
         const watchlist = await collection.findOne({ userID: userEmail });
         if (watchlist) {
             // Get the movie objects for the user's watchlist
-            const movieIds = watchlist.movies.map(movie => new ObjectId(movie.id));
+            const movieIds = watchlist.movies.map((movie) => new ObjectId(movie.id));
             const movieCollection = db.db.collection(collectionmovies);
-            const movies = await movieCollection.find({ _id: { $in: movieIds } }).toArray();
+            const movies = await movieCollection
+                .find({ _id: { $in: movieIds } })
+                .toArray();
             // Combine the movie objects with the watchlist data
             return movies;
         } else {
@@ -62,6 +63,13 @@ async function getUserWatchlistMongo(userEmail) {
     }
 }
 
+/**
+ *This method gets a user 's watchlist Movie id from MongoDB *
+ @param userEmail The email of the user whose watchlist to retrieve *
+ @returns An array of movie objects in the user 's watchlist, or null if the user has no watchlist *
+ @Author Harout Dabbaghian *
+ */
+
 async function getUserWatchlistMovieId(userEmail) {
     const collection = db.db.collection(collectionwatchlist);
     const watchlist = await collection.findOne({ userID: userEmail });
@@ -70,5 +78,6 @@ async function getUserWatchlistMovieId(userEmail) {
 
 module.exports = {
     getUserMovies,
-    getUserWatchlistMovieId
+    getUserWatchlistMovieId,
+    getUserWatchlistMongo,
 };

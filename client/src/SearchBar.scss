@@ -1,0 +1,25 @@
+$primary-alternative: #00564D;
+.search_result {
+    text-align: center;
+}
+.search_input{
+position: relative;
+width: 112px;
+height: 17px;
+left: 804px;
+top: 30px;
+background: $primary-alternative;
+border-radius: 35px;
+color:white;
+}
+::placeholder{
+    color:white;
+}
+.search_button{
+position: relative;
+left: 804px;
+top: 30px;
+
+background: $primary-alternative;
+border-radius: 35px;
+}
