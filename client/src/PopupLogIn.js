@@ -3,11 +3,13 @@ import Popup from 'reactjs-popup';
 import { GoogleLogin } from '@react-oauth/google';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUser } from '@fortawesome/free-solid-svg-icons';
+import { useTranslation, Trans } from 'react-i18next';
 /**
  * function that puts all the log in elements into a popup
  * @returns 
  */
 function PopupLogIn(){
+  const { t, i18n} = useTranslation();
     const [username, setUserName] = useState('');
       const fetchUser = async () => {
     try {
@@ -79,8 +81,8 @@ function PopupLogIn(){
                     >
                     </GoogleLogin>
                 )}
-                <button onClick={handleLogout}>Logout</button>
-                <button onClick={protectedRoute}>Test protected</button>
+                <button onClick={handleLogout}>{t('description.logout')}</button>
+                <button onClick={protectedRoute}>{t('description.test')}</button>
                 <h2> Hello </h2>
             </div>
                     <a className='close' onClick={close}> &times;</a>
