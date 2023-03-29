@@ -42,18 +42,19 @@ async function getRatingsByMovie(req, res, id) {
 async function getMovieDataMongo(id) {
     try {
         const collection = db.db.collection(collectionmovies);
-        //if id exist in the database, send all its info
-        const movie = await collection.aggregate(
-            [
-              {
-                $group:
-                  {
-                    _id: "$movie_id",
-                    avgRating: { $avg: "$rating" }
-                  }
-              }
-            ]
-         ).toArray();
+        const movie =  await collection.aggregate([
+        {
+            $match: {
+                "movie_id": id
+            }
+        },
+        { 
+            $project: { 
+                _id: "$movie_id",
+               avgRating: { $avg: "$ratings"}
+            }
+        },
+       ]).toArray();
         return movie;
     } catch (err) {
         throw Error('Error in getMovieDataMongo' + err);
