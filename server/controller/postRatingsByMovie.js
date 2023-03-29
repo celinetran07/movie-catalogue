@@ -20,7 +20,7 @@ async function postRatingsByMovie(movieId, rating) {
        }
    });
 
-     // If the movie has no raings, create one
+     // If the movie has no ratings, create one
      if (result.matchedCount === 0) {
         const ratings = { movie_id: movieId, ratings: [new double(rating)] };
         await collection.insertOne(ratings);

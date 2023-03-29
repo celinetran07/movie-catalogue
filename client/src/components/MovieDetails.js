@@ -45,6 +45,14 @@ function MovieDetails(props) {
     // stops the user from sending another rating by making the value readable only
     setReadOnly(true);
     // Some logic
+    const requestOptions = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ "rating": rate })
+    };
+    fetch('./movies/sendRating/'+movieId, requestOptions)
+      .then(response => response.json())
+      .then(data => console.log(data));
   }
 
   
@@ -66,9 +74,8 @@ function MovieDetails(props) {
         transition
         fillColor='orange'
         emptyColor='gray'
-        className='foo' // Will remove the inline style if applied
       />
-      {/* Use rating value */}
+      {/* Displays new rating value for testing purposes*/}
       {userRating}
     </div> 
   );
