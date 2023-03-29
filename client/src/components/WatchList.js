@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
-import "../WatchList.css";
+import "../Styles/WatchList.scss";
 import MovieCard from "../MovieCard";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faSquareXmark } from "@fortawesome/free-solid-svg-icons";
+import { faSquareCheck } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation } from 'react-i18next';
 
 /**
  * This is the implementation of the watchlist. It will look through the API containing the user's watchlist movies and display its moviecards.
@@ -12,9 +13,13 @@ import { faSquareXmark } from "@fortawesome/free-solid-svg-icons";
 function WatchList() {
   //fetches movies from search movies with word <man> as temporary sample
   const [output, setOutput] = useState([]);
+  const { t } = useTranslation();
+
   useEffect(() => {
+    document.title = "WatchList";
     data();
   }, []);
+
   const data = async () => {
     try {
       const response = await fetch(`./watchlist/watchlist/celine`);
@@ -25,28 +30,40 @@ function WatchList() {
     }
   };
 
+  function removeMovie(e, image) {
+    e.preventDefault();
+    console.log(image._id);
+  }
+
   return (
-    <div className="movie-page">
-      <div className="container">
-        <div className="header">
-          <h1>My WatchList</h1>
-        </div>
-      {output.length > 0 ? (
-        <div className="movie-grid" >
-          {Object.keys(output).map((image, index) => (
-            <div key={index}>
-              <button className="remove-btn">
-                <FontAwesomeIcon icon={faSquareXmark} />
-              </button>
-              <MovieCard movie={output[image]} />
-            </div>
-          ))}
-        </div>
-      ) : (
-        <h2 className="no_movies"> No movies in your watchlist, add some! </h2>
+    <article className="watchlist-page">
+      <header className="header">
+        <h1>{t('description.myWatchList')}</h1>
+      </header>
+      <main className="container">
+        {output.length > 0 ? (
+          <section className="movie-grid">
+            {Object.keys(output).map((image) => (
+              <article className="movie-card" key={image}>
+                <button
+                  className="remove-btn"
+                  onClick={(e) => {
+                    removeMovie(e, output[image]);
+                  }}
+                  aria-label="delete-button">
+                  <FontAwesomeIcon icon={faSquareCheck} />
+                </button>
+                <MovieCard movie={output[image]} />
+              </article>
+            ))}
+          </section>
+        ) : (
+          <section className="no-movies">
+            <h2>{t('description.noMoviesWatchlist')}</h2>
+          </section>
         )}
-        </div>
-    </div>
+      </main>
+    </article>
   );
 }
 

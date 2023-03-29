@@ -1,14 +1,13 @@
 import {useState} from "react";
-import Carousel from '../Carousel';
+import { useNavigate } from "react-router-dom";
 
 let genres = [];
 
 function MovieFilter() {
   // Amount of carousels that will be rendered.
   const NUM_CAROUSELS = 7;
-
-  const [carouselArray, setCarouselArray] = useState(Array(NUM_CAROUSELS).fill([]));
   const [genreArray, setGenres] = useState([]);
+  const navigate = useNavigate();
 
   const fetchMoviesByGenre = async(genre) => {
     const response = await fetch("./movies/filter/"+genre);
@@ -21,17 +20,20 @@ function MovieFilter() {
         }
       }
     }
-    setCarouselArray(moviesSplit); 
+    navigate("/filter", {
+      state: {
+        movies: moviesSplit,
+        genre: genre,
+      }
+    });
   };
   
   // Async function used to get genres.
   (async () => {
-    if (genres.length === 0) {
       genres = await fetch("./movies/genres");
       genres = await genres.json();
       // Update the displayed genres.
       setGenres(genres);
-    }
   })();
 
   async function handleClick(event) {
@@ -40,12 +42,17 @@ function MovieFilter() {
   }
   
   return (
-    <div className="moviesFiltered">
-      {genreArray.map((genre) => <button id={genre} onClick={handleClick}> {genre} </button>)}
-      <div className="search_result">
-        {carouselArray.map((movieArray) => <Carousel movies={movieArray} show={6} infiniteLoop={true} />)}
-      </div>
-    </div> 
+    <section className="filter-container">
+      {genreArray.map((genre) =>
+        <button
+          key={genre}
+          id={genre}
+          onClick={handleClick}
+          aria-label={`Filter movies by ${genre}`}>
+          {genre}
+        </button>
+      )}
+    </section>
   );
 }
 
