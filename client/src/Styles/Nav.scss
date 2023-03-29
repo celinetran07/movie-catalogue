@@ -13,9 +13,6 @@
     flex:1;
  }
 
- .logIn{
-    flex:right;
- }
  .Translation{
    flex:left;
    left: 50px;
@@ -47,4 +44,12 @@
 #navbar li a:hover,
 #navbar li a.active {
    color: #6aa1d1;
+}
+
+.PopupLogIn{
+   left: 50px;
+}
+#popup-root{
+   top: 100px;
+   bottom: 50px;
 }

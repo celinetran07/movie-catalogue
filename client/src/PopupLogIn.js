@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import Popup from 'reactjs-popup';
 import { GoogleLogin } from '@react-oauth/google';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faUser } from '@fortawesome/free-solid-svg-icons';
 
 function PopupLogIn(){
     const [username, setUserName] = useState('');
@@ -57,10 +59,11 @@ function PopupLogIn(){
     }
     };
     return(
-        <Popup trigger={<button> Trigger </button> } position="top right">
+        <Popup trigger={open => (
+          <button className="logIn-icon" aria-label="user"> <FontAwesomeIcon icon={faUser}/>{open ? 'Opened' : 'Closed'} </button> )}>
             {close => (
                 <div>
-                    <div className="logIn">
+                  <div className="logIn">
                 <h2>Welcome {username ? username : 'Anonymous'}</h2>
                 {!username && (
                     <GoogleLogin
@@ -83,4 +86,4 @@ function PopupLogIn(){
         </Popup>
     );
 }
-export default Popup;
+export default PopupLogIn;

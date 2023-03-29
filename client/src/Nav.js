@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { useTranslation, Trans } from 'react-i18next';
 import PopupLogIn from './PopupLogIn';
 
+
 // used for static translation
 const lngs = {
   en: { nativeName: 'English' },
@@ -30,7 +31,8 @@ function Nav() {
         </div>
         <div className='PopupLogIn'>
           <PopupLogIn />
-          </div>     
+          <div id='popup-root'> </div>
+        </div>     
            <div className='Search'>
                 <SearchBar />
             </div>
