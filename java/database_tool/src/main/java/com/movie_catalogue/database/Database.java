@@ -7,14 +7,19 @@ import static org.bson.codecs.configuration.CodecRegistries.fromRegistries;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.bson.Document;
 import org.bson.codecs.configuration.CodecProvider;
 import org.bson.codecs.configuration.CodecRegistry;
 import org.bson.codecs.pojo.PojoCodecProvider;
+import org.bson.conversions.Bson;
 
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
+import com.mongodb.client.model.Filters;
+import com.mongodb.client.result.DeleteResult;
+import com.mongodb.client.result.InsertManyResult;
 import com.movie_catalogue.EnvironmentGetter;
 import com.movie_catalogue.movie.Movie;
 
@@ -57,7 +62,9 @@ public class Database {
      * 
      * @param List<Movie> movies A list of movies to insert into the database.
      */
-    public void upload(List<Movie> movies) {
+    public InsertManyResult upload(List<Movie> movies) {
+        // Result of insert
+        InsertManyResult result = null;
         // Try resource helps with cleanup after the resource is done being used.
         try (MongoClient mongoClient = MongoClients.create(env.getAtlasUri())) {
             // Connect to the database and collection
@@ -67,7 +74,23 @@ public class Database {
             // If there are any movies to add, they will be added.
             movies = filter(movies);
             if (!movies.isEmpty())
-                collection.insertMany(movies);
+                result = collection.insertMany(movies);
+
+            return result;
+        }
+    }
+
+    public void remove(String title) {
+        // Try resource helps with cleanup after the resource is done being used.
+        try (MongoClient mongoClient = MongoClients.create(env.getAtlasUri())) {
+            // Connect to the database and collection.
+            MongoDatabase db = mongoClient.getDatabase(this.databaseName);
+            MongoCollection<Document> collection = db.getCollection(this.collectionName);
+            // What will be removed.
+            Bson query = Filters.eq("title", title);
+            DeleteResult result = collection.deleteOne(query);
+
+            System.out.println(result.getDeletedCount() +" documents were deleted.");
         }
     }
 

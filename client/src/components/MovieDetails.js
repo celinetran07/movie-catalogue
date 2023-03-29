@@ -1,6 +1,6 @@
-import {useState, useEffect} from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "react-router";
-import { useTranslation, Trans } from 'react-i18next';
+import { useTranslation} from 'react-i18next';
 import { Rating } from 'react-simple-star-rating'
 
 /**
@@ -8,8 +8,8 @@ import { Rating } from 'react-simple-star-rating'
  * @returns React MovieDetails Component
  * @author Amina Turdalieva
  */
-function MovieDetails(props) {
-  const { t, i18n} = useTranslation();
+function MovieDetails() {
+  const { t } = useTranslation();
 
   const [movieDetails, setMovieDetails] = useState([]);
   const [movieRatings, setMovieRatings] = useState([]);
@@ -18,11 +18,13 @@ function MovieDetails(props) {
   const location = useLocation();
   const movieId = location.state?.id;
   
-
-  useEffect(() => {data()}, []);
+  useEffect(() => {data()},);
+  
   const data = async() => {
     const response = await fetch("./movies/details/"+movieId);
     let data = await response.json();
+    // Created a comma-separated list of genres.
+    data[0].genre = data[0].genre.join(', ');
     setMovieDetails(data[0]);
   };
 
@@ -60,7 +62,7 @@ function MovieDetails(props) {
 
   
   return (
-    <div className="movieDetails">
+    <section className="movieDetails">
       <img src={movieDetails.imageUrl} alt="movie poster"/>
       <p> {t('description.title')}: {movieDetails.title}</p>
       <p> {t('description.release')}: {movieDetails.release_date}</p>
@@ -80,7 +82,7 @@ function MovieDetails(props) {
       />
       {/* Displays new rating value*/}
       {userRating}
-    </div> 
+      </section>
   );
 }
 

@@ -7,6 +7,7 @@ let getMoviesByVotes = require("../controller/getMoviesByVotes");
 let getMoviesByTitles = require("../controller/getMoviesByTitles");
 let getRatingsByMovie = require("../controller/getRatingsByMovie");
 let postRatingsByMovie = require("../controller/postRatingsByMovie");
+let getAllGenres = require("../controller/getAllGenres");
 const express = require('express');
 const router = express.Router();
 
@@ -31,5 +32,6 @@ router.post('/sendRating/:id', async(req, res) => {
         res.status(500).json({ error: 'Failed to send rating' });
     }
 });
+router.get("/genres/", (req, res) => getAllGenres.getAllGenres(req, res));
 
 module.exports = router;
