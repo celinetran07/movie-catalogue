@@ -41,7 +41,7 @@ function MovieFilter() {
   
   return (
     <div className="moviesFiltered">
-      {genres.map((genre) => <button id={genre} onClick={handleClick}> {genre} </button>)}
+      {genreArray.map((genre) => <button id={genre} onClick={handleClick}> {genre} </button>)}
       <div className="search_result">
         {carouselArray.map((movieArray) => <Carousel movies={movieArray} show={6} infiniteLoop={true} />)}
       </div>

@@ -7,6 +7,7 @@ const dotenv = require('dotenv');
 const compression = require("compression");
 const movies = require('./routes/movies');
 const auth = require('./routes/auth');
+const watchlist = require('./routes/watchlist');
 const connectRedis = require("connect-redis");
 const session = require('express-session');
 
@@ -44,6 +45,8 @@ app.use(session({
 app.use('/google', auth);
 
 app.use('/movies', movies);
+
+app.use('/watchlist', watchlist);
 
 app.get("/", (req, res) => {
     res.sendFile(path.resolve("../client/build/index.html"));
