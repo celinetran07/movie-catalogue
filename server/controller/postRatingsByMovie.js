@@ -3,7 +3,7 @@ const cache = require('memory-cache');
 const db = new DB();
 var double = require("mongodb").Double
 
-const collectionmovies = 'ratings';
+const collectionratings = 'ratings';
 
 /**
  * This method gets the ratings from MovyBox users from MongoDB or cache and calculates the average
@@ -13,13 +13,19 @@ const collectionmovies = 'ratings';
  * @author Amina Turdalieva
  */
 async function postRatingsByMovie(movieId, rating) {
-   const collection = db.db.collection(collectionmovies);
-   const result = await collection.insertOne({ movie_id
-    : movieId }, {
+   const collection = db.db.collection(collectionratings);
+   const result = await collection.updateOne({ movie_id: movieId }, {
        $push: {
-        rating: new double(rating)
+        ratings: new double(rating)
        }
-   })
+   });
+
+     // If the movie has no raings, create one
+     if (result.matchedCount === 0) {
+        const ratings = { movie_id: movieId, ratings: [new double(rating)] };
+        await collection.insertOne(ratings);
+    }
+
 
 }
 

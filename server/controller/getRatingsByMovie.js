@@ -3,7 +3,7 @@ const cache = require('memory-cache');
 const db = new DB();
 var mongoObjId = require("mongodb").ObjectId
 
-const collectionmovies = 'ratings';
+const collectionratings = 'ratings';
 
 /**
  * This method gets the ratings from MovyBox users from MongoDB or cache and calculates the average
@@ -41,7 +41,7 @@ async function getRatingsByMovie(req, res, id) {
  */
 async function getMovieDataMongo(id) {
     try {
-        const collection = db.db.collection(collectionmovies);
+        const collection = db.db.collection(collectionratings);
         const movie =  await collection.aggregate([
         {
             $match: {
