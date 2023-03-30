@@ -1,0 +1,17 @@
+.movieDetails {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+.moviePoster{
+    order: 1;
+    width: 40%;
+    height: auto;
+}
+
+.writtenDetails{
+    order: 2;
+}

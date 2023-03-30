@@ -3,6 +3,7 @@ import { useLocation } from "react-router";
 import { useTranslation} from 'react-i18next';
 import { Rating } from 'react-simple-star-rating'
 import "../Styles/MovieDetails.scss";
+import Nav from '../Nav';
 
 /**
  * This component display all the details of a movie
@@ -69,25 +70,32 @@ function MovieDetails() {
 
   
   return (
-    <section className="movieDetails">
-      <img src={movieDetails.imageUrl} alt="movie poster"/>
-      <p> {t('description.title')}: {movieDetails.title}</p>
-      <p> {t('description.release')}: {movieDetails.release_date}</p>
-      <p> {t('description.overview')}: {movieDetails.overview}</p>
-      <p> {t('description.vote')}: {movieDetails.vote_average} </p>
-      <p> {t('description.genre')}: {movieDetails.genre} </p>
-      <p> {t('description.ratings')}: {movieRatings.avgRating} </p>
-      <Rating
-        onClick={handleRating}
-        ratingValue={userRating}
-        readonly={readOnly}
-        size={20}
-        label
-        transition
-        fillColor='orange'
-        emptyColor='white'
-      />
+    <section className="movieDetailsPage">
+      <header className="Nav-bar">
+        <Nav />
+      </header>
+      <section className="movieDetails">
+        <img className="moviePoster" src={movieDetails.imageUrl} alt="movie poster"/>
+        <section className="writtenDetails">
+          <p> {t('description.title')}: {movieDetails.title}</p>
+          <p> {t('description.release')}: {movieDetails.release_date}</p>
+          <p> {t('description.overview')}: {movieDetails.overview}</p>
+          <p> {t('description.vote')}: {movieDetails.vote_average} </p>
+          <p> {t('description.genre')}: {movieDetails.genre} </p>
+          <p> {t('description.ratings')}: {movieRatings.avgRating} </p>
+          <Rating
+            onClick={handleRating}
+            ratingValue={userRating}
+            readonly={readOnly}
+            size={20}
+            label
+            transition
+            fillColor='orange'
+            emptyColor='white'
+          />
+        </section>
       </section>
+    </section>
   );
 }
 
