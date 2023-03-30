@@ -37,7 +37,13 @@ i18n
             home:'Home', 
             watchlist: 'Watchlist', 
             ratings: 'Average user rating',
-            noRatings: 'No users ratings yet'
+            addToWatchlist: 'Add to WatchList',
+            noRatings: 'No users ratings yet',
+            movies: 'Movies',
+            noMovies: 'No Movies Found',
+            noMoviesWatchlist: 'No movies in your watchlist, add some!',
+            searchResults: 'Search Results',
+            myWatchList: 'My WatchList'
           }
         }
       },
@@ -59,7 +65,13 @@ i18n
             home:'Accueil', 
             watchlist: 'À regarder', 
             ratings: 'Note moyenne des utilisateurs',
-            noRatings: "Aucune note d'utilisateur pour le moment"
+            addToWatchlist: 'Ajouter à la liste de suivi',
+            noRatings: "Aucun avis d'utilisateur pour le moment",
+            movies: 'Films',
+            noMovies: 'Aucun film trouvé',
+            noMoviesWatchlist: 'Aucun film dans votre liste de suivi, ajoutez-en!',
+            searchResults: 'Résultats de recherche',
+            myWatchList: 'Ma liste'
           }
         }
       }, 
@@ -81,7 +93,14 @@ i18n
             home:'Домашняя страница', 
             watchlist: 'Cмотреть', 
             ratings: 'Средний рейтинг пользователей',
-            noRatings: 'Оценок пользователей пока нет'
+            noRatings: 'Оценок пользователей пока нет',
+            addToWatchlist: 'Добавить в список наблюдения',
+            movies: 'Кино',
+            noMovies: 'Фильмы не найдены',
+            noMoviesWatchlist: 'В вашем списке просмотра нет фильмов, добавьте!',
+            searchResults: 'результаты поиска',
+            myWatchList: 'Мой список для просмотра'
+
           }
         }
       },   
@@ -103,7 +122,13 @@ i18n
             home:'տուն', 
             watchlist: 'Դիտացանկ', 
             ratings: 'Օգտագործողի միջին գնահատականը',
-            noRatings: 'Օգտատերերի գնահատականներ դեռ չկան'
+            addToWatchlist: 'Ավելացնել Էջանիշ',
+            noRatings: 'դեռեւս ոչ մի օգտագործողի վարկանիշ',
+            movies: 'Կինո',
+            noMovies: 'Ֆիլմեր չեն գտնվել',
+            noMoviesWatchlist: 'Ձեր ժամացույցների ցանկում ֆիլմեր չկան, ավելացրեք!',
+            searchResults: 'որոնման արդյունքներ',
+            myWatchList: 'Իմ ցուցակը դիտելու համար'
           }
         }
       },   

@@ -96,17 +96,17 @@ function MovieDetails() {
       <section className="movieDetails">
         <img className="moviePoster" src={movieDetails.imageUrl} alt="movie poster"/>
         <section className="writtenDetails">
-          <p> {t('description.title')}: {movieDetails.title}</p>
-          <p> {t('description.release')}: {movieDetails.release_date}</p>
-          <p> {t('description.overview')}: {movieDetails.overview}</p>
-          <p> {t('description.vote')}: {movieDetails.vote_average} </p>
-          <p> {t('description.genre')}: {movieDetails.genre} </p>
-          <p> {t('description.ratings')}: {movieRatings.avgRating} </p>
+          <h1 id='title'> {t('description.title')}: {movieDetails.title}</h1>
+          <p> <b> {t('description.release')}: </b> {movieDetails.release_date}</p>
+          <p> <b> {t('description.overview')}:</b> {movieDetails.overview}</p>
+          <p> <b> {t('description.vote')}: </b> {movieDetails.vote_average} </p>
+          <p> <b> {t('description.genre')}: </b> {movieDetails.genre} </p>
+          <p> <b> {t('description.ratings')}: </b> {movieRatings.avgRating} </p>
           <Rating
             onClick={handleRating}
             ratingValue={userRating}
             readonly={readOnly}
-            size={20}
+            size={35}
             label
             transition
             fillColor='orange'
