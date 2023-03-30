@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useLocation } from "react-router";
 import { useTranslation} from 'react-i18next';
 import { Rating } from 'react-simple-star-rating'
+import "../Styles/MovieDetails.scss";
 
 /**
  * This component display all the details of a movie
@@ -22,9 +23,8 @@ function MovieDetails() {
     document.title = "Movie Details"; 
     }, []);
     
-  
+  // Populated the movie details
   useEffect(() => {data()},);
-  
   const data = async() => {
     const response = await fetch("./movies/details/"+movieId);
     let data = await response.json();
@@ -33,19 +33,21 @@ function MovieDetails() {
     setMovieDetails(data[0]);
   };
 
+  // Populates the user's ratings
   useEffect(() => {ratings()}, []);
   const ratings = async() => {
     const response = await fetch("./movies/ratings/"+movieId);
     let data = await response.json();
     // if no ratings have been posted yet, it will display "No user's ratings yet", if there are ratings, the average will be displayed
     if (data[0] === undefined){    
-      setMovieRatings({_id: movieId, avgRating: "No user's ratings yet"})
+      setMovieRatings({_id: movieId, avgRating: t('description.noRatings')})
     }
     else{
       setMovieRatings(data[0])
     };
   };
 
+  // Will send the new rating to the db
   const handleRating = (rate) => {
     console.log("rating set")
     setUserRating(rate)
