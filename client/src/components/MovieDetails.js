@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router";
-import { useTranslation } from 'react-i18next';
+import { useTranslation} from 'react-i18next';
+import { Rating } from 'react-simple-star-rating'
 
 /**
  * This component display all the details of a movie
@@ -11,6 +12,9 @@ function MovieDetails() {
   const { t } = useTranslation();
 
   const [movieDetails, setMovieDetails] = useState([]);
+  const [movieRatings, setMovieRatings] = useState([]);
+  const [userRating, setUserRating] = useState([]);
+  const [readOnly, setReadOnly] = useState(false);
   const location = useLocation();
   const movieId = location.state?.id;
   
@@ -23,16 +27,62 @@ function MovieDetails() {
     data[0].genre = data[0].genre.join(', ');
     setMovieDetails(data[0]);
   };
+
+  useEffect(() => {ratings()}, []);
+  const ratings = async() => {
+    const response = await fetch("./movies/ratings/"+movieId);
+    let data = await response.json();
+    // if no ratings have been posted yet, it will display "No user's ratings yet", if there are ratings, the average will be displayed
+    if (data[0] === undefined){    
+      setMovieRatings({_id: movieId, avgRating: "No user's ratings yet"})
+    }
+    else{
+      setMovieRatings(data[0])
+    };
+  };
+
+  const handleRating = (rate) => {
+    console.log("rating set")
+    setUserRating(rate)
+    // stops the user from sending another rating by making the value readable only
+    setReadOnly(true);
+    const requestOptions = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ "rating": rate })
+    };
+    fetch('./movies/sendRating/'+movieId, requestOptions)
+      .then(response => response.json())
+      .then(data => console.log(data))
+      .catch(error => {
+        this.setState({ errorMessage: error.toString() });
+        console.error('An error occured while sending the new rating', error);
+    });
+  }
+
   
   return (
     <section className="movieDetails">
       <img src={movieDetails.imageUrl} alt="movie poster"/>
-      <h1> {t('description.title')}: {movieDetails.title}</h1>
-      <p> <strong>{t('description.release')}:</strong> {movieDetails.release_date}</p>
-      <p> <strong>{t('description.overview')}:</strong> {movieDetails.overview}</p>
-      <p> <strong>{t('description.vote')}:</strong> {movieDetails.vote_average} </p>
-      <p> <strong>{t('description.genre')}:</strong> {movieDetails.genre} </p>
-    </section>
+      <p> {t('description.title')}: {movieDetails.title}</p>
+      <p> {t('description.release')}: {movieDetails.release_date}</p>
+      <p> {t('description.overview')}: {movieDetails.overview}</p>
+      <p> {t('description.vote')}: {movieDetails.vote_average} </p>
+      <p> {t('description.genre')}: {movieDetails.genre} </p>
+      <p> {t('description.ratings')}: {movieRatings.avgRating} </p>
+      <Rating
+        onClick={handleRating}
+        ratingValue={userRating}
+        readonly={readOnly}
+        size={20}
+        label
+        transition
+        fillColor='orange'
+        emptyColor='gray'
+      />
+      {/* Displays new rating value*/}
+      {userRating}
+      </section>
   );
 }
 

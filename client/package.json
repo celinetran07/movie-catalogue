@@ -19,8 +19,11 @@
     "react-burger-menu": "^3.0.9",
     "react-dom": "^18.2.0",
     "react-i18next": "^12.2.0",
+    "react-native-ratings": "^8.1.0",
     "react-router-dom": "^6.8.2",
     "react-scripts": "5.0.1",
+    "react-simple-star-rating": "^5.1.7",
+    "reactjs-popup": "^2.0.5",
     "sass": "^1.59.3",
     "web-vitals": "^2.1.4"
   },
