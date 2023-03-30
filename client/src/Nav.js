@@ -20,31 +20,31 @@ function Nav() {
     
     
     return (
-        <nav className='Nav' id='outer-container'>
-          <Burger pageWrapId={'page-wrap'} outerContainerId={'outer-container'}/>
-          <div id='page-wrap'>
-          <div class="Translation">
+      <nav className='Nav' id='outer-container'>
+        <Burger pageWrapId={'page-wrap'} outerContainerId={'outer-container'} />
+        <main id='page-wrap'>
+          <section class="Translation">
             {Object.keys(lngs).map((lng) => (
               <button key={lng} style={{ fontWeight: i18n.resolvedLanguage === lng ? 'bold' : 'normal' }} type="submit" onClick={() => i18n.changeLanguage(lng)}>
                 {lngs[lng].nativeName}
               </button>
             ))}
-        </div>
-        <div className='PopupLogIn'>
-          <PopupLogIn />
-          <div id='popup-root'> </div>
-        </div>     
-           <div className='Search'>
-                <SearchBar />
-            </div>
-            <div>
-				<ul id="navbar">
-					<li><Link to="/">{t('description.home')}</Link></li>
-					<li><Link to="/watchlist">{t('description.watchlist')}</Link></li>
-				</ul>
-			</div>
-      </div>
-        </nav>
+          </section>
+          <section className='PopupLogIn'>
+            <PopupLogIn />
+            <div id='popup-root'> </div>
+          </section>
+          <section className='Search'>
+            <SearchBar />
+          </section>
+          <section>
+            <ul id="navbar">
+              <li><Link to="/">{t('description.home')}</Link></li>
+              <li><Link to="/watchlist">{t('description.watchlist')}</Link></li>
+            </ul>
+          </section>
+        </main>
+      </nav>
     );
 }
 export default Nav;

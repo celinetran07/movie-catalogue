@@ -8,15 +8,15 @@ import './Styles/Burger.scss';
 function Burger(){
     return(
         <Menu>
-            <div className='filter'>
+            <section className='filter'>
                 <MovieFilter />
-            </div>
-            <div className='sort-votes'>
+            </section>
+            <section className='sort-votes'>
                 <MoviesSortedByVotes />
-            </div>
-            <div className='sort-titles'>
+            </section>
+            <section className='sort-titles'>
                 <MoviesSortedByTitles />
-            </div>
+            </section>
         </Menu>
     );
 

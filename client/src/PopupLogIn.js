@@ -67,8 +67,8 @@ function PopupLogIn(){
         <Popup trigger={open => (
           <button className="logIn-icon" aria-label="user"> <FontAwesomeIcon icon={faUser}/>{open ? 'Opened' : 'Closed'} </button> )}>
             {close => (
-                <div>
-                  <div className="logIn">
+                <section>
+                  <span className="logIn">
                 <h2>Welcome {username ? username : 'Anonymous'}</h2>
                 {!username && (
                     <GoogleLogin
@@ -81,12 +81,12 @@ function PopupLogIn(){
                     >
                     </GoogleLogin>
                 )}
-                <button onClick={handleLogout}>{t('description.logout')}</button>
-                <button onClick={protectedRoute}>{t('description.test')}</button>
-                <h2> Hello </h2>
-            </div>
+                  <button onClick={handleLogout}>{t('description.logout')}</button>
+                  <button onClick={protectedRoute}>{t('description.test')}</button>
+                  <h2> Hello </h2>
+                  </span>
                     <a className='close' onClick={close}> &times;</a>
-                </div>
+                </section>
             )}
         </Popup>
     );
