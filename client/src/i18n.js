@@ -57,7 +57,7 @@ i18n
                         sortTitle: 'Trier Par Titre A-Z',
                         sortVotes: 'Trier Par Votes',
                         home: 'Accueil',
-                        watchlist: 'À regarder',
+                        watchlist: 'Ma Liste',
                         ratings: 'Note moyenne des utilisateurs',
                         addToWatchlist: 'Ajouter à la liste de suivi',
                         noRatings: 'Pas encore d’avis utilisateurs',
@@ -65,7 +65,7 @@ i18n
                         noMovies: 'Aucun film trouvé',
                         noMoviesWatchlist: 'Aucun film dans votre liste de suivi, ajoutez-en!',
                         searchResults: 'Résultats de recherche',
-                        myWatchList: 'Ma liste à regarder'
+                        myWatchList: 'Ma liste'
 
                     }
                 }

@@ -28,7 +28,7 @@ function MovieDetails() {
     setMovieDetails(data[0]);
   };
 
-  useEffect(() => {ratings()}, []);
+  useEffect(() => {ratings()}, );
   const ratings = async() => {
     const response = await fetch("./movies/ratings/"+movieId);
     let data = await response.json();
