@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useState, useEffect} from "react";
 import { useNavigate } from "react-router-dom";
 
 let genres = [];
@@ -28,13 +28,17 @@ function MovieFilter() {
     });
   };
   
-  // Async function used to get genres.
-  (async () => {
+  useEffect(() => {
+    // Async function used to get genres.
+    async function fetchData() {
       genres = await fetch("./movies/genres");
       genres = await genres.json();
       // Update the displayed genres.
       setGenres(genres);
-  })();
+    }
+    fetchData()
+  }, [])
+
 
   async function handleClick(event) {
     event.preventDefault();
