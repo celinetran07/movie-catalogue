@@ -48,6 +48,25 @@ function MovieDetails() {
     };
   };
 
+  function addToWatchList(id) {
+    try {
+    fetch(`./watchlist/watchlist/celine`, {
+      method: 'POST',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        objectID: id
+      })
+    }).then(() => console.log('Added successfully'))
+       .then((data()));
+     } catch (error) {
+       console.error(error);
+     }
+    
+  }
+
   // Will send the new rating to the db
   const handleRating = (rate) => {
     console.log("rating set")
@@ -74,6 +93,7 @@ function MovieDetails() {
       <header className="Nav-bar">
         <Nav />
       </header>
+      <button className='addwatchlist-button' onClick={(e) => { addToWatchList(movieDetails._id)}} aria-label={`Add ${movieDetails.title} to watchlist`}>{t('description.addToWatchlist')}</button>
       <section className="movieDetails">
         <img className="moviePoster" src={movieDetails.imageUrl} alt="movie poster"/>
         <section className="writtenDetails">
