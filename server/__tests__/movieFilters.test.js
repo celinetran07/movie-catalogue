@@ -8,7 +8,8 @@ describe('GET /movies/sortVotes', () => {
     test('testing not null /movies/sortVotes', async() => {
         const response = await request(app).get("/movies/sortVotes/");
         expect(response).not.toBeNull();
-        expect(response.statusCode).toBe(200);    
+        expect(response.statusCode).toBe(200);
+        expect(response.text).toContain("vote_average");
     })
 })
 
