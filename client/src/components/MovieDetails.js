@@ -93,7 +93,6 @@ function MovieDetails() {
       <header className="Nav-bar">
         <Nav />
       </header>
-      <button className='addwatchlist-button' onClick={(e) => { addToWatchList(movieDetails._id)}} aria-label={`Add ${movieDetails.title} to watchlist`}>{t('description.addToWatchlist')}</button>
       <section className="movieDetails">
         <img className="moviePoster" src={movieDetails.imageUrl} alt="movie poster"/>
         <section className="writtenDetails">
@@ -113,6 +112,8 @@ function MovieDetails() {
             fillColor='orange'
             emptyColor='white'
           />
+          <br/>
+          <button className='addwatchlist-button' onClick={(e) => { addToWatchList(movieDetails._id)}} aria-label={`Add ${movieDetails.title} to watchlist`}>{t('description.addToWatchlist')}</button>
         </section>
       </section>
     </section>
