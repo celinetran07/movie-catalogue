@@ -17,6 +17,11 @@ function MovieDetails() {
   const [readOnly, setReadOnly] = useState(false);
   const location = useLocation();
   const movieId = location.state?.id;
+
+  useEffect(() => {
+    document.title = "Movie Details"; 
+    }, []);
+    
   
   useEffect(() => {data()},);
   
@@ -78,10 +83,8 @@ function MovieDetails() {
         label
         transition
         fillColor='orange'
-        emptyColor='gray'
+        emptyColor='white'
       />
-      {/* Displays new rating value*/}
-      {userRating}
       </section>
   );
 }
