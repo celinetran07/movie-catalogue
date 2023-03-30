@@ -11,8 +11,7 @@ let getAllGenres = require("../controller/getAllGenres");
 const express = require('express');
 const router = express.Router();
 
-router.get('/movies', getAllMoviesController.getAllMovie);
-router.get('/movies/:title', getMovieController.getMovie);
+router.get('/', getAllMoviesController.getAllMovie);
 router.get("/details/:id", (req, res) => movieDetails.getMovieDetails(req, res, req.params.id));
 router.get("/search/:title", (req, res) => getMovieByKeyword.getMovieByKeyword(req, res, req.params.title));
 router.get("/filter/:genre", (req, res) => getMoviesByGenre.getMoviesByGenre(req, res, req.params.genre));
