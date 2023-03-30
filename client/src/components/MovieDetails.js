@@ -34,12 +34,31 @@ function MovieDetails() {
     let data = await response.json();
     // if no ratings have been posted yet, it will display "No user's ratings yet", if there are ratings, the average will be displayed
     if (data[0] === undefined){    
-      setMovieRatings({_id: movieId, avgRating: "No user's ratings yet"})
+      setMovieRatings({_id: movieId, avgRating: t('description.noRatings')})
     }
     else{
       setMovieRatings(data[0])
     };
   };
+
+  function addToWatchList(id) {
+    try {
+    fetch(`./watchlist/watchlist/celine`, {
+      method: 'POST',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        objectID: id
+      })
+    }).then(() => console.log('Added successfully'))
+       .then((data()));
+     } catch (error) {
+       console.error(error);
+     }
+    
+  }
 
   const handleRating = (rate) => {
     console.log("rating set")
@@ -63,7 +82,9 @@ function MovieDetails() {
   
   return (
     <section className="movieDetails">
-      <img src={movieDetails.imageUrl} alt="movie poster"/>
+      <img src={movieDetails.imageUrl} alt="movie poster" />
+      {/*add to watchlist button*/}
+      <button className='addwatchlist-button' onClick={(e) => { addToWatchList(movieDetails._id)}} aria-label={`Add ${movieDetails.title} to watchlist`}>{t('description.addToWatchlist')}</button>
       <p> {t('description.title')}: {movieDetails.title}</p>
       <p> {t('description.release')}: {movieDetails.release_date}</p>
       <p> {t('description.overview')}: {movieDetails.overview}</p>
