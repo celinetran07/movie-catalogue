@@ -11,14 +11,14 @@ let getAllGenres = require("../controller/getAllGenres");
 const express = require('express');
 const router = express.Router();
 
-router.get('/', getAllMoviesController.getAllMovie);
+router.get("/", getAllMoviesController.getAllMovie);
 router.get("/details/:id", (req, res) => movieDetails.getMovieDetails(req, res, req.params.id));
 router.get("/search/:title", (req, res) => getMovieByKeyword.getMovieByKeyword(req, res, req.params.title));
 router.get("/filter/:genre", (req, res) => getMoviesByGenre.getMoviesByGenre(req, res, req.params.genre));
 router.get("/sortVotes/", (req, res) => getMoviesByVotes.getMoviesByVotes(req, res));
 router.get("/sortTitles/", (req, res) => getMoviesByTitles.getMoviesByTitles(req, res));
 router.get("/ratings/:id", (req, res) => getRatingsByMovie.getRatingsByMovie(req, res, req.params.id));
-router.post('/sendRating/:id', async(req, res) => {
+router.post("/sendRating/:id", async(req, res) => {
     try {
         const { id } = req.params; // movieId
         const { rating } = req.body; // rating value
