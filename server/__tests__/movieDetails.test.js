@@ -8,18 +8,21 @@ beforeAll(async () => {
 });
 
 /**
- * testing to see if the "/details/The Batman" API will not be null with a 200 status and return the movie details
-*/
+ * Testing to see if the "/details/The Batman" API will not be null with a 200 status and return the movie details
+ */
 describe('GET /details/The Batman', () => {
     test('testing not null /details/The Batman', async() => {
         expect(response).not.toBeNull();
         expect(response.statusCode).toBe(200);    
-    })
-})
+    });
+});
 
+/**
+ * Testing to see if the details API contains anything.
+ */
 describe('GET /details/The Batman', () => {
 	test('Check if correct information is returned within the response', async () => {
         expect(response.text).toContain("The Batman");
-        expect(response.text).toContain("In his second year of fighting crime,")
-    })
-})
+        expect(response.text).toContain("In his second year of fighting crime,");
+    });
+});
