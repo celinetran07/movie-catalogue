@@ -20,7 +20,8 @@ describe('GET /movies/sortTitles', () => {
     test('testing not null /movies/sortTitles', async() => {
         const response = await request(app).get("/movies/sortTitles/");
         expect(response).not.toBeNull();
-        expect(response.statusCode).toBe(200);    
+        expect(response.statusCode).toBe(200);
+        expect(response.text).toContain("title");
     })
 })
 
@@ -29,9 +30,10 @@ describe('GET /movies/sortTitles', () => {
  * testing to see if the "/movies/filter/:action" API will not be null with a 200 status
 */
 describe('GET /movies/filter/:action', () => {
-    test('testing not null /movies/filter/:action', async() => {
-        const response = await request(app).get("/movies/filter/:action");
+    test('testing not null /movies/filter/action', async() => {
+        const response = await request(app).get("/movies/filter/action");
         expect(response).not.toBeNull();
-        expect(response.statusCode).toBe(200);    
+        expect(response.statusCode).toBe(200);
+        expect(response.text).toContain("_id");
     })
 })
