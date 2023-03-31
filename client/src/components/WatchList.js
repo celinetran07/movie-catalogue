@@ -17,7 +17,6 @@ function WatchList() {
   const { t } = useTranslation();
   const email = useLocation()
   const { from } = email.state;
-  const { isLog } = true;
 
   useEffect(() => {
     document.title = "WatchList";
@@ -32,7 +31,6 @@ function WatchList() {
     } catch (error) {
       console.error(error);
     }
-    console.log(from);
   };
 
   function removeMovie(e, image) {
