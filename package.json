@@ -26,6 +26,7 @@
     "homepage": "https://gitlab.com/dawson2223/620-w23/s01/TeamE/movie-catalogue#readme",
     "dependencies": {
         "@react-oauth/google": "^0.8.0",
+        "axios": "^1.3.4",
         "react-helmet": "^6.1.0",
         "react-router": "^6.8.2",
         "react-router-dom": "^6.9.0",

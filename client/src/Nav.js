@@ -23,7 +23,7 @@ function Nav() {
         <nav className='Nav' id='outer-container'>
           <Burger pageWrapId={'page-wrap'} outerContainerId={'outer-container'}/>
           <div id='page-wrap'>
-          <div class="Translation">
+          <div className="Translation">
             {Object.keys(lngs).map((lng) => (
               <button key={lng} style={{ fontWeight: i18n.resolvedLanguage === lng ? 'bold' : 'normal' }} type="submit" onClick={() => i18n.changeLanguage(lng)}>
                 {lngs[lng].nativeName}

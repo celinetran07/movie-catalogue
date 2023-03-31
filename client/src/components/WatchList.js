@@ -11,9 +11,9 @@ import { useTranslation } from 'react-i18next';
  * @author Celine Tran
  */
 function WatchList() {
-  //fetches movies from search movies with word <man> as temporary sample
   const [output, setOutput] = useState([]);
   const { t } = useTranslation();
+
 
   useEffect(() => {
     document.title = "WatchList";
@@ -30,10 +30,23 @@ function WatchList() {
     }
   };
 
-  function removeMovie(e, image) {
-    e.preventDefault();
-    console.log(image._id);
-  }
+ async function removeMovie(e, image) {
+  try {
+   fetch(`./watchlist/watchlist/celine`, {
+     method: 'DELETE',
+     headers: {
+       'Accept': 'application/json',
+       'Content-Type': 'application/json',
+     },
+     body: JSON.stringify({
+       objectID: image._id
+     })
+   }).then(() => console.log('Delete successful'))
+      .then((data()));
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   return (
     <article className="watchlist-page">
