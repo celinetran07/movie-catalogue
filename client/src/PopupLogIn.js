@@ -8,15 +8,16 @@ import { useTranslation, Trans } from 'react-i18next';
  * function that puts all the log in elements into a popup
  * @returns 
  */
-function PopupLogIn(){
+function PopupLogIn(props){
   const { t, i18n} = useTranslation();
     const [username, setUserName] = useState('');
+    const [ isLog, setIsLog] = useState();
       const fetchUser = async () => {
     try {
       const response = await fetch('./google/auth/user/');
       const data = await response.json();
-      if (data && data.user && data.user.name) {
-        setUserName(data.user.name);
+      if (data && data.user && data.user.email) {
+        setUserName(data.user.email);
       } else {
         setUserName('');
       }
@@ -24,7 +25,7 @@ function PopupLogIn(){
       setUserName('');
     }
   };
-
+  console.log(username);
   
   useEffect(() => {
     fetchUser();
@@ -41,7 +42,8 @@ function PopupLogIn(){
       },
     });
     const data = await res.json();
-    setUserName(data.user.name);
+    setUserName(data.user.email);
+    setIsLog(true);
   };
 
   const handleError = (error) => {
@@ -51,11 +53,13 @@ function PopupLogIn(){
   const handleLogout = async () => {
     await fetch('./google/logout/');
     setUserName('');
+    setIsLog(false)
   };
 
   const protectedRoute = async () => {
     const response = await fetch('./google/protected/');
     if (response.status === 200) {
+      setIsLog(true);
       alert('You are authorized to see this!');
     } else if (response.status === 401) {
       alert('You are not authorized to see this!');
@@ -68,6 +72,7 @@ function PopupLogIn(){
           <button className="logIn-icon" aria-label="user"> <FontAwesomeIcon icon={faUser}/>{open ? 'Opened' : 'Closed'} </button> )}>
             {close => (
                 <div>
+                  <div> {props.handleCallback(username, isLog)}</div>
                   <div className="logIn">
                 <h2>Welcome {username ? username : 'Anonymous'}</h2>
                 {!username && (

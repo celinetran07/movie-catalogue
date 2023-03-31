@@ -4,6 +4,7 @@ import MovieCard from "../MovieCard";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSquareCheck } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router-dom';
 
 /**
  * This is the implementation of the watchlist. It will look through the API containing the user's watchlist movies and display its moviecards.
@@ -14,6 +15,9 @@ function WatchList() {
   //fetches movies from search movies with word <man> as temporary sample
   const [output, setOutput] = useState([]);
   const { t } = useTranslation();
+  const email = useLocation()
+  const { from } = email.state;
+  const { isLog } = true;
 
   useEffect(() => {
     document.title = "WatchList";
@@ -22,12 +26,13 @@ function WatchList() {
 
   const data = async () => {
     try {
-      const response = await fetch(`./watchlist/watchlist/celine`);
+      const response = await fetch(`./watchlist/watchlist/${from}`);
       let data = await response.json();
       setOutput(data);
     } catch (error) {
       console.error(error);
     }
+    console.log(from);
   };
 
   function removeMovie(e, image) {

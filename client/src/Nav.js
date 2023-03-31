@@ -16,7 +16,25 @@ const lngs = {
 
 function Nav() {
   const { t, i18n} = useTranslation();
+  const [username, setUserName] = useState('');
+  const [ isLog, setIsLog] = useState();
+
+  function CallBack(childData, childData2) {
+      return (
+        <div>
+          {setUserName(childData)}
+          {/* {setIsLog(childData2)}
+          {console.log(childData2)} */}
+        </div>
+      );
     
+} 
+  
+  (async () => {
+    const response = await fetch('./google/protected/');
+    if (response.status === 200) 
+      setIsLog(true);
+  })();
     
     return (
         <nav className='Nav' id='outer-container'>
@@ -30,7 +48,7 @@ function Nav() {
             ))}
         </div>
         <div className='PopupLogIn'>
-          <PopupLogIn />
+          <PopupLogIn handleCallback={CallBack}/>
           <div id='popup-root'> </div>
         </div>     
            <div className='Search'>
@@ -39,11 +57,12 @@ function Nav() {
             <div>
 				<ul id="navbar">
 					<li><Link to="/">{t('description.home')}</Link></li>
-					<li><Link to="/watchlist">{t('description.watchlist')}</Link></li>
+					{ isLog === true ? (<li><Link to="/watchlist" state={{ from : username}}>{t('description.watchlist')}</Link></li>) : ("")}
 				</ul>
 			</div>
       </div>
         </nav>
     );
 }
+
 export default Nav;
