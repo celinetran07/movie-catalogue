@@ -30,6 +30,6 @@ router.post("/sendRating/:id", async(req, res) => {
         res.status(500).json({ error: 'Failed to send rating' });
     }
 });
-router.get("/genres/", (req, res) => getAllGenres.getAllGenres(req, res));
+router.get("/genres", (req, res) => getAllGenres.getAllGenres(req, res));
 
 module.exports = router;
