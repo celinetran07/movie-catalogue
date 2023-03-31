@@ -1,5 +1,5 @@
 const request = require('supertest');
-const app = require('../app.js');
+const app = require('../../app.js');
 
 /**
  * Test the to see if the ratings for a movie can be gotten.

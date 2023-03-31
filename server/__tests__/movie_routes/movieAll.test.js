@@ -1,5 +1,5 @@
 const request = require('supertest');
-const app = require('../app.js');
+const app = require('../../app.js');
 
 /**
  * Test to see if all movies are gotten from the /movies endpoint.

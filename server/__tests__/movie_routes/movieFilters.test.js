@@ -1,5 +1,5 @@
 const request = require('supertest');
-const app = require('../app.js');
+const app = require('../../app.js');
 
 /**
  * Testing to see if the "/movies/sortVotes" API will not be null with a 200 status
