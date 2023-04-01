@@ -35,7 +35,7 @@ function MoviesSortedByVotes() {
   }
 
   return (
-    <button onClick={handleClick} aria-label={t('description.sortVotes')}>
+    <button className='menu-buttons' onClick={handleClick} aria-label={t('description.sortVotes')}>
       {t('description.sortVotes')}
     </button>
   );

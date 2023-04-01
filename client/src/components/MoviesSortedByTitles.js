@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import '../Styles/SearchBar.scss';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from "react-router-dom";
+import "../Styles/FilterButtons.scss";
 
 function MoviesSortedByTitles() {
   const { t } = useTranslation();
@@ -36,7 +37,7 @@ function MoviesSortedByTitles() {
   }
 
   return (
-    <button onClick={handleClick} aria-label={t('description.sortTitle')}>
+    <button className='menu-buttons'vonClick={handleClick} aria-label={t('description.sortTitle')}>
       {t('description.sortTitle')}
     </button>
   );

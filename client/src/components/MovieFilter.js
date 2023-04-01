@@ -1,6 +1,6 @@
 import {useState, useEffect} from "react";
 import { useNavigate } from "react-router-dom";
-
+import "../Styles/FilterButtons.scss";
 let genres = [];
 
 function MovieFilter() {
@@ -47,16 +47,16 @@ function MovieFilter() {
   
   return (
     <section className="filter-container">
-      {genreArray.map((genre) =>
-        <button
-          key={genre}
-          id={genre}
-          onClick={handleClick}
-          aria-label={`Filter movies by ${genre}`}>
-          {genre}
-        </button>
-      )}
-    </section>
+        {genreArray.map((genre) =>
+          <button
+              className='menu-buttons'
+              id={genre}
+              onClick={handleClick}
+              aria-label={`Filter movies by ${genre}`}>
+              {genre}
+            </button>
+        )}
+  </section>
   );
 }
 
