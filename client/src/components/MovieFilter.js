@@ -1,7 +1,5 @@
-import {useState} from "react";
+import {useState, useEffect} from "react";
 import { useNavigate } from "react-router-dom";
-
-let genres = [];
 
 function MovieFilter() {
   // Amount of carousels that will be rendered.
@@ -9,37 +7,48 @@ function MovieFilter() {
   const [genreArray, setGenres] = useState([]);
   const navigate = useNavigate();
 
-  const fetchMoviesByGenre = async(genre) => {
-    const response = await fetch("./movies/filter/"+genre);
-    let data = await response.json();
-    const moviesSplit = Array(NUM_CAROUSELS).fill().map(() => []);
-    for (let i=0; i<NUM_CAROUSELS; i++){
-      for(let j=0; j<18; j++){
-        if(data[i] !== undefined){
-          moviesSplit[i][j] = data[Math.floor(Math.random() * data.length)]; 
-        }
+  useEffect(() => {
+    async function fetchGenres() {
+      try {
+        const response = await fetch("./movies/genres");
+        const data = await response.json();
+        setGenres(data);
+      } catch (error) {
+        console.error(error);
       }
     }
-    navigate("/filter", {
-      state: {
-        movies: moviesSplit,
-        genre: genre,
+    fetchGenres();
+  }, []);
+
+  const fetchMoviesByGenre = async (genre) => {
+    const url = `./filter/movie/${genre}`;
+    try {
+      const response = await fetch(url);
+      const data = await response.json();
+      const moviesSplit = Array(NUM_CAROUSELS).fill().map(() => []);
+      for (let i=0; i<NUM_CAROUSELS; i++){
+        for(let j=0; j<18; j++){
+          if(data[i] !== undefined){
+            moviesSplit[i][j] = data[Math.floor(Math.random() * data.length)]; 
+          }
+        }
       }
-    });
+      navigate("/filter", {
+        state: {
+          movies: moviesSplit,
+          genre: genre,
+        }
+      });
+    } catch (error) {
+      console.error(error);
+    }
   };
   
-  // Async function used to get genres.
-  (async () => {
-      genres = await fetch("./movies/genres");
-      genres = await genres.json();
-      // Update the displayed genres.
-      setGenres(genres);
-  })();
-
-  async function handleClick(event) {
+  const handleClick = (event) => {
     event.preventDefault();
-	  fetchMoviesByGenre(event.target.id);
-  }
+    const { id } = event.target;
+    fetchMoviesByGenre(id);
+  };
   
   return (
     <section className="filter-container">

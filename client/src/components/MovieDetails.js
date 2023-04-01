@@ -17,6 +17,8 @@ function MovieDetails() {
   const [movieRatings, setMovieRatings] = useState([]);
   const [userRating, setUserRating] = useState([]);
   const [readOnly, setReadOnly] = useState(false);
+  const [userID, setUserEmail] = useState('');
+  const [isLogged, setIsLogged] = useState(false);
   const location = useLocation();
   const movieId = location.state?.id;
 
@@ -37,7 +39,7 @@ function MovieDetails() {
   // Populates the user's ratings
   useEffect(() => {ratings()}, []);
   const ratings = async() => {
-    const response = await fetch("./movies/ratings/"+movieId);
+    const response = await fetch("./rating/ratings/"+movieId);
     let data = await response.json();
     // if no ratings have been posted yet, it will display "No user's ratings yet", if there are ratings, the average will be displayed
     if (data[0] === undefined){    
@@ -48,9 +50,30 @@ function MovieDetails() {
     };
   };
 
+
+  // Load user data from the server
+  useEffect(() => {
+    async function fetchUserData() {
+      try {
+        const [userResponse] = await Promise.all([
+          fetch('./google/auth/user/').then((response) => response.json()),
+        ]);
+        if (userResponse && userResponse.user && userResponse.user.name) {
+          setUserEmail(userResponse.user.email);
+          setIsLogged(true);
+        } else {
+          setUserEmail('');
+        }
+      } catch (error) {
+        setUserEmail('');
+      }
+    }
+    fetchUserData();
+  }, []);
+
   function addToWatchList(id) {
     try {
-    fetch(`./watchlist/watchlist/celine`, {
+    fetch(`./watchlist/watchlist/${userID}`, {
       method: 'POST',
       headers: {
         'Accept': 'application/json',
@@ -78,7 +101,7 @@ function MovieDetails() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ "rating": rate })
     };
-    fetch('./movies/sendRating/'+movieId, requestOptions)
+    fetch('./rating/sendRating/'+movieId, requestOptions)
       .then(response => response.json())
       .then(data => console.log(data))
       .catch(error => {
@@ -87,8 +110,8 @@ function MovieDetails() {
     });
   }
 
-  
-  return (
+
+return (
     <section className="movieDetailsPage">
       <header className="Nav-bar">
         <Nav />
@@ -113,11 +136,12 @@ function MovieDetails() {
             emptyColor='white'
           />
           <br/>
-          <button className='addwatchlist-button' onClick={(e) => { addToWatchList(movieDetails._id)}} aria-label={`Add ${movieDetails.title} to watchlist`}>{t('description.addToWatchlist')}</button>
+          {isLogged === true ? (<button className='addwatchlist-button' onClick={(e) => { addToWatchList(movieDetails._id)}} aria-label={`Add ${movieDetails.title} to watchlist`}>{t('description.addToWatchlist')}</button>) : ("")}
         </section>
       </section>
     </section>
   );
+
 }
 
 export default MovieDetails;

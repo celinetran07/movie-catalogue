@@ -6,7 +6,6 @@ import Nav from './Nav';
 function MainPage() {
   
 
-  const [username, setUserName] = useState('');
   const [allMovies, setAllMovies] = useState([]);
 
   const fetchMovies = async () => {

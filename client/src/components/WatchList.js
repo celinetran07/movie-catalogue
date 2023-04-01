@@ -4,15 +4,18 @@ import MovieCard from "../MovieCard";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSquareCheck } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router-dom';
 
 /**
  * This is the implementation of the watchlist. It will look through the API containing the user's watchlist movies and display its moviecards.
  * @returns React App Component containing the search form and a submit button.
- * @author Celine Tran
+ * @author Celine Tran, Harout Dabbaghian
  */
 function WatchList() {
   const [output, setOutput] = useState([]);
   const { t } = useTranslation();
+  const email = useLocation()
+  const { userID } = email.state;
 
 
   useEffect(() => {
@@ -22,7 +25,7 @@ function WatchList() {
 
   const data = async () => {
     try {
-      const response = await fetch(`./watchlist/watchlist/celine`);
+      const response = await fetch(`./watchlist/watchlist/${userID}`);
       let data = await response.json();
       setOutput(data);
     } catch (error) {
@@ -32,7 +35,7 @@ function WatchList() {
 
  async function removeMovie(e, image) {
   try {
-   fetch(`./watchlist/watchlist/celine`, {
+   fetch(`./watchlist/watchlist/${userID}`, {
      method: 'DELETE',
      headers: {
        'Accept': 'application/json',
@@ -63,7 +66,8 @@ function WatchList() {
                   onClick={(e) => {
                     removeMovie(e, output[image]);
                   }}
-                  aria-label="delete-button">
+                  aria-label="delete-button"
+                >
                   <FontAwesomeIcon icon={faSquareCheck} />
                 </button>
                 <MovieCard movie={output[image]} />
@@ -78,6 +82,6 @@ function WatchList() {
       </main>
     </article>
   );
-}
-
+        }
+  
 export default WatchList;
