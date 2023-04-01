@@ -43,7 +43,7 @@ function MainPage() {
       <main className="carousel-holder">      
         {carouselArray.map((movieArray, index) => (
           <Fragment key={index}>
-            <Carousel movies={movieArray} show={6} infiniteLoop={true} />
+            <Carousel movies={movieArray} show={6}/>
           </Fragment>
         ))}
       </main>
