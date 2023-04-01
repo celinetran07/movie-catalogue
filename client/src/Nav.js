@@ -64,6 +64,8 @@ function Nav() {
         <div>
           <ul id="navbar">
             <li><Link to="/">{t('description.home')}</Link></li>
+            {
+            console.log(isLogged + Date.now())}
             {isLogged === true ? (<li><Link to="/watchlist" state={{ userID: userEmail }}>{t('description.watchlist')}</Link></li>) : ("")}
           </ul>
         </div>

@@ -10,7 +10,8 @@ function MovieFilter() {
   const navigate = useNavigate();
 
   const fetchMoviesByGenre = async(genre) => {
-    const response = await fetch("./movies/filter/"+genre);
+    const url = `./movies/filter/${genre}`;
+    const response = await fetch(url);
     let data = await response.json();
     const moviesSplit = Array(NUM_CAROUSELS).fill().map(() => []);
     for (let i=0; i<NUM_CAROUSELS; i++){
@@ -30,7 +31,8 @@ function MovieFilter() {
   
   // Async function used to get genres.
   (async () => {
-      genres = await fetch("./movies/genres");
+      const url = `./movies/genres`;
+      genres = await fetch(url);
       genres = await genres.json();
       // Update the displayed genres.
       setGenres(genres);
