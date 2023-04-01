@@ -94,7 +94,7 @@ function PopupLogIn(props) {
                 scope="https://www.googleapis.com/auth/userinfo.profile"
               />
             )}
-            <button onClick={handleLogout}>{t('description.logout')}</button>
+            <button className="logOutButton" onClick={handleLogout}>{t('description.logout')}</button>
           </div>
           <a className='close' onClick={close}> &times;</a>
         </div>

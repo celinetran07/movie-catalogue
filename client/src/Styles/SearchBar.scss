@@ -1,19 +1,24 @@
-$primary-alternative: #00564D;
+$primary-alternative: #00897B;
 .search_result {
     text-align: center;
 }
 .search_input{
 width: 25%;
-height: 50%;
+position:relative;
+bottom: .3em;
 background: $primary-alternative;
 border-radius: 35px;
+border:none;
 }
 ::placeholder{
-    color:white;
+    color:black;
 }
 .search_button{
 width: 5%;
 height: 50%;
 background: $primary-alternative;
 border-radius: 35px;
+border: none;
+position:relative;
+bottom: .3em;
 }
