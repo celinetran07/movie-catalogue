@@ -5,7 +5,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from "react-router-dom";
 import { useTranslation, Trans } from 'react-i18next';
 import PopupLogIn from './PopupLogIn';
-
+import Translation from './components/Translation';
 
 // used for static translation
 const lngs = {
@@ -24,11 +24,7 @@ function Nav() {
           <Burger pageWrapId={'page-wrap'} outerContainerId={'outer-container'}/>
         <div id='page-wrap'>
           <div className="Translation">
-            {Object.keys(lngs).map((lng) => (
-              <button key={lng} style={{ fontWeight: i18n.resolvedLanguage === lng ? 'bold' : 'normal' }} type="submit" onClick={() => i18n.changeLanguage(lng)}>
-                {lngs[lng].nativeName}
-              </button>
-            ))}
+            <Translation/>
         </div>
         <div className='PopupLogIn'>
           <PopupLogIn />
