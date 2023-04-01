@@ -6,7 +6,7 @@ const app = require('../../app.js');
  */
 describe('GET /movies/sortVotes', () => {
     test('testing not null /movies/sortVotes', async() => {
-        const response = await request(app).get("/movies/sortVotes/");
+        const response = await request(app).get("/filter/sortVotes/");
         expect(response).not.toBeNull();
         expect(response.statusCode).toBe(200);
         expect(response.text).toContain("vote_average");
@@ -18,7 +18,7 @@ describe('GET /movies/sortVotes', () => {
  */
 describe('GET /movies/sortTitles', () => {
     test('testing not null /movies/sortTitles', async() => {
-        const response = await request(app).get("/movies/sortTitles/");
+        const response = await request(app).get("/filter/sortTitles/");
         expect(response).not.toBeNull();
         expect(response.statusCode).toBe(200);
         expect(response.text).toContain("title");
@@ -31,7 +31,7 @@ describe('GET /movies/sortTitles', () => {
  */
 describe('GET /movies/filter/:action', () => {
     test('testing not null /movies/filter/action', async() => {
-        const response = await request(app).get("/movies/filter/action");
+        const response = await request(app).get("/filter/movie/action");
         expect(response).not.toBeNull();
         expect(response.statusCode).toBe(200);
         expect(response.text).toContain("_id");
