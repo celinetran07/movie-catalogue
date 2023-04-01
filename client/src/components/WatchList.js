@@ -15,7 +15,7 @@ function WatchList() {
   const [output, setOutput] = useState([]);
   const { t } = useTranslation();
   const email = useLocation()
-  const { from } = email.state;
+  const { userID } = email.state;
 
 
   useEffect(() => {
@@ -25,7 +25,7 @@ function WatchList() {
 
   const data = async () => {
     try {
-      const response = await fetch(`./watchlist/watchlist/${from}`);
+      const response = await fetch(`./watchlist/watchlist/${userID}`);
       let data = await response.json();
       setOutput(data);
     } catch (error) {
@@ -35,7 +35,7 @@ function WatchList() {
 
  async function removeMovie(e, image) {
   try {
-   fetch(`./watchlist/watchlist/celine`, {
+   fetch(`./watchlist/watchlist/${userID}`, {
      method: 'DELETE',
      headers: {
        'Accept': 'application/json',

@@ -17,7 +17,7 @@ const lngs = {
 function Nav() {
   const { t, i18n } = useTranslation();
   const [userEmail, setUserEmail] = useState('');
-  const [isLog, setIsLog] = useState();
+  const [isLogged, setIsLog] = useState();
 
   /**
    * @param {*} childData
@@ -31,7 +31,7 @@ function Nav() {
 
   /**
    * 
-   * function that checks if the user is logged in or not and sets the state of isLog accordingly
+   * function that checks if the user is logged in or not and sets the state of isLogged accordingly
    * @author Harout Dabbaghian
    */
   
@@ -63,7 +63,7 @@ function Nav() {
         <div>
           <ul id="navbar">
             <li><Link to="/">{t('description.home')}</Link></li>
-            {isLog === true ? (<li><Link to="/watchlist" state={{ from: userEmail }}>{t('description.watchlist')}</Link></li>) : ("")}
+            {isLogged === true ? (<li><Link to="/watchlist" state={{ userID: userEmail }}>{t('description.watchlist')}</Link></li>) : ("")}
           </ul>
         </div>
       </div>

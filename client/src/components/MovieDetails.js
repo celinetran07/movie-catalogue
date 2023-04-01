@@ -15,6 +15,8 @@ function MovieDetails() {
   const [movieRatings, setMovieRatings] = useState([]);
   const [userRating, setUserRating] = useState([]);
   const [readOnly, setReadOnly] = useState(false);
+  const [userID, setUserEmail] = useState('');
+  const [isLogged, setIsLogged] = useState(false);
   const location = useLocation();
   const movieId = location.state?.id;
   
@@ -41,9 +43,30 @@ function MovieDetails() {
     };
   };
 
+
+  // Load user data from the server
+  useEffect(() => {
+    async function fetchUserData() {
+      try {
+        const [userResponse] = await Promise.all([
+          fetch('./google/auth/user/').then((response) => response.json()),
+        ]);
+        if (userResponse && userResponse.user && userResponse.user.name) {
+          setUserEmail(userResponse.user.email);
+          setIsLogged(true);
+        } else {
+          setUserEmail('');
+        }
+      } catch (error) {
+        setUserEmail('');
+      }
+    }
+    fetchUserData();
+  }, []);
+
   function addToWatchList(id) {
     try {
-    fetch(`./watchlist/watchlist/celine`, {
+    fetch(`./watchlist/watchlist/${userID}`, {
       method: 'POST',
       headers: {
         'Accept': 'application/json',
@@ -59,6 +82,7 @@ function MovieDetails() {
      }
     
   }
+
 
   const handleRating = (rate) => {
     console.log("rating set")
@@ -84,7 +108,7 @@ function MovieDetails() {
     <section className="movieDetails">
       <img src={movieDetails.imageUrl} alt="movie poster" />
       {/*add to watchlist button*/}
-      <button className='addwatchlist-button' onClick={(e) => { addToWatchList(movieDetails._id)}} aria-label={`Add ${movieDetails.title} to watchlist`}>{t('description.addToWatchlist')}</button>
+      {isLogged === true ? (<button className='addwatchlist-button' onClick={(e) => { addToWatchList(movieDetails._id)}} aria-label={`Add ${movieDetails.title} to watchlist`}>{t('description.addToWatchlist')}</button>) : ("")}
       <p> {t('description.title')}: {movieDetails.title}</p>
       <p> {t('description.release')}: {movieDetails.release_date}</p>
       <p> {t('description.overview')}: {movieDetails.overview}</p>

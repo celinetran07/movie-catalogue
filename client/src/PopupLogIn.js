@@ -12,7 +12,6 @@ function PopupLogIn(props) {
   // Initialize state variables
   const [username, setUsername] = useState('');
   const [userEmail, setUserEmail] = useState('');
-  const [isLog, setIsLog] = useState(null);
 
   // Load user data from the server
   useEffect(() => {
@@ -96,7 +95,6 @@ function PopupLogIn(props) {
               />
             )}
             <button onClick={handleLogout}>{t('description.logout')}</button>
-            <h2> Hello </h2>
           </div>
           <a className='close' onClick={close}> &times;</a>
         </div>
