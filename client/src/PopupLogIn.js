@@ -96,7 +96,7 @@ function PopupLogIn(props) {
             )}
             <button className="logOutButton" onClick={handleLogout}>{t('description.logout')}</button>
           </div>
-          <a className='close' onClick={close}> &times;</a>
+          <button className='close' onClick={close}> &times;</button>
         </div>
       )}
     </Popup>

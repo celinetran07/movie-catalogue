@@ -22,6 +22,7 @@
             padding-top: 5px;
             right: 15em;
             position: relative;
+            top: .4em;
         }
         
         .PopUpLogIn {
@@ -30,14 +31,6 @@
             left: 10px;
         }
         
-        #navbar {
-            align-items: center;
-            justify-content: center;
-            margin: auto;
-            flex: auto;
-            position: relative;
-            top: .5em;
-        }
         
         #navbar li {
             list-style: none;
@@ -61,4 +54,16 @@
         #navbar li a:hover,
         #navbar li a.active {
             color: #6aa1d1;
+        }
+
+        .navbar-container {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;         
+        }
+
+        .navbar-menu {
+            display: flex;
+            flex-direction: row;
         }

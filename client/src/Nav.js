@@ -50,13 +50,13 @@ function Nav() {
         <div className='Search'>
           <SearchBar />
         </div>
-        <div>
-          <ul id="navbar">
-            <li><Link to="/">{t('description.home')}</Link></li>
-            {
-            console.log(isLogged + Date.now())}
-            {isLogged === true ? (<li><Link to="/watchlist" state={{ userID: userEmail }}>{t('description.watchlist')}</Link></li>) : ("")}
-          </ul>
+       <div className="navbar-container">
+          <div className="navbar">
+            <ul className="navbar-menu" id="navbar">
+              <li><Link to="/">{t('description.home')}</Link></li>
+              {isLogged === true ? (<li><Link to="/watchlist" state={{ userID: userEmail }}>{t('description.watchlist')}</Link></li>) : ("")}
+            </ul>
+          </div>
         </div>
       </div>
     </nav>
