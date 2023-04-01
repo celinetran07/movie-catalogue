@@ -1,6 +1,6 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import Carousel from './Carousel';
-import Nav from './Nav';
+
 
 
 function MainPage() {
@@ -41,9 +41,6 @@ function MainPage() {
 
   return (
     <article className="content">
-      <header className="Nav-bar">
-        <Nav />
-      </header>
       <main className="carousel-holder">      
         {carouselArray.map((movieArray, index) => (
           <Fragment key={index}>
