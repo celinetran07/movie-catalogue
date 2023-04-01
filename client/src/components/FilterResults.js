@@ -1,5 +1,4 @@
 import { useLocation } from "react-router";
-import "../Styles/FilterResults.scss";
 import { Fragment, useEffect } from "react";
 import Carousel from "../Carousel";
 
