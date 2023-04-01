@@ -25,15 +25,19 @@ i18n
                         overview: 'Overview',
                         vote: 'Vote average',
                         genre: 'Genres',
-                        sortTitle: 'Sort By Title a-z',
+                        sortTitle: 'Sort By Title A-Z',
                         sortVotes: 'Sort By Votes',
                         home: 'Home',
                         watchlist: 'Watchlist',
+                        ratings: 'Average user rating',
+                        addToWatchlist: 'Add to WatchList',
+                        noRatings: 'No users ratings yet',
                         movies: 'Movies',
                         noMovies: 'No Movies Found',
                         noMoviesWatchlist: 'No movies in your watchlist, add some!',
                         searchResults: 'Search Results',
                         myWatchList: 'My WatchList'
+
                     }
                 }
             },
@@ -50,15 +54,19 @@ i18n
                         overview: 'Aperçu',
                         vote: 'Moyenne des votes',
                         genre: 'Genre',
-                        sortTitle: 'Trier Par Titre a-z',
+                        sortTitle: 'Trier Par Titre A-Z',
                         sortVotes: 'Trier Par Votes',
                         home: 'Accueil',
-                        watchlist: 'À regarder',
+                        watchlist: 'Ma Liste',
+                        ratings: 'Note moyenne des utilisateurs',
+                        addToWatchlist: 'Ajouter à la liste de suivi',
+                        noRatings: 'Pas encore d’avis utilisateurs',
                         movies: 'Films',
                         noMovies: 'Aucun film trouvé',
                         noMoviesWatchlist: 'Aucun film dans votre liste de suivi, ajoutez-en!',
                         searchResults: 'Résultats de recherche',
-                        myWatchList: 'Ma liste à regarder'
+                        myWatchList: 'Ma liste'
+
                     }
                 }
             },
@@ -75,15 +83,49 @@ i18n
                         overview: 'Обзор',
                         vote: 'Средний балл',
                         genre: 'Жанр',
-                        sortTitle: 'Сортировать по названию а-я',
+                        sortTitle: 'Сортировать по названию A-Z',
                         sortVotes: 'Сортировать по голосам',
                         home: 'Домашняя страница',
                         watchlist: 'Cмотреть',
+                        ratings: 'Средний рейтинг пользователей',
+                        addToWatchlist: 'Добавить в список наблюдения',
+                        noRatings: 'Пока нет оценок пользователей',
                         movies: 'Кино',
                         noMovies: 'Фильмы не найдены',
                         noMoviesWatchlist: 'В вашем списке просмотра нет фильмов, добавьте!',
                         searchResults: 'результаты поиска',
                         myWatchList: 'Мой список для просмотра'
+
+                    }
+                }
+            },
+            ar: {
+                translation: {
+                    description: {
+                        hello: 'Բարեւ',
+                        search: 'Որոնում',
+                        welcome: 'Բարի գալուստ',
+                        logout: 'Դուրս գալ',
+                        test: 'Փորձարկումը պաշտպանված է',
+                        title: 'Կոչում',
+                        release: 'Թողարկման ամսաթիվ',
+                        overview: 'Ընդհանուր ակնարկ',
+                        vote: 'Քվեարկության միջինը',
+                        genre: 'Ժանրեր',
+                        sortTitle: 'Դասավորել ըստ վերնագրի A-Z',
+                        sortVotes: 'Դասավորել ըստ ձայների',
+                        home: 'տուն',
+                        watchlist: 'Դիտացանկ',
+                        ratings: 'Օգտագործողի միջին գնահատականը',
+
+                        addToWatchlist: 'Ավելացնել watchList',
+                        noRatings: 'դեռեւս ոչ մի օգտագործողի վարկանիշ',
+                        movies: 'Կինո',
+                        noMovies: 'Фильмы не наՈչ մի ֆիլմ չի գտնվելйдены',
+                        noMoviesWatchlist: 'Ձեր ժամացույցների ցանկում ֆիլմեր չկան, ավելացրեք!',
+                        searchResults: 'որոնման արդյունքներ',
+                        myWatchList: 'Իմ ցուցակը դիտելու համար'
+
                     }
                 }
             },
