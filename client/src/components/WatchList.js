@@ -9,7 +9,7 @@ import { useLocation } from 'react-router-dom';
 /**
  * This is the implementation of the watchlist. It will look through the API containing the user's watchlist movies and display its moviecards.
  * @returns React App Component containing the search form and a submit button.
- * @author Celine Tran
+ * @author Celine Tran, Harout Dabbaghian
  */
 function WatchList() {
   const [output, setOutput] = useState([]);
@@ -66,7 +66,8 @@ function WatchList() {
                   onClick={(e) => {
                     removeMovie(e, output[image]);
                   }}
-                  aria-label="delete-button">
+                  aria-label="delete-button"
+                >
                   <FontAwesomeIcon icon={faSquareCheck} />
                 </button>
                 <MovieCard movie={output[image]} />
@@ -81,6 +82,6 @@ function WatchList() {
       </main>
     </article>
   );
-}
-
+        }
+  
 export default WatchList;
