@@ -18,7 +18,7 @@ function SearchBar() {
 
   let fetchMovie = async (movie) => {
     try {
-      const url = `./movies/search/${movie}`;
+      const url = `./filter/search/${movie}`;
       let response = await fetch(url);
       let data = await response.json();
 
