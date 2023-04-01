@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useLocation } from "react-router";
 import { useTranslation} from 'react-i18next';
 import { Rating } from 'react-simple-star-rating'
+import "../Styles/MovieDetails.scss";
+import Nav from '../Nav';
 
 /**
  * This component display all the details of a movie
@@ -19,9 +21,13 @@ function MovieDetails() {
   const [isLogged, setIsLogged] = useState(false);
   const location = useLocation();
   const movieId = location.state?.id;
-  
-  useEffect(() => {data()}, []);
-  
+
+  useEffect(() => {
+    document.title = "Movie Details"; 
+    }, []);
+    
+  // Populated the movie details
+  useEffect(() => {data()},);
   const data = async() => {
     const response = await fetch("./movies/details/"+movieId);
     let data = await response.json();
@@ -30,7 +36,8 @@ function MovieDetails() {
     setMovieDetails(data[0]);
   };
 
-  useEffect(() => {ratings()}, );
+  // Populates the user's ratings
+  useEffect(() => {ratings()}, []);
   const ratings = async() => {
     const response = await fetch("./movies/ratings/"+movieId);
     let data = await response.json();
@@ -83,7 +90,7 @@ function MovieDetails() {
     
   }
 
-
+  // Will send the new rating to the db
   const handleRating = (rate) => {
     console.log("rating set")
     setUserRating(rate)
@@ -103,32 +110,39 @@ function MovieDetails() {
     });
   }
 
-  
-  return (
-    <section className="movieDetails">
-      <img src={movieDetails.imageUrl} alt="movie poster" />
-      {/*add to watchlist button*/}
+
+return (
+    <section className="movieDetailsPage">
+      <header className="Nav-bar">
+        <Nav />
+      </header>
+      <section className="movieDetails">
       {isLogged === true ? (<button className='addwatchlist-button' onClick={(e) => { addToWatchList(movieDetails._id)}} aria-label={`Add ${movieDetails.title} to watchlist`}>{t('description.addToWatchlist')}</button>) : ("")}
-      <p> {t('description.title')}: {movieDetails.title}</p>
-      <p> {t('description.release')}: {movieDetails.release_date}</p>
-      <p> {t('description.overview')}: {movieDetails.overview}</p>
-      <p> {t('description.vote')}: {movieDetails.vote_average} </p>
-      <p> {t('description.genre')}: {movieDetails.genre} </p>
-      <p> {t('description.ratings')}: {movieRatings.avgRating} </p>
-      <Rating
-        onClick={handleRating}
-        ratingValue={userRating}
-        readonly={readOnly}
-        size={20}
-        label
-        transition
-        fillColor='orange'
-        emptyColor='gray'
-      />
-      {/* Displays new rating value*/}
-      {userRating}
+        <img className="moviePoster" src={movieDetails.imageUrl} alt="movie poster"/>
+        <section className="writtenDetails">
+          <h1 id='title'> {t('description.title')}: {movieDetails.title}</h1>
+          <p> <b> {t('description.release')}: </b> {movieDetails.release_date}</p>
+          <p> <b> {t('description.overview')}:</b> {movieDetails.overview}</p>
+          <p> <b> {t('description.vote')}: </b> {movieDetails.vote_average} </p>
+          <p> <b> {t('description.genre')}: </b> {movieDetails.genre} </p>
+          <p> <b> {t('description.ratings')}: </b> {movieRatings.avgRating} </p>
+          <Rating
+            onClick={handleRating}
+            ratingValue={userRating}
+            readonly={readOnly}
+            size={35}
+            label
+            transition
+            fillColor='orange'
+            emptyColor='white'
+          />
+          <br/>
+          <button className='addwatchlist-button' onClick={(e) => { addToWatchList(movieDetails._id)}} aria-label={`Add ${movieDetails.title} to watchlist`}>{t('description.addToWatchlist')}</button>
+        </section>
       </section>
+    </section>
   );
+
 }
 
 export default MovieDetails;
