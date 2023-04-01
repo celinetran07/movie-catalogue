@@ -6,7 +6,7 @@ import SearchResults from "./components/SearchResults.js";
 import FilterResults from "./components/FilterResults.js";
 import MovieSortedResults from "./components/MovieSortedResults";
 import { Route, Routes } from "react-router-dom";
-
+import Nav from './Nav';
 
 
 /**
@@ -18,6 +18,9 @@ function App() {
   return (
     <>
       <div className="App">
+        <header className="Nav-bar">
+          <Nav />
+        </header>
         <Routes>
           <Route exact path="/" element={<MainPage />} />
           <Route path="/details" element={<MovieDetails />} />

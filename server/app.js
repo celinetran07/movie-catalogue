@@ -1,3 +1,9 @@
+/**
+ * @file app.js
+ * @fileoverview This file contains the main express app.
+ * @author Harout Dabbaghian
+ */
+
 const cors = require("cors");
 const express = require('express');
 const app = express();
@@ -5,11 +11,15 @@ const path = require("path");
 const bodyParser = require("body-parser");
 const dotenv = require('dotenv');
 const compression = require("compression");
+const connectRedis = require("connect-redis");
+const session = require('express-session');
+//routers 
 const movies = require('./routes/movies');
 const auth = require('./routes/auth');
 const watchlist = require('./routes/watchlist');
-const connectRedis = require("connect-redis");
-const session = require('express-session');
+const filter = require('./routes/filter');
+const rating = require('./routes/rating');
+
 
 const RedisStore = connectRedis.default;
 
@@ -47,6 +57,10 @@ app.use('/google', auth);
 app.use('/movies', movies);
 
 app.use('/watchlist', watchlist);
+
+app.use('/filter', filter);
+
+app.use('/rating', rating);
 
 app.get("/", (req, res) => {
     res.sendFile(path.resolve("../client/build/index.html"));

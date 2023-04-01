@@ -26,7 +26,7 @@ const isAuthenticated = (req, res, next) => {
  * @returns 500 if there is an error
  * @author: Harout Dabbaghian
  */
-const authenticateUser = async (req, res) => {
+const authenticateUser = async(req, res) => {
     const { token } = req.body;
     const ticket = await client.verifyIdToken({
         idToken: token,
@@ -37,7 +37,7 @@ const authenticateUser = async (req, res) => {
     }
     const { name, email, picture } = ticket.getPayload();
     const user = { "name": name, "email": email, "picture": picture };
-    req.session.regenerate(function (err) {
+    req.session.regenerate(function(err) {
         if (err) {
             return res.sendStatus(500);
         }
@@ -55,7 +55,7 @@ const authenticateUser = async (req, res) => {
  * @author: Harout Dabbaghian
  */
 const logoutUser = (req, res) => {
-    req.session.destroy(function (err) {
+    req.session.destroy(function(err) {
         if (err) {
             return res.sendStatus(500);
         }

@@ -3,23 +3,17 @@ $primary-alternative: #00564D;
     text-align: center;
 }
 .search_input{
-position: relative;
-width: 112px;
-height: 17px;
-left: 804px;
-top: 30px;
+width: 25%;
+height: 50%;
 background: $primary-alternative;
 border-radius: 35px;
-color:white;
 }
 ::placeholder{
     color:white;
 }
 .search_button{
-position: relative;
-left: 804px;
-top: 30px;
-
+width: 5%;
+height: 50%;
 background: $primary-alternative;
 border-radius: 35px;
 }

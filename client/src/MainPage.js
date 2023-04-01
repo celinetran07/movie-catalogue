@@ -1,12 +1,11 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import Carousel from './Carousel';
-import Nav from './Nav';
+
 
 
 function MainPage() {
   
 
-  const [username, setUserName] = useState('');
   const [allMovies, setAllMovies] = useState([]);
 
   const fetchMovies = async () => {
@@ -41,9 +40,6 @@ function MainPage() {
 
   return (
     <article className="content">
-      <header className="Nav-bar">
-        <Nav />
-      </header>
       <main className="carousel-holder">      
         {carouselArray.map((movieArray, index) => (
           <Fragment key={index}>

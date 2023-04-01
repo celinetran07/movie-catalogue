@@ -1,6 +1,11 @@
-let getWatchlist = require('../controller/watchlist/getWatchlist');
-let postWatchlist = require('../controller/watchlist/postWatchlist');
-let deleteWatchlist = require('../controller/watchlist/deleteWatchlist');
+/**
+ * @file watchlist.js
+ * @fileoverview Watchlist routes
+ * @author Harout Dabbaghian
+ */
+const getWatchlist = require('../controller/watchlist/getWatchlist');
+const postWatchlist = require('../controller/watchlist/postWatchlist');
+const deleteWatchlist = require('../controller/watchlist/deleteWatchlist');
 const express = require('express');
 const router = express.Router();
 

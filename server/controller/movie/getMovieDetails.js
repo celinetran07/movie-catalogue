@@ -1,4 +1,4 @@
-const DB = require('../db/mongo/db');
+const DB = require('../../db/mongo/db');
 const cache = require('memory-cache');
 const db = new DB();
 var mongoObjId = require("mongodb").ObjectId

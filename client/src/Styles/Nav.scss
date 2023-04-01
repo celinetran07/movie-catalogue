@@ -15,28 +15,30 @@
         }
         
         .Search {
-            flex: left;
-            left: 50px;
-            padding-top: 90px;
+            flex: auto;
+            padding-top: 1em;
             padding-left: 30px;
         }
         
-        .logIn {
-            flex: right;
-        }
         
         .Translation {
-            flex: left;
-            left: 50px;
-            top: 60px;
-            padding-top: 90px;
-            padding-left: 30px;
+            flex: auto;
+            padding-top: 5px;
+            right: 15em;
+            position: relative;
+        }
+        
+        .PopUpLogIn {
+            padding-top: 5px;
+            flex: auto;
+            position:relative;
         }
         
         #navbar {
             align-items: center;
             justify-content: center;
             margin: auto;
+            flex: auto;
         }
         
         #navbar li {
