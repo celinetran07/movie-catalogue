@@ -25,8 +25,8 @@ i18n
                         overview: 'Overview',
                         vote: 'Vote average',
                         genre: 'Genres',
-                        sortTitle: 'Sort By Title A-Z',
-                        sortVotes: 'Sort By Votes',
+                        sortTitle: 'Title A-Z',
+                        sortVotes: 'Ratings',
                         home: 'Home',
                         watchlist: 'Watchlist',
                         ratings: 'Average user rating',
@@ -36,7 +36,8 @@ i18n
                         noMovies: 'No Movies Found',
                         noMoviesWatchlist: 'No movies in your watchlist, add some!',
                         searchResults: 'Search Results',
-                        myWatchList: 'My WatchList'
+                        myWatchList: 'My WatchList',
+                        sortBy: 'Sort By'
 
                     }
                 }
@@ -53,9 +54,9 @@ i18n
                         release: 'Date de sortie',
                         overview: 'Aperçu',
                         vote: 'Moyenne des votes',
-                        genre: 'Genre',
-                        sortTitle: 'Trier Par Titre A-Z',
-                        sortVotes: 'Trier Par Votes',
+                        genre: 'Genres',
+                        sortTitle: 'Titre A-Z',
+                        sortVotes: 'Votes',
                         home: 'Accueil',
                         watchlist: 'Ma Liste',
                         ratings: 'Note moyenne des utilisateurs',
@@ -65,7 +66,8 @@ i18n
                         noMovies: 'Aucun film trouvé',
                         noMoviesWatchlist: 'Aucun film dans votre liste de suivi, ajoutez-en!',
                         searchResults: 'Résultats de recherche',
-                        myWatchList: 'Ma liste'
+                        myWatchList: 'Ma liste',
+                        sortBy: 'Trier par'
 
                     }
                 }
@@ -83,8 +85,8 @@ i18n
                         overview: 'Обзор',
                         vote: 'Средний балл',
                         genre: 'Жанр',
-                        sortTitle: 'Сортировать по названию A-Z',
-                        sortVotes: 'Сортировать по голосам',
+                        sortTitle: 'названию A-Z',
+                        sortVotes: 'голосам',
                         home: 'Домашняя страница',
                         watchlist: 'Cмотреть',
                         ratings: 'Средний рейтинг пользователей',
@@ -94,7 +96,8 @@ i18n
                         noMovies: 'Фильмы не найдены',
                         noMoviesWatchlist: 'В вашем списке просмотра нет фильмов, добавьте!',
                         searchResults: 'результаты поиска',
-                        myWatchList: 'Мой список для просмотра'
+                        myWatchList: 'Мой список для просмотра',
+                        sortBy: 'Cортировать по'
 
                     }
                 }
@@ -112,8 +115,8 @@ i18n
                         overview: 'Ընդհանուր ակնարկ',
                         vote: 'Քվեարկության միջինը',
                         genre: 'Ժանրեր',
-                        sortTitle: 'Դասավորել ըստ վերնագրի A-Z',
-                        sortVotes: 'Դասավորել ըստ ձայների',
+                        sortTitle: 'Տիտղոս A-Z',
+                        sortVotes: 'Ռեյտինգներ',
                         home: 'տուն',
                         watchlist: 'Դիտացանկ',
                         ratings: 'Օգտագործողի միջին գնահատականը',
@@ -124,7 +127,8 @@ i18n
                         noMovies: 'Фильмы не наՈչ մի ֆիլմ չի գտնվելйдены',
                         noMoviesWatchlist: 'Ձեր ժամացույցների ցանկում ֆիլմեր չկան, ավելացրեք!',
                         searchResults: 'որոնման արդյունքներ',
-                        myWatchList: 'Իմ ցուցակը դիտելու համար'
+                        myWatchList: 'Իմ ցուցակը դիտելու համար',
+                        sortBy: 'Դասավորել ըստ'
 
                     }
                 }
