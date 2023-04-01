@@ -47,7 +47,4 @@ router.delete('/watchlist/:id', async(req, res) => {
     res.status(200).json({ message: `Movie with ID ${objectID} deleted from watchlist ${id}` });
 });
 
-
-router.get('/', (req, res) => res.send('Hello World!'));
-
 module.exports = router;
