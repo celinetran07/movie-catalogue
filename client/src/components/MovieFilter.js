@@ -10,7 +10,7 @@ function MovieFilter() {
   const navigate = useNavigate();
 
   const fetchMoviesByGenre = async(genre) => {
-    const url = `./movies/filter/${genre}`;
+    const url = `./filter/movie/${genre}`;
     const response = await fetch(url);
     let data = await response.json();
     const moviesSplit = Array(NUM_CAROUSELS).fill().map(() => []);

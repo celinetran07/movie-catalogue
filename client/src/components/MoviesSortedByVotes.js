@@ -13,7 +13,7 @@ function MoviesSortedByVotes() {
 
   const fetchMovie = async () => {
     try {
-      const url = `./movies/sortVotes/`;
+      const url = `./filter/sortVotes/`;
       let response = await fetch(url);
       let data = await response.json();
 

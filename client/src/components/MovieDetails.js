@@ -39,7 +39,7 @@ function MovieDetails() {
   // Populates the user's ratings
   useEffect(() => {ratings()}, []);
   const ratings = async() => {
-    const response = await fetch("./movies/ratings/"+movieId);
+    const response = await fetch("./rating/ratings/"+movieId);
     let data = await response.json();
     // if no ratings have been posted yet, it will display "No user's ratings yet", if there are ratings, the average will be displayed
     if (data[0] === undefined){    
@@ -101,7 +101,7 @@ function MovieDetails() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ "rating": rate })
     };
-    fetch('./movies/sendRating/'+movieId, requestOptions)
+    fetch('./rating/sendRating/'+movieId, requestOptions)
       .then(response => response.json())
       .then(data => console.log(data))
       .catch(error => {
