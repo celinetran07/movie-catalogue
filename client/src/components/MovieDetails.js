@@ -117,7 +117,6 @@ return (
         <Nav />
       </header>
       <section className="movieDetails">
-      {isLogged === true ? (<button className='addwatchlist-button' onClick={(e) => { addToWatchList(movieDetails._id)}} aria-label={`Add ${movieDetails.title} to watchlist`}>{t('description.addToWatchlist')}</button>) : ("")}
         <img className="moviePoster" src={movieDetails.imageUrl} alt="movie poster"/>
         <section className="writtenDetails">
           <h1 id='title'> {t('description.title')}: {movieDetails.title}</h1>
@@ -137,7 +136,7 @@ return (
             emptyColor='white'
           />
           <br/>
-          <button className='addwatchlist-button' onClick={(e) => { addToWatchList(movieDetails._id)}} aria-label={`Add ${movieDetails.title} to watchlist`}>{t('description.addToWatchlist')}</button>
+          {isLogged === true ? (<button className='addwatchlist-button' onClick={(e) => { addToWatchList(movieDetails._id)}} aria-label={`Add ${movieDetails.title} to watchlist`}>{t('description.addToWatchlist')}</button>) : ("")}
         </section>
       </section>
     </section>
