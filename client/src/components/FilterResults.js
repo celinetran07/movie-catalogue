@@ -1,5 +1,4 @@
 import { useLocation } from "react-router";
-import "../Styles/FilterResults.scss";
 import { Fragment, useEffect } from "react";
 import Carousel from "../Carousel";
 
@@ -12,11 +11,12 @@ function FilterResults() {
   const location = useLocation();
   const movies = location.state?.movies;
   const genre = location.state?.genre;
-  const genreCapialized = genre.toString().charAt(0).toUpperCase() + genre.toString().slice(1);
+  const genreCapialized =
+    genre.toString().charAt(0).toUpperCase() + genre.toString().slice(1);
 
   useEffect(() => {
     document.title = genreCapialized;
-  },);
+  });
 
   return (
     <article className="filtered-page">

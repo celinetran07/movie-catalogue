@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import "../Styles/WatchList.scss";
 import MovieCard from "../MovieCard";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faSquareCheck } from "@fortawesome/free-solid-svg-icons";
+import { faSquareXmark } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 
@@ -19,9 +19,9 @@ function WatchList() {
 
 
   useEffect(() => {
-    document.title = "WatchList";
+    document.title = t('description.watchlist');
     data();
-  }, []);
+  });
 
   const data = async () => {
     try {
@@ -66,9 +66,8 @@ function WatchList() {
                   onClick={(e) => {
                     removeMovie(e, output[image]);
                   }}
-                  aria-label="delete-button"
-                >
-                  <FontAwesomeIcon icon={faSquareCheck} />
+                  aria-label="delete-button">
+                  <FontAwesomeIcon icon={faSquareXmark} />
                 </button>
                 <MovieCard movie={output[image]} />
               </article>

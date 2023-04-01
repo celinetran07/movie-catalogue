@@ -3,7 +3,6 @@ import { useLocation } from "react-router";
 import { useTranslation} from 'react-i18next';
 import { Rating } from 'react-simple-star-rating'
 import "../Styles/MovieDetails.scss";
-import Nav from '../Nav';
 
 /**
  * This component display all the details of a movie
@@ -37,7 +36,7 @@ function MovieDetails() {
   };
 
   // Populates the user's ratings
-  useEffect(() => {ratings()}, []);
+  useEffect(() => {ratings()},);
   const ratings = async() => {
     const response = await fetch("./rating/ratings/"+movieId);
     let data = await response.json();
@@ -71,6 +70,10 @@ function MovieDetails() {
     fetchUserData();
   }, []);
 
+  /**
+   * Function adds movie to the watchlist of the user when called.
+   * @author Celine Tran
+   */
   function addToWatchList(id) {
     try {
     fetch(`./watchlist/watchlist/${userID}`, {
@@ -113,9 +116,6 @@ function MovieDetails() {
 
 return (
     <section className="movieDetailsPage">
-      <header className="Nav-bar">
-        <Nav />
-      </header>
       <section className="movieDetails">
         <img className="moviePoster" src={movieDetails.imageUrl} alt="movie poster"/>
         <section className="writtenDetails">

@@ -1,6 +1,12 @@
 import {useState, useEffect} from "react";
 import { useNavigate } from "react-router-dom";
+import "../Styles/FilterButtons.scss";
 
+/**
+ * This component filters all movies by genre and displays them within button tags. When the buttons are clicked, it redirects to a seperate page.
+ * @returns React MovieFilter Component 
+ * @author Amina Turdalieva, Mathieu Laramée Pelosse, Celine Tran
+ */
 function MovieFilter() {
   // Amount of carousels that will be rendered.
   const NUM_CAROUSELS = 7;
@@ -52,16 +58,17 @@ function MovieFilter() {
   
   return (
     <section className="filter-container">
-      {genreArray.map((genre) =>
-        <button
-          key={genre}
-          id={genre}
-          onClick={handleClick}
-          aria-label={`Filter movies by ${genre}`}>
-          {genre}
-        </button>
-      )}
-    </section>
+        {genreArray.map((genre) =>
+          <button
+            className='menu-buttons'
+              key={genre}
+              id={genre}
+              onClick={handleClick}
+              aria-label={`Filter movies by ${genre}`}>
+              {genre}
+            </button>
+        )}
+  </section>
   );
 }
 

@@ -52,11 +52,11 @@ h1, h2 {
 }
 
 .remove-btn:hover {
-    color: var(--secondary);
+    color: rgba(245, 245, 245, 0.818);
 }
 
 .remove-btn:active {
-    color: rgb(3, 151, 3);
+    color: rgba(255, 0, 0, 0.652);
     cursor: pointer;
 }
 
@@ -67,6 +67,7 @@ h1, h2 {
 }
 
 .movie-card {
-    background-color: rgba(128, 128, 128, 0.515);
-    padding-bottom: 0.7cm;
+    background-color: rgba(128, 128, 128, 0.157);
+    border-radius: 5px;
+    padding-bottom: 12%;
 }
