@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import "../Styles/WatchList.scss";
 import MovieCard from "../MovieCard";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faSquareCheck } from "@fortawesome/free-solid-svg-icons";
+import { faSquareXmark } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from 'react-i18next';
 
 /**
@@ -64,7 +64,7 @@ function WatchList() {
                     removeMovie(e, output[image]);
                   }}
                   aria-label="delete-button">
-                  <FontAwesomeIcon icon={faSquareCheck} />
+                  <FontAwesomeIcon icon={faSquareXmark} />
                 </button>
                 <MovieCard movie={output[image]} />
               </article>
