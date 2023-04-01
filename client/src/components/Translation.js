@@ -2,6 +2,11 @@ import React from 'react';
 import '../Styles/Translation.scss';
 import { useTranslation } from 'react-i18next';
 
+/**
+ * This will render a dropdown moneu containing the languages that the website is able to translate
+ * @returns React App Component containing all movie cards found from the user's search.
+ * @author Amina Turdalieva, Celine Tran
+ */
 function Translation() {
 	// used for static translation
 	const lngs = {

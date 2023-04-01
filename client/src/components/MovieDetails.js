@@ -70,6 +70,10 @@ function MovieDetails() {
     fetchUserData();
   }, []);
 
+  /**
+   * Function adds movie to the watchlist of the user when called.
+   * @author Celine Tran
+   */
   function addToWatchList(id) {
     try {
     fetch(`./watchlist/watchlist/${userID}`, {

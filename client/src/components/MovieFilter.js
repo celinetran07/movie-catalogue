@@ -2,6 +2,11 @@ import {useState, useEffect} from "react";
 import { useNavigate } from "react-router-dom";
 import "../Styles/FilterButtons.scss";
 
+/**
+ * This component filters all movies by genre and displays them within button tags. When the buttons are clicked, it redirects to a seperate page.
+ * @returns React MovieFilter Component 
+ * @author Amina Turdalieva, Mathieu Laramée Pelosse, Celine Tran
+ */
 function MovieFilter() {
   // Amount of carousels that will be rendered.
   const NUM_CAROUSELS = 7;
