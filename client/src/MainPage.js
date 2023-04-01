@@ -6,12 +6,11 @@ import Carousel from './Carousel';
 function MainPage() {
   
 
-  const [username, setUserName] = useState('');
   const [allMovies, setAllMovies] = useState([]);
 
   const fetchMovies = async () => {
     try {
-      const response = await fetch('./movies/movies/');
+      const response = await fetch('./movies');
       const data = await response.json();
       setAllMovies(data);
     } catch (error) {

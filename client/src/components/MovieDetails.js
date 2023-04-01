@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useLocation } from "react-router";
 import { useTranslation} from 'react-i18next';
 import { Rating } from 'react-simple-star-rating'
+import "../Styles/MovieDetails.scss";
 
 /**
  * This component display all the details of a movie
@@ -15,11 +16,17 @@ function MovieDetails() {
   const [movieRatings, setMovieRatings] = useState([]);
   const [userRating, setUserRating] = useState([]);
   const [readOnly, setReadOnly] = useState(false);
+  const [userID, setUserEmail] = useState('');
+  const [isLogged, setIsLogged] = useState(false);
   const location = useLocation();
   const movieId = location.state?.id;
-  
+
+  useEffect(() => {
+    document.title = "Movie Details"; 
+    }, []);
+    
+  // Populated the movie details
   useEffect(() => {data()},);
-  
   const data = async() => {
     const response = await fetch("./movies/details/"+movieId);
     let data = await response.json();
@@ -28,9 +35,10 @@ function MovieDetails() {
     setMovieDetails(data[0]);
   };
 
-  useEffect(() => {ratings()}, );
+  // Populates the user's ratings
+  useEffect(() => {ratings()},);
   const ratings = async() => {
-    const response = await fetch("./movies/ratings/"+movieId);
+    const response = await fetch("./rating/ratings/"+movieId);
     let data = await response.json();
     // if no ratings have been posted yet, it will display "No user's ratings yet", if there are ratings, the average will be displayed
     if (data[0] === undefined){    
@@ -41,9 +49,30 @@ function MovieDetails() {
     };
   };
 
+
+  // Load user data from the server
+  useEffect(() => {
+    async function fetchUserData() {
+      try {
+        const [userResponse] = await Promise.all([
+          fetch('./google/auth/user/').then((response) => response.json()),
+        ]);
+        if (userResponse && userResponse.user && userResponse.user.name) {
+          setUserEmail(userResponse.user.email);
+          setIsLogged(true);
+        } else {
+          setUserEmail('');
+        }
+      } catch (error) {
+        setUserEmail('');
+      }
+    }
+    fetchUserData();
+  }, []);
+
   function addToWatchList(id) {
     try {
-    fetch(`./watchlist/watchlist/celine`, {
+    fetch(`./watchlist/watchlist/${userID}`, {
       method: 'POST',
       headers: {
         'Accept': 'application/json',
@@ -60,6 +89,7 @@ function MovieDetails() {
     
   }
 
+  // Will send the new rating to the db
   const handleRating = (rate) => {
     console.log("rating set")
     setUserRating(rate)
@@ -70,7 +100,7 @@ function MovieDetails() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ "rating": rate })
     };
-    fetch('./movies/sendRating/'+movieId, requestOptions)
+    fetch('./rating/sendRating/'+movieId, requestOptions)
       .then(response => response.json())
       .then(data => console.log(data))
       .catch(error => {
@@ -79,32 +109,35 @@ function MovieDetails() {
     });
   }
 
-  
-  return (
-    <section className="movieDetails">
-      <img src={movieDetails.imageUrl} alt="movie poster" />
-      {/*add to watchlist button*/}
-      <button className='addwatchlist-button' onClick={(e) => { addToWatchList(movieDetails._id)}} aria-label={`Add ${movieDetails.title} to watchlist`}>{t('description.addToWatchlist')}</button>
-      <p> {t('description.title')}: {movieDetails.title}</p>
-      <p> {t('description.release')}: {movieDetails.release_date}</p>
-      <p> {t('description.overview')}: {movieDetails.overview}</p>
-      <p> {t('description.vote')}: {movieDetails.vote_average} </p>
-      <p> {t('description.genre')}: {movieDetails.genre} </p>
-      <p> {t('description.ratings')}: {movieRatings.avgRating} </p>
-      <Rating
-        onClick={handleRating}
-        ratingValue={userRating}
-        readonly={readOnly}
-        size={20}
-        label
-        transition
-        fillColor='orange'
-        emptyColor='gray'
-      />
-      {/* Displays new rating value*/}
-      {userRating}
+
+return (
+    <section className="movieDetailsPage">
+      <section className="movieDetails">
+        <img className="moviePoster" src={movieDetails.imageUrl} alt="movie poster"/>
+        <section className="writtenDetails">
+          <h1 id='title'> {t('description.title')}: {movieDetails.title}</h1>
+          <p> <b> {t('description.release')}: </b> {movieDetails.release_date}</p>
+          <p> <b> {t('description.overview')}:</b> {movieDetails.overview}</p>
+          <p> <b> {t('description.vote')}: </b> {movieDetails.vote_average} </p>
+          <p> <b> {t('description.genre')}: </b> {movieDetails.genre} </p>
+          <p> <b> {t('description.ratings')}: </b> {movieRatings.avgRating} </p>
+          <Rating
+            onClick={handleRating}
+            ratingValue={userRating}
+            readonly={readOnly}
+            size={35}
+            label
+            transition
+            fillColor='orange'
+            emptyColor='white'
+          />
+          <br/>
+          {isLogged === true ? (<button className='addwatchlist-button' onClick={(e) => { addToWatchList(movieDetails._id)}} aria-label={`Add ${movieDetails.title} to watchlist`}>{t('description.addToWatchlist')}</button>) : ("")}
+        </section>
       </section>
+    </section>
   );
+
 }
 
 export default MovieDetails;

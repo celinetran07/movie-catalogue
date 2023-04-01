@@ -16,7 +16,7 @@ function MovieCard({ movie }) {
     <article className="MovieCard">
       <figure className="MovieImage" ref={dropdownRef}>
         {/* {isMovieDropDown &&<DetailsHover movieInfo={movie}/>} */}
-        <Link to="/details" state={{ id: movie._id }}>
+        <Link to="/details" state={{ id: movie._id, }}>
           <img
             src={movie.imageUrl}
             alt="movie poster"

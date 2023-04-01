@@ -14,7 +14,7 @@ function MoviesSortedByTitles() {
 
   const fetchMovie = async () => {
     try {
-      const url = `./movies/sortTitles/`;
+      const url = `./filter/sortTitles/`;
       let response = await fetch(url);
       let data = await response.json();
 
@@ -37,7 +37,7 @@ function MoviesSortedByTitles() {
   }
 
   return (
-    <button className='menu-buttons'vonClick={handleClick} aria-label={t('description.sortTitle')}>
+    <button className='menu-buttons' onClick={handleClick} aria-label={t('description.sortTitle')}>
       {t('description.sortTitle')}
     </button>
   );

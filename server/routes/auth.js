@@ -1,6 +1,10 @@
+/**
+ * @file auth.js
+ * @fileoverview This file contains all the routes for the auth module.
+ * @author Harout Dabbaghian
+ */
 
 const { isAuthenticated, authenticateUser, logoutUser, getUserDetails, testProtectedRoute } = require('../controller/auth/googleAuth');
-
 const express = require('express');
 const router = express.Router();
 

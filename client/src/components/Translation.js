@@ -13,11 +13,13 @@ function Translation() {
 	const { i18n } = useTranslation();
 	
 	return (
-		<select onChange={(e) => i18n.changeLanguage(e.target.value)}>
-			{Object.keys(lngs).map((lng) => (
-				<option key={lng} value={lng} selected={i18n.resolvedLanguage === lng}>{lngs[lng].nativeName}</option>
-			))}
-		</select>
+		<select onChange={(e) => i18n.changeLanguage(e.target.value)} value={i18n.resolvedLanguage}>
+  {Object.keys(lngs).map((lng) => (
+    <option key={lng} value={lng}>
+      {lngs[lng].nativeName}
+    </option>
+  ))}
+</select>
     );
 
 }

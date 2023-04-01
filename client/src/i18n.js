@@ -120,7 +120,6 @@ i18n
                         home: 'տուն',
                         watchlist: 'Դիտացանկ',
                         ratings: 'Օգտագործողի միջին գնահատականը',
-
                         addToWatchlist: 'Ավելացնել watchList',
                         noRatings: 'դեռեւս ոչ մի օգտագործողի վարկանիշ',
                         movies: 'Կինո',
