@@ -1,13 +1,11 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import Carousel from './Carousel';
+import './Styles/MainPage.scss';
 
 
 
-function MainPage() {
-  
-
+function MainPage(props) {
   const [allMovies, setAllMovies] = useState([]);
-
   const fetchMovies = async () => {
     try {
       const response = await fetch('./movies');
@@ -17,7 +15,7 @@ function MainPage() {
       console.error(error);
     }
   };
-  
+
   useEffect(() => {
     document.title = "MovyBox";
     fetchMovies();
@@ -39,11 +37,11 @@ function MainPage() {
   }, [allMovies]);
 
   return (
-    <article className="content">
-      <main className="carousel-holder">      
+    <article className={`content ${props.colorTheme}`}>
+      <main className="carousel-holder">
         {carouselArray.map((movieArray, index) => (
           <Fragment key={index}>
-            <Carousel movies={movieArray} show={6} infiniteLoop={true} />
+            <Carousel movies={movieArray} show={6} />
           </Fragment>
         ))}
       </main>

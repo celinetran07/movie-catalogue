@@ -1,3 +1,9 @@
+$background-color-dark: #373a47;
+$background-color-aqua: #0F4C81;
+$background-color-light: #00564D;
+$color-dark: #00897B;
+$color-aqua: #A5B2B5;
+$color-light: #00897B;
 /* Position and sizing of burger button */
 
 .bm-burger-button {
@@ -5,8 +11,7 @@
     border-radius: 2px;
     width: 36px;
     height: 30px;
-    // left: 36px;
-    // top: 36px;
+    right: 30px;
 }
 
 #react-burger-menu-btn {
@@ -16,8 +21,18 @@
 
 /* Color/shape of burger icon bars */
 
-.bm-burger-bars {
-    background: #373a47;
+.bm-burger-bars.theme-dark {
+    background: $color-dark;
+    border-radius: 5px;
+}
+
+.bm-burger-bars.theme-aqua {
+    background: $color-aqua;
+    border-radius: 5px;
+}
+
+.bm-burger-bars.theme-light {
+    background: $color-light;
     border-radius: 5px;
 }
 
@@ -25,7 +40,7 @@
 /* Color/shape of burger icon bars on hover*/
 
 .bm-burger-bars-hover {
-    background: #949494;
+    background: #6aa1d1;
 }
 
 
@@ -52,13 +67,26 @@
 .bm-menu-wrap {
     position: fixed;
     height: 100%;
+    left: .5px;
 }
 
 
 /* General sidebar styles */
 
-.bm-menu {
-    background: #373a47;
+.bm-menu.theme-dark {
+    background: $background-color-dark;
+    padding: 2.5em 1.5em 0;
+    font-size: 1.15em;
+}
+
+.bm-menu.theme-aqua {
+    background: $background-color-aqua;
+    padding: 2.5em 1.5em 0;
+    font-size: 1.15em;
+}
+
+.bm-menu.theme-light {
+    background: $background-color-light;
     padding: 2.5em 1.5em 0;
     font-size: 1.15em;
 }
@@ -90,18 +118,8 @@
 
 .bm-overlay {
     background: rgba(0, 0, 0, 0.3);
-}
-
-
-/* Individual item */
-
-.bm-item {
-    display: inline-block;
-    color: #d1d1d1;
-    margin-bottom: 10px;
-    text-align: left;
-    text-decoration: none;
-    transition: color 0.2s;
+    position: relative;
+    right: 50px;
 }
 
 .title {

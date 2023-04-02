@@ -4,6 +4,7 @@ import { GoogleLogin } from '@react-oauth/google';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUser } from '@fortawesome/free-solid-svg-icons';
 import { useTranslation, Trans } from 'react-i18next';
+import './Styles/Popup.scss';
 
 /**
  * A popup that contains a login form
@@ -75,14 +76,13 @@ function PopupLogIn(props) {
       trigger={(open) => (
         <button className="logIn-icon" aria-label="user">
           <FontAwesomeIcon icon={faUser} />
-          {open ? 'Opened' : 'Closed'}
         </button>
       )}
     >
       {(close) => (
-        <div>
+        <div className={`my-popup-content ${props.color}`}>
           <div>{props.handleCallback(userEmail)}</div>
-          <div className="logIn">
+          <div >
             <h2>Welcome {username ? username : 'Anonymous'}</h2>
             {!username && (
               <GoogleLogin
@@ -94,9 +94,9 @@ function PopupLogIn(props) {
                 scope="https://www.googleapis.com/auth/userinfo.profile"
               />
             )}
-            <button onClick={handleLogout}>{t('description.logout')}</button>
+            <button className="logOutButton" onClick={handleLogout}>{t('description.logout')}</button>
           </div>
-          <a className='close' onClick={close}> &times;</a>
+          <button className='close' onClick={close}> &times;</button>
         </div>
       )}
     </Popup>

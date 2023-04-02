@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
  * @returns React App Component containing all movie cards sorted in the appropriate way accrording to the sortType.
  * @author Celine Tran
  */
-function MovieSortedResults() {
+function MovieSortedResults(props) {
   const location = useLocation();
   const movies = location.state?.movies;
   const sort = location.state?.sort;
@@ -21,9 +21,9 @@ function MovieSortedResults() {
   },);
 
   return (
-    <article className="movie-page">
+    <article className={`movie-page ${props.colorTheme}`}>
       <header>
-        <h1>{sort}</h1>
+        <h1 className={`heading-color ${props.colorTheme}`}>{sort}</h1>
       </header>
       <main className="movie-grid">
         {Object.keys(movies).map((image, index) => (

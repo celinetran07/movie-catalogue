@@ -1,19 +1,11 @@
 import { useState, useRef, useEffect } from "react";
 import placeholder from "./images/poster-placeholder.webp";
-import HoverOver from "./HoverOver";
 import "./MovieCard.css";
 import { Link } from "react-router-dom";
 
 function MovieCard({ movie }) {
   // Use smaller image for the card images.
-  const imageWidth = "w154"
-  const dropdownRef = useRef(null);
-  const [, setMovieDropDown] = useState(false);
-  const closeHoverMenu = () => {
-    setMovieDropDown(false);
-  };
-
-  HoverOver(dropdownRef, closeHoverMenu);
+  const imageWidth = "w154";
 
   // Code for Intersection Observer.
   const cardRef = useRef(null);
@@ -45,13 +37,12 @@ function MovieCard({ movie }) {
 
   return (
     <article className="MovieCard">
-      <figure className="MovieImage" ref={dropdownRef}>
-        {/* {isMovieDropDown &&<DetailsHover movieInfo={movie}/>} */}
-        <Link to="/details" state={{ id: movie._id, }}>
+      <figure className="MovieImage">
+        
+        <Link to="/details" state={{ id: movie._id }}>
           <img
             src={isVisible ? movie.imageUrl.replace("original", imageWidth) : placeholder}
             alt="movie poster"
-            onMouseOver={() => setMovieDropDown(true)}
             ref={cardRef}
           />
         </Link>

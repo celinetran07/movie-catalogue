@@ -1,13 +1,14 @@
 import { useLocation } from "react-router";
 import { Fragment, useEffect } from "react";
 import Carousel from "../Carousel";
+import '../Styles/FilterResults.scss';
 
 /**
  * This will render a react page containing the results from the MovieFilter API.
  * @returns React App Component containing all movie cards in carousels according to the chosen genre.
  * @author Celine Tran
  */
-function FilterResults() {
+function FilterResults(props) {
   const location = useLocation();
   const movies = location.state?.movies;
   const genre = location.state?.genre;
@@ -19,7 +20,7 @@ function FilterResults() {
   });
 
   return (
-    <article className="filtered-page">
+    <article className={`filtered-page ${props.colorTheme}`}>
       <header>
         <h1>{genreCapialized}</h1>
       </header>

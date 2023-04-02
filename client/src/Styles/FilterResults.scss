@@ -1,0 +1,26 @@
+$theme-dark: #121212;
+$theme-aqua: #BFD0CA;
+$theme-light: #fff;
+
+.filtered-page.theme-dark {
+    background-color: $theme-dark;
+    padding-top: 10px;
+}
+
+.filtered-page.theme-aqua {
+    background-color: $theme-aqua;
+    padding-top: 10px;
+
+    h1 {
+        color: black;
+    }
+}
+
+.filtered-page.theme-light {
+    background-color: $theme-light;
+    padding-top: 10px;
+
+    h1 {
+        color: black;
+    }
+}

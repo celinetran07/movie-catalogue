@@ -1,8 +1,30 @@
-select {
-    background-color: transparent;
+$color-dark: #00897B;
+$color-aqua: #A5B2B5;
+$color-light: #00897B;
+
+.translation-box.theme-dark {
+    background-color: $color-dark;
     padding: 0.5rem;
     font-size: 1rem;
-    color: #333;
+    color: black;
+    outline: none;
+    border-color: #333;
+}
+
+.translation-box.theme-aqua {
+    background-color: $color-aqua;
+    padding: 0.5rem;
+    font-size: 1rem;
+    color: black;
+    outline: none;
+    border-color: #333;
+}
+
+.translation-box.theme-light {
+    background-color: $color-light;
+    padding: 0.5rem;
+    font-size: 1rem;
+    color: black;
     outline: none;
     border-color: #333;
 }
