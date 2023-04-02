@@ -9,6 +9,10 @@
         p {
             color: white;
         }
+
+        h1 {
+            color: white;
+        }
     }
 
     .movie-page.theme-aqua {
@@ -18,6 +22,10 @@
         p {
             color: black;
         }
+
+        h1 {
+            color: black;
+        }
     }
 
     .movie-page.theme-light {
@@ -25,6 +33,10 @@
         background-color: $theme-light;
 
         p {
+            color: black;
+        }
+
+        h1 {
             color: black;
         }
 

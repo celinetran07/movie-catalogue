@@ -1,9 +1,9 @@
 import React from 'react';
 import { push as Menu } from 'react-burger-menu';
-import MovieFilter from './components/MovieFilter';
-import MoviesSortedByVotes from './components/MoviesSortedByVotes';
-import MoviesSortedByTitles from './components/MoviesSortedByTitles';
-import './Styles/Burger.scss';
+import MovieFilter from './MovieFilter';
+import MoviesSortedByVotes from './MoviesSortedByVotes';
+import MoviesSortedByTitles from './MoviesSortedByTitles';
+import '../Styles/Burger.scss';
 import { useTranslation } from 'react-i18next';
 
 /**

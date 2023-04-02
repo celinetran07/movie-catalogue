@@ -4,7 +4,7 @@ import { GoogleLogin } from '@react-oauth/google';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUser } from '@fortawesome/free-solid-svg-icons';
 import { useTranslation, Trans } from 'react-i18next';
-import './Styles/Popup.scss';
+import '../Styles/Popup.scss';
 
 /**
  * A popup that contains a login form

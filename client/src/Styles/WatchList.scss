@@ -4,14 +4,36 @@ $theme-light: #fff;
 
 .watchlist-page.theme-dark {
     background-color: $theme-dark;
+    padding-top: 10px;
+    padding-bottom: 100%;
+
+    h2 {
+        color: white;
+    }
+
+    h1 {
+        color: white;
+    }
 }
 
 .watchlist-page.theme-aqua {
     background-color: $theme-aqua;
+    padding-top: 10px;
+    padding-bottom: 100%;
+
+    h1 {
+        color: black;
+    }
 }
 
 .watchlist-page.theme-light {
     background-color: $theme-light;
+    padding-top: 10px;
+    padding-bottom: 100%;
+
+    h1 {
+        color: black;
+    }
 }
 
 .movie-page {

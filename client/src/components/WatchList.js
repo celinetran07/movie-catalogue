@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "../Styles/WatchList.scss";
-import MovieCard from "../MovieCard";
+import MovieCard from "./MovieCard";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSquareXmark } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from 'react-i18next';

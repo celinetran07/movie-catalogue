@@ -1,11 +1,11 @@
-import SearchBar from './components/SearchBar';
+import SearchBar from './SearchBar';
 import Burger from './Burger';
-import './Styles/Nav.scss';
+import '../Styles/Nav.scss';
 import React, { useState, useEffect } from 'react';
 import { Link } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
 import PopupLogIn from './PopupLogIn';
-import Translation from './components/Translation';
+import Translation from './Translation';
 
 
 function Nav(props) {
