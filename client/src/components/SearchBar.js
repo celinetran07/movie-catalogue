@@ -9,7 +9,7 @@ import { useNavigate } from "react-router-dom";
  * @returns React App Component containing the search form and a submit button.
  * @author Celine Tran
  */
-function SearchBar() {
+function SearchBar(props) {
   const { t } = useTranslation();
   const [input, setInput] = useState({
     movie: "",
@@ -54,13 +54,13 @@ function SearchBar() {
           type="text"
           name="movie"
           id="search"
-          className="search_input"
+          className={`search_input ${props.color}`}
           value={input.name}
           onChange={handleChange}
           placeholder={t("description.search")}
         />
         <button
-          className="search_button"
+          className={`search_button ${props.color}`}
           onClick={handleClick}
           aria-label="search">
           <FontAwesomeIcon icon={faMagnifyingGlass} />

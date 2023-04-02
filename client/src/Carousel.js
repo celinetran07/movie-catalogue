@@ -2,13 +2,12 @@ import { useState, useEffect, Fragment } from 'react';
 import MovieCard from './MovieCard';
 import './Carousel.css';
 
-function Carousel({movies, show, infiniteLoop}) {
+function Carousel({movies, show}) {
     //Index for tracking movies
     const [currentIndex, setCurrentIndex] = useState(0);
     const [length, setLength] = useState(movies.length);
 
     //Variables for looping and transitions
-    const [isRepeating, setIsRepeating] = useState(infiniteLoop && movies.length > show);
     const [transitionOn, setTransitionOn] = useState(true);
 
     const [touchPosition, setTouchPosition] = useState(null);
@@ -18,16 +17,7 @@ function Carousel({movies, show, infiniteLoop}) {
     */
    useEffect(() => {
         setLength(movies.length);
-        setIsRepeating(infiniteLoop && Object.keys(movies).length > show);
-    }, [movies, infiniteLoop, show]);
-
-    useEffect(() => {
-        if (isRepeating) {
-            if (currentIndex === show || currentIndex === length) {
-                setTransitionOn(true);
-            }
-        }
-    }, [currentIndex, isRepeating, show, length]);
+    }, [movies]);
 
     /**
      * Function that handles the touching of the carousel
@@ -59,43 +49,12 @@ function Carousel({movies, show, infiniteLoop}) {
         setTouchPosition(null);
     }
 
-    /**
-     * Function which handles the transitioning
-     */
-    const handleTransition = () => {
-        if (isRepeating) {
-            if (currentIndex === 0) {
-                setTransitionOn(false);
-                setCurrentIndex(length);
-            } else if (currentIndex === length + show) {
-                setTransitionOn(false);
-                setCurrentIndex(show);
-            }
-        }
-    }
 
-    const renderExtraPrev = () => {
-        let output = [];
-        for (let index = 0; index < show; index++) {
-            output.push(movies[length - 1 - index]);
-        }
-        output.reverse();
-        //return output;
-    }
-
-    const renderExtraNext = () => {
-        let output = [];
-        for (let index = 0; index < show; index++) {
-            output.push(movies[index]);
-        }
-        //return output;
-    }
-    
     /**
      * function that when pressing the right button will display the next 6 movies
      */
     const next = () => {
-        if (isRepeating || currentIndex < (length - show)) {
+        if (currentIndex < (length - show)) {
             setCurrentIndex(prevState => prevState + 1);
         }
     }
@@ -103,7 +62,7 @@ function Carousel({movies, show, infiniteLoop}) {
      * function that when pressing left button will display 6 previous movies
      */
     const prev = () => {
-        if (isRepeating || currentIndex > 0) {
+        if (currentIndex > 0) {
             setCurrentIndex(prevState => prevState - 1);
         }
     }
@@ -112,25 +71,18 @@ function Carousel({movies, show, infiniteLoop}) {
         <section className="carousel-container">
             <article className='carousel-wrapper'>
                 {
-                    (isRepeating || currentIndex > 0) &&
+                    currentIndex > 0 &&
                     <button className='left-arrow' onClick={prev}> &lt; </button>
                 }
                  <div className='carousel-content-wrapper' onTouchStart={handleTouch} onTouchMove={handleTouchSwipe}>
-                     <div className={`carousel-content show-${show}`} style={{ transform: `translateX(-${currentIndex * 100}%)`, transition: !transitionOn ? 'none' : undefined }}
-                        onTransitionEnd={() => handleTransition()}> 
-                        {
-                            (length > show && isRepeating) &&
-                            renderExtraPrev()
-                        }
+                     <div className={`carousel-content show-${show}`} style={{ transform: `translateX(-${currentIndex * (100/ show)}%)`, transition: !transitionOn ? 'none' : undefined }}
+                        > 
                         { movies.map((image,index) => <Fragment key={index}><MovieCard movie={image} /></Fragment>)}
-                        {
-                           (length > show && isRepeating) &&
-                           renderExtraNext()
-                        }
+
                     </div>
                 </div>
                 {
-                    (isRepeating || currentIndex < (length - show)) &&
+                    (currentIndex < (length - show)) &&
                     <button className='right-arrow' onClick={next}> &gt; </button>
                 }
             </article>

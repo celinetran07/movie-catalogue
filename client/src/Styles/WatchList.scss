@@ -1,8 +1,25 @@
+$theme-dark: #121212;
+$theme-aqua: #BFD0CA;
+$theme-light: #fff;
+
+.watchlist-page.theme-dark {
+    background-color: $theme-dark;
+}
+
+.watchlist-page.theme-aqua {
+    background-color: $theme-aqua;
+}
+
+.watchlist-page.theme-light {
+    background-color: $theme-light;
+}
+
 .movie-page {
     padding: 30px 0;
 }
 
-h1, h2 {
+h1,
+h2 {
     color: #c4c4c4;
     padding-bottom: 2%;
 }

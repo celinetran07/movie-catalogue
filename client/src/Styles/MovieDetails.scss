@@ -1,25 +1,86 @@
-$background-color: #ffffff;
-.ovieDetailsPage{
+$theme-dark: #121212;
+$theme-aqua: #BFD0CA;
+$theme-light: #fff;
+$color-dark: #00897B;
+$color-aqua: #A5B2B5;
+$color-light: #00897B;
+
+.movieDetailsPage.theme-dark {
     width: 100%;
     height: 100%;
+    background-color: $theme-dark;
+    padding-top: 10px;
+    padding-bottom: 100px;
 }
-.movieDetails {
+
+.movieDetailsPage.theme-aqua {
+    width: 100%;
+    height: 100%;
+    background-color: $theme-aqua;
+    padding-top: 10px;
+    padding-bottom: 100px;
+}
+
+.movieDetailsPage.theme-light {
+    width: 100%;
+    height: 100%;
+    background-color: $theme-light;
+    padding-top: 10px;
+    padding-bottom: 100px;
+}
+
+.movieDetails.theme-light {
     display: flex;
     width: 100%;
     height: 100%;
     flex-direction: row;
-    justify-content: space-between; 
+    justify-content: space-between;
     margin: 2em;
-  }
+    background-color: $theme-light;
+}
 
-.moviePoster{
+.movieDetails.theme-dark {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 2em;
+    background-color: $theme-dark;
+}
+
+.movieDetails.theme-aqua {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 2em;
+    background-color: $theme-aqua;
+}
+
+.moviePoster.theme-dark {
     order: 1;
     width: 30%;
     height: auto;
     margin-bottom: 2em;
 }
 
-.writtenDetails{
+.moviePoster.theme-aqua {
+    order: 1;
+    width: 30%;
+    height: auto;
+    margin-bottom: 2em;
+}
+
+.moviePoster.theme-light {
+    order: 1;
+    width: 30%;
+    height: auto;
+    margin-bottom: 2em;
+}
+
+.writtenDetails.theme-dark {
     margin-left: 2em;
     margin-right: 6em;
     margin-bottom: 3em;
@@ -29,13 +90,73 @@ $background-color: #ffffff;
     font-size: 17px;
 }
 
-#title{
+.writtenDetails.theme-aqua {
+    margin-left: 2em;
+    margin-right: 6em;
+    margin-bottom: 3em;
+    order: 2;
+    text-align: left;
+    color: black;
+    font-size: 17px;
+
+    p {
+        color: black;
+    }
+
+    h1 {
+        color: black;
+    }
+}
+
+.writtenDetails.theme-light {
+    margin-left: 2em;
+    margin-right: 6em;
+    margin-bottom: 3em;
+    order: 2;
+    text-align: left;
+    color: black;
+    font-size: 17px;
+
+    p {
+        color: black;
+    }
+
+    h1 {
+        color: black;
+    }
+}
+
+#title {
     text-align: center;
     font-size: 30px;
 }
 
-.addwatchlist-button{
-    background-color: #00897B;
+.addwatchlist-button.theme-dark {
+    background-color: $color-dark;
+    color: white;
+    border-radius: 6px;
+    border-color: white;
+    border-width: 2px;
+    width: 10em;
+    height: 2em;
+    position: center;
+    margin-top: 2em;
+}
+
+.addwatchlist-button.theme-aqua {
+    background-color: $color-aqua;
+    color: white;
+    border-radius: 6px;
+    border-color: white;
+    border-width: 2px;
+    width: 10em;
+    height: 2em;
+    position: center;
+    margin-top: 2em;
+}
+
+.addwatchlist-button.theme-light {
+    background-color: $color-light;
     color: white;
     border-radius: 6px;
     border-color: white;
@@ -47,5 +168,9 @@ $background-color: #ffffff;
 }
 
 .addwatchlist-button:hover {
-    background-color: #FF4C29
-  }
+    background-color: #FF4C29;
+}
+
+.addwatchlist-button.theme-aqua:hover {
+    background-color: #F5B19C;
+}

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router";
-import { useTranslation} from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { Rating } from 'react-simple-star-rating'
 import "../Styles/MovieDetails.scss";
 
@@ -9,7 +9,7 @@ import "../Styles/MovieDetails.scss";
  * @returns React MovieDetails Component
  * @author Amina Turdalieva
  */
-function MovieDetails() {
+function MovieDetails(props) {
   const { t } = useTranslation();
 
   const [movieDetails, setMovieDetails] = useState([]);
@@ -22,13 +22,13 @@ function MovieDetails() {
   const movieId = location.state?.id;
 
   useEffect(() => {
-    document.title = "Movie Details"; 
-    }, []);
-    
+    document.title = "Movie Details";
+  }, []);
+
   // Populated the movie details
-  useEffect(() => {data()},);
-  const data = async() => {
-    const response = await fetch("./movies/details/"+movieId);
+  useEffect(() => { data() },);
+  const data = async () => {
+    const response = await fetch("./movies/details/" + movieId);
     let data = await response.json();
     // Created a comma-separated list of genres.
     data[0].genre = data[0].genre.join(', ');
@@ -36,15 +36,15 @@ function MovieDetails() {
   };
 
   // Populates the user's ratings
-  useEffect(() => {ratings()},);
-  const ratings = async() => {
-    const response = await fetch("./rating/ratings/"+movieId);
+  useEffect(() => { ratings() },);
+  const ratings = async () => {
+    const response = await fetch("./rating/ratings/" + movieId);
     let data = await response.json();
     // if no ratings have been posted yet, it will display "No user's ratings yet", if there are ratings, the average will be displayed
-    if (data[0] === undefined){    
-      setMovieRatings({_id: movieId, avgRating: t('description.noRatings')})
+    if (data[0] === undefined) {
+      setMovieRatings({ _id: movieId, avgRating: t('description.noRatings') })
     }
-    else{
+    else {
       setMovieRatings(data[0])
     };
   };
@@ -76,21 +76,21 @@ function MovieDetails() {
    */
   function addToWatchList(id) {
     try {
-    fetch(`./watchlist/watchlist/${userID}`, {
-      method: 'POST',
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        objectID: id
-      })
-    }).then(() => console.log('Added successfully'))
-       .then((data()));
-     } catch (error) {
-       console.error(error);
-     }
-    
+      fetch(`./watchlist/watchlist/${userID}`, {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          objectID: id
+        })
+      }).then(() => console.log('Added successfully'))
+        .then((data()));
+    } catch (error) {
+      console.error(error);
+    }
+
   }
 
   // Will send the new rating to the db
@@ -104,21 +104,21 @@ function MovieDetails() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ "rating": rate })
     };
-    fetch('./rating/sendRating/'+movieId, requestOptions)
+    fetch('./rating/sendRating/' + movieId, requestOptions)
       .then(response => response.json())
       .then(data => console.log(data))
       .catch(error => {
         this.setState({ errorMessage: error.toString() });
         console.error('An error occured while sending the new rating', error);
-    });
+      });
   }
 
 
-return (
-    <section className="movieDetailsPage">
-      <section className="movieDetails">
-        <img className="moviePoster" src={movieDetails.imageUrl} alt="movie poster"/>
-        <section className="writtenDetails">
+  return (
+    <section className={`movieDetailsPage ${props.colorTheme}`}>
+      <section className={`movieDetails ${props.colorTheme}`}>
+        <img className={`moviePoster ${props.colorTheme}`} src={movieDetails.imageUrl} alt="movie poster" />
+        <section className={`writtenDetails ${props.colorTheme}`}>
           <h1 id='title'> {t('description.title')}: {movieDetails.title}</h1>
           <p> <b> {t('description.release')}: </b> {movieDetails.release_date}</p>
           <p> <b> {t('description.overview')}:</b> {movieDetails.overview}</p>
@@ -135,8 +135,8 @@ return (
             fillColor='orange'
             emptyColor='white'
           />
-          <br/>
-          {isLogged === true ? (<button className='addwatchlist-button' onClick={(e) => { addToWatchList(movieDetails._id)}} aria-label={`Add ${movieDetails.title} to watchlist`}>{t('description.addToWatchlist')}</button>) : ("")}
+          <br />
+          {isLogged === true ? (<button className={`addwatchlist-button ${props.colorTheme}`} onClick={(e) => { addToWatchList(movieDetails._id) }} aria-label={`Add ${movieDetails.title} to watchlist`}>{t('description.addToWatchlist')}</button>) : ("")}
         </section>
       </section>
     </section>

@@ -1,7 +1,22 @@
-$background-color: #121212;
-.Nav-bar{
+$theme-dark: #121212;
+$theme-aqua: #BFD0CA;
+$theme-light: #fff;
+
+.Nav-bar {
     position: top;
-}    
-body{
+}
+
+.content.theme-dark {
     height: auto;
-}   
+    background-color: $theme-dark;
+}
+
+.content.theme-aqua {
+    height: auto;
+    background-color: $theme-aqua;
+}
+
+.content.theme-light {
+    height: auto;
+    background-color: $theme-light;
+}
