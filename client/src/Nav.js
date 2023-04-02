@@ -32,7 +32,7 @@ function Nav(props) {
    * @author Harout Dabbaghian
    */
 
-  function CallBack(childData) {
+  function callBack(childData) {
     setUserEmail(childData)
   }
 
@@ -67,7 +67,7 @@ function Nav(props) {
           <Translation color={colorTheme} />
         </div>
         <div className='PopupLogIn'>
-          <PopupLogIn handleCallback={() => CallBack} color={colorTheme} />
+          <PopupLogIn handleCallback={callBack} color={colorTheme} />
           <div id='popup-root'> </div>
         </div>
         <div className='Search'>
