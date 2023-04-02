@@ -27,7 +27,7 @@ function App() {
           <Route path="/results" element={<SearchResults />} />
           <Route path="/watchlist" element={<WatchList />} />
           <Route path="/filter" element={<FilterResults />} />
-          <Route path="/sort" element={<MovieSortedResults/>} />
+          <Route path="/sort" element={<MovieSortedResults />} />
         </Routes>
       </div>
     </>

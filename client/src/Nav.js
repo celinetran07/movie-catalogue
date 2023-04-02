@@ -1,7 +1,7 @@
 import SearchBar from './components/SearchBar';
 import Burger from './Burger';
 import './Styles/Nav.scss';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
 import PopupLogIn from './PopupLogIn';
@@ -12,6 +12,19 @@ function Nav() {
   const { t } = useTranslation();
   const [userEmail, setUserEmail] = useState('');
   const [isLogged, setIsLog] = useState();
+
+  const [colorTheme, setColorTheme] = useState('theme-dark');
+  useEffect(() => {
+    const currentTheme = localStorage.getItem('theme-color');
+    if (currentTheme) {
+      setColorTheme(currentTheme);
+    }
+  }, []);
+
+  const handleClick = (theme) => {
+    setColorTheme(theme);
+    localStorage.setItem('theme-color', theme);
+  }
 
   /**
    * @param {*} childData
@@ -28,7 +41,7 @@ function Nav() {
    * function that checks if the user is logged in or not and sets the state of isLogged accordingly
    * @author Harout Dabbaghian
    */
-  
+
   (async () => {
     const response = await fetch('./google/protected/');
     if (response.status === 200)
@@ -37,20 +50,25 @@ function Nav() {
 
 
   return (
-    <nav className='Nav' id='outer-container'>
-      <Burger pageWrapId={'page-wrap'} outerContainerId={'outer-container'} />
-      <div id='page-wrap'>
+    <nav className={`Nav ${colorTheme}`} id='outer-container'>
+      <Burger pageWrapId={'page-wrap'} outerContainerId={'outer-container'} color={colorTheme} />
+      <div className='theme-options'>
+        <div id='theme-dark' onClick={() => handleClick('theme-dark')} className={`${colorTheme === 'theme-dark' ? 'active' : ''}`} />
+        <div id='theme-aqua' onClick={() => handleClick('theme-aqua')} className={`${colorTheme === 'theme-aqua' ? 'active' : ''}`} />
+        <div id='theme-light' onClick={() => handleClick('theme-light')} className={`${colorTheme === 'theme-light' ? 'active' : ''}`} />
+      </div>
+      <div id='page-wrap' className='content-box'>
         <div className="Translation">
-          <Translation/>
+          <Translation color={colorTheme} />
         </div>
         <div className='PopupLogIn'>
-          <PopupLogIn handleCallback={() =>CallBack} />
+          <PopupLogIn handleCallback={() => CallBack} color={colorTheme} />
           <div id='popup-root'> </div>
         </div>
         <div className='Search'>
-          <SearchBar />
+          <SearchBar color={colorTheme} />
         </div>
-       <div className="navbar-container">
+        <div className="navbar-container">
           <div className="navbar">
             <ul className="navbar-menu" id="navbar">
               <li><Link to="/">{t('description.home')}</Link></li>

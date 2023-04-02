@@ -80,9 +80,9 @@ function PopupLogIn(props) {
       )}
     >
       {(close) => (
-        <div>
+        <div className={`my-popup-content ${props.color}`}>
           <div>{props.handleCallback(userEmail)}</div>
-          <div className="logIn">
+          <div >
             <h2>Welcome {username ? username : 'Anonymous'}</h2>
             {!username && (
               <GoogleLogin

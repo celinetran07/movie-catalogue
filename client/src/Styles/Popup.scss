@@ -1,38 +1,65 @@
-.popup-content {
+$color-dark: #00897B;
+$color-aqua: #A5B2B5;
+$color-light: #00897B;
+
+h2 {
+  color: black;
+}
+
+.my-popup-content.theme-dark {
   margin: auto;
-  background: #00897B;
-  width: 50%;
+  background: $color-dark;
+  width: 60%;
   padding: 5px;
   border-radius: 35px;
 }
+
+.my-popup-content.theme-aqua {
+  margin: auto;
+  background: $color-aqua;
+  width: 60%;
+  padding: 5px;
+  border-radius: 35px;
+}
+
+.my-popup-content.theme-light {
+  margin: auto;
+  background: $color-light;
+  width: 60%;
+  padding: 5px;
+  border-radius: 35px;
+}
+
 .popup-arrow {
   color: #00897B;
 }
-[role='tooltip'].popup-content {
-  width: 200px;
+
+[role='tooltip'].my-popup-content {
+  width: 300px;
   box-shadow: rgba(0, 0, 0, 0.16) 0px 0px 3px;
 }
 
 .popup-overlay {
   background: rgba(0, 0, 0, 0.5);
 }
+
 [data-popup='tooltip'].popup-overlay {
   background: transparent;
 }
 
-.logIn-icon{
+.logIn-icon {
   background-color: transparent;
   outline: none;
   text-decoration: none;
-  display:block;
-  border:none;
+  display: block;
+  border: none;
   position: relative;
   top: .7em;
   left: 30px;
   font-size: 1.5em;
 }
 
-.logOutButton{
+.logOutButton {
   background-color: transparent;
   outline: none;
   color: #fff;

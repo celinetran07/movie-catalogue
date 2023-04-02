@@ -1,11 +1,10 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import Carousel from './Carousel';
+import './Styles/MainPage.scss';
 
 
 
 function MainPage() {
-  
-
   const [allMovies, setAllMovies] = useState([]);
 
   const fetchMovies = async () => {
@@ -17,7 +16,7 @@ function MainPage() {
       console.error(error);
     }
   };
-  
+
   useEffect(() => {
     document.title = "MovyBox";
     fetchMovies();
@@ -39,11 +38,11 @@ function MainPage() {
   }, [allMovies]);
 
   return (
-    <article className="content">
-      <main className="carousel-holder">      
+    <article className={`content `}>
+      <main className="carousel-holder">
         {carouselArray.map((movieArray, index) => (
           <Fragment key={index}>
-            <Carousel movies={movieArray} show={6}/>
+            <Carousel movies={movieArray} show={6} />
           </Fragment>
         ))}
       </main>

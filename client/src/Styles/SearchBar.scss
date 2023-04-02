@@ -1,22 +1,62 @@
-$primary-alternative: #00897B;
+$color-dark: #00897B;
+$color-aqua: #A5B2B5;
+$color-light: #00897B;
+
 .search_result {
     text-align: center;
 }
-.search_input{
-width: 25%;
-position:relative;
-background: $primary-alternative;
-border-radius: 35px;
-border:none;
+
+.search_input.theme-dark {
+    width: 25%;
+    position: relative;
+    background: $color-dark;
+    border-radius: 35px;
+    border: none;
 }
-::placeholder{
-    color:black;
+
+.search_input.theme-aqua {
+    width: 25%;
+    position: relative;
+    background: $color-aqua;
+    border-radius: 35px;
+    border: none;
 }
-.search_button{
-width: 5%;
-height: 50%;
-background: $primary-alternative;
-border-radius: 35px;
-border: none;
-position:relative;
+
+.search_input.theme-light {
+    width: 25%;
+    position: relative;
+    background: $color-light;
+    border-radius: 35px;
+    border: none;
+}
+
+::placeholder {
+    color: black;
+}
+
+.search_button.theme-dark {
+    width: 5%;
+    height: 50%;
+    background: $color-dark;
+    border-radius: 35px;
+    border: none;
+    position: relative;
+}
+
+.search_button.theme-aqua {
+    width: 5%;
+    height: 50%;
+    background: $color-aqua;
+    border-radius: 35px;
+    border: none;
+    position: relative;
+}
+
+.search_button.theme-light {
+    width: 5%;
+    height: 50%;
+    background: $color-light;
+    border-radius: 35px;
+    border: none;
+    position: relative;
 }
