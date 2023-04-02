@@ -1,6 +1,6 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import Carousel from './Carousel';
-import './Styles/MainPage.scss';
+import '../Styles/MainPage.scss';
 
 
 

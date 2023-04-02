@@ -1,8 +1,8 @@
 import { useState, useEffect, Fragment } from 'react';
 import MovieCard from './MovieCard';
-import './Carousel.css';
+import '../Styles/Carousel.scss';
 
-function Carousel({movies, show}) {
+function Carousel({ movies, show }) {
     //Index for tracking movies
     const [currentIndex, setCurrentIndex] = useState(0);
     const [length, setLength] = useState(movies.length);
@@ -15,7 +15,7 @@ function Carousel({movies, show}) {
     /**
     * Setting the length to be the length of the array of the movies
     */
-   useEffect(() => {
+    useEffect(() => {
         setLength(movies.length);
     }, [movies]);
 
@@ -74,10 +74,10 @@ function Carousel({movies, show}) {
                     currentIndex > 0 &&
                     <button className='left-arrow' onClick={prev}> &lt; </button>
                 }
-                 <div className='carousel-content-wrapper' onTouchStart={handleTouch} onTouchMove={handleTouchSwipe}>
-                     <div className={`carousel-content show-${show}`} style={{ transform: `translateX(-${currentIndex * (100/ show)}%)`, transition: !transitionOn ? 'none' : undefined }}
-                        > 
-                        { movies.map((image,index) => <Fragment key={index}><MovieCard movie={image} /></Fragment>)}
+                <div className='carousel-content-wrapper' onTouchStart={handleTouch} onTouchMove={handleTouchSwipe}>
+                    <div className={`carousel-content show-${show}`} style={{ transform: `translateX(-${currentIndex * (100 / show)}%)`, transition: !transitionOn ? 'none' : undefined }}
+                    >
+                        {movies.map((image, index) => <Fragment key={index}><MovieCard movie={image} /></Fragment>)}
 
                     </div>
                 </div>

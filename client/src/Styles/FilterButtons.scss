@@ -16,12 +16,16 @@
     text-align: center;
 }
 
+.menu-buttons:hover {
+    color: #6aa1d1;
+}
+
 * {
     -ms-overflow-style: none;
 }
 
 .filter-container button:hover {
-    color: #808080;
+    color: #6aa1d1;
 }
 
 ::-webkit-scrollbar {

@@ -1,7 +1,7 @@
 import { useLocation } from "react-router";
 import "../Styles/Results.scss";
 import React, { useEffect } from "react";
-import MovieCard from "../MovieCard";
+import MovieCard from "./MovieCard";
 import { useTranslation } from 'react-i18next';
 
 /**

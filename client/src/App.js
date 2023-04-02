@@ -1,12 +1,12 @@
 import "./App.css";
-import MainPage from "./MainPage";
+import MainPage from "./components/MainPage";
 import WatchList from "./components/WatchList";
 import MovieDetails from "./components/MovieDetails.js";
 import SearchResults from "./components/SearchResults.js";
 import FilterResults from "./components/FilterResults.js";
 import MovieSortedResults from "./components/MovieSortedResults";
 import { Route, Routes } from "react-router-dom";
-import Nav from "./Nav.js";
+import Nav from "./components/Nav.js";
 import { useState } from 'react';
 
 
