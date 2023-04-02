@@ -5,6 +5,8 @@ import "./MovieCard.css";
 import { Link } from "react-router-dom";
 
 function MovieCard({ movie }) {
+  // Use smaller image for the card images.
+  const imageWidth = "w154"
   const dropdownRef = useRef(null);
   const [, setMovieDropDown] = useState(false);
   const closeHoverMenu = () => {
@@ -19,7 +21,7 @@ function MovieCard({ movie }) {
 
   // Options for the Intersection Observer.
   let options = {
-    rootMargin: "150px 0px 150px 0px",
+    rootMargin: "50px 0px 50px 0px",
   };
 
   // Callback that is used when a movie card comes into view.
@@ -47,7 +49,7 @@ function MovieCard({ movie }) {
         {/* {isMovieDropDown &&<DetailsHover movieInfo={movie}/>} */}
         <Link to="/details" state={{ id: movie._id, }}>
           <img
-            src={isVisible ? movie.imageUrl : placeholder}
+            src={isVisible ? movie.imageUrl.replace("original", imageWidth) : placeholder}
             alt="movie poster"
             onMouseOver={() => setMovieDropDown(true)}
             ref={cardRef}
