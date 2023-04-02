@@ -5,7 +5,6 @@ import './Styles/MainPage.scss';
 
 
 function MainPage(props) {
-  console.log(props);
   const [allMovies, setAllMovies] = useState([]);
   const fetchMovies = async () => {
     try {
