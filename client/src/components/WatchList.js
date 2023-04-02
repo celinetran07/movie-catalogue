@@ -21,7 +21,7 @@ function WatchList() {
   useEffect(() => {
     document.title = t('description.watchlist');
     data();
-  });
+  }, []);
 
   const data = async () => {
     try {

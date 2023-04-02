@@ -44,7 +44,7 @@ function Nav() {
           <Translation/>
         </div>
         <div className='PopupLogIn'>
-          <PopupLogIn handleCallback={() =>CallBack} />
+          <PopupLogIn handleCallback={CallBack} />
           <div id='popup-root'> </div>
         </div>
         <div className='Search'>
