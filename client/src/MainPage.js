@@ -4,9 +4,9 @@ import './Styles/MainPage.scss';
 
 
 
-function MainPage() {
+function MainPage(props) {
+  console.log(props);
   const [allMovies, setAllMovies] = useState([]);
-
   const fetchMovies = async () => {
     try {
       const response = await fetch('./movies');
@@ -38,7 +38,7 @@ function MainPage() {
   }, [allMovies]);
 
   return (
-    <article className={`content `}>
+    <article className={`content ${props.colorTheme}`}>
       <main className="carousel-holder">
         {carouselArray.map((movieArray, index) => (
           <Fragment key={index}>

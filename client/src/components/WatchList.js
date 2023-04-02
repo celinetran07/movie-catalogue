@@ -11,7 +11,7 @@ import { useLocation } from 'react-router-dom';
  * @returns React App Component containing the search form and a submit button.
  * @author Celine Tran, Harout Dabbaghian
  */
-function WatchList() {
+function WatchList(props) {
   const [output, setOutput] = useState([]);
   const { t } = useTranslation();
   const email = useLocation()
@@ -33,26 +33,26 @@ function WatchList() {
     }
   };
 
- async function removeMovie(e, image) {
-  try {
-   fetch(`./watchlist/watchlist/${userID}`, {
-     method: 'DELETE',
-     headers: {
-       'Accept': 'application/json',
-       'Content-Type': 'application/json',
-     },
-     body: JSON.stringify({
-       objectID: image._id
-     })
-   }).then(() => console.log('Delete successful'))
-      .then((data()));
+  async function removeMovie(e, image) {
+    try {
+      fetch(`./watchlist/watchlist/${userID}`, {
+        method: 'DELETE',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          objectID: image._id
+        })
+      }).then(() => console.log('Delete successful'))
+        .then((data()));
     } catch (error) {
       console.error(error);
     }
   };
 
   return (
-    <article className="watchlist-page">
+    <article className={`watchlist-page ${props.colorTheme}`}>
       <header className="header">
         <h1>{t('description.myWatchList')}</h1>
       </header>
@@ -81,6 +81,6 @@ function WatchList() {
       </main>
     </article>
   );
-        }
-  
+}
+
 export default WatchList;

@@ -6,7 +6,8 @@ import SearchResults from "./components/SearchResults.js";
 import FilterResults from "./components/FilterResults.js";
 import MovieSortedResults from "./components/MovieSortedResults";
 import { Route, Routes } from "react-router-dom";
-import Nav from './Nav';
+import Nav from "./Nav.js";
+import { useState } from 'react';
 
 
 /**
@@ -15,19 +16,23 @@ import Nav from './Nav';
  * @author Amina Turdalieva, Celine Tran
  */
 function App() {
+  const [color, setColor] = useState('');
+  function CallBacks(colorTheme) {
+    setColor(colorTheme);
+  }
   return (
     <>
       <div className="App">
         <header className="Nav-bar">
-          <Nav />
+          <Nav handleCallbacks={CallBacks} />
         </header>
         <Routes>
-          <Route exact path="/" element={<MainPage />} />
-          <Route path="/details" element={<MovieDetails />} />
-          <Route path="/results" element={<SearchResults />} />
-          <Route path="/watchlist" element={<WatchList />} />
-          <Route path="/filter" element={<FilterResults />} />
-          <Route path="/sort" element={<MovieSortedResults />} />
+          <Route exact path="/" element={<MainPage colorTheme={color} />} />
+          <Route path="/details" element={<MovieDetails colorTheme={color} />} />
+          <Route path="/results" element={<SearchResults colorTheme={color} />} />
+          <Route path="/watchlist" element={<WatchList colorTheme={color} />} />
+          <Route path="/filter" element={<FilterResults colorTheme={color} />} />
+          <Route path="/sort" element={<MovieSortedResults colorTheme={color} />} />
         </Routes>
       </div>
     </>

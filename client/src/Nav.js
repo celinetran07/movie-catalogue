@@ -8,7 +8,7 @@ import PopupLogIn from './PopupLogIn';
 import Translation from './components/Translation';
 
 
-function Nav() {
+function Nav(props) {
   const { t } = useTranslation();
   const [userEmail, setUserEmail] = useState('');
   const [isLogged, setIsLog] = useState();
@@ -36,6 +36,10 @@ function Nav() {
     setUserEmail(childData)
   }
 
+  function handleCallbacks(colorTheme) {
+    setColorTheme(colorTheme);
+  }
+
   /**
    * 
    * function that checks if the user is logged in or not and sets the state of isLogged accordingly
@@ -51,6 +55,7 @@ function Nav() {
 
   return (
     <nav className={`Nav ${colorTheme}`} id='outer-container'>
+      <div> {props.handleCallbacks(colorTheme)}</div>
       <Burger pageWrapId={'page-wrap'} outerContainerId={'outer-container'} color={colorTheme} />
       <div className='theme-options'>
         <div id='theme-dark' onClick={() => handleClick('theme-dark')} className={`${colorTheme === 'theme-dark' ? 'active' : ''}`} />
