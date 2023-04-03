@@ -23,13 +23,5 @@
 - CSS not done yet
 
 ## Java Database Tool
-### Java Tool Prerequisites
-- Built using Java 18.0.1
-
-### Java Application Features
-- CLI
-- Select a file that can be uploaded to the database
-- Only upload movies that are not already in the database (currently based off of `imageUrl` field)
-- Paginated display of movies in Database and local movies (if a file has been selected)
-- Ability to insert movies into the database from a local CSV file
+- Check the following [README](./java/README.md)
 
