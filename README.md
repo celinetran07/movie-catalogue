@@ -6,7 +6,7 @@
 - Amina Turdalieva
 - Céline Tran
 
-## Sprint 1
+# Sprint 1
 ## Main Web Application
 ### Main Application Features
 - Display all movies
@@ -25,3 +25,50 @@
 ## Java Database Tool
 - Check the following [README](./java/README.md)
 
+# Sprint 2
+## Frontend
+- Google-Auth setup on client-side
+
+## Backend
+- GitLab pipeline deploys to different environments based on branch name
+- Server and Client node modules are cached during build
+- Client now proxies to Server for faster development
+
+### DB
+- Integrated Redis DB on server-side for faster data retrieval and improved performance
+
+### Google Auth
+- Modularized Google-Auth process on server-side for improved maintainability and code reuse
+- Added new routes for Google on server-side, defining endpoints and HTTP methods for Google-related requests
+- Overall enhancements to application functionality and performance, improving user experience
+
+### Dynamic translation
+- Conducted an investigation into the Translation API and created a prototype for it.
+
+# Sprint 3
+## Main Web Application
+- Accessability recommendation document
+- Static translation in four languages:
+    - English
+    - Russian
+    - Armenian
+    - French
+- Styling and theme switching
+- User-specific Watch-list
+- Ability to Rate movies
+- Sign-in with Google
+- Fix Carousel having unexpected behaviour
+
+## Backend
+- Improve performance by using:
+    - Intersection Observer
+    - Fetch lower size images from [TMDB API](https://developers.themoviedb.org/3/getting-started/introduction)
+- Watchlist API Routes
+- Rating API Routes
+- Genre API Route
+- Refactoring of file-structure to improve readability
+
+## Java Database Tool
+- JUnit Tests
+- Refactoring of some methods
+- Small fixes for pagination
