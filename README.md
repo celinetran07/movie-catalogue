@@ -29,6 +29,12 @@
 ## Frontend
 - Google-Auth setup on client-side
 
+# Sprint 2
+
+## Frontend
+- Google-Auth setup on client-side
+
+
 ## Backend
 - GitLab pipeline deploys to different environments based on branch name
 - Server and Client node modules are cached during build
@@ -45,30 +51,4 @@
 ### Dynamic translation
 - Conducted an investigation into the Translation API and created a prototype for it.
 
-# Sprint 3
-## Main Web Application
-- Accessability recommendation document
-- Static translation in four languages:
-    - English
-    - Russian
-    - Armenian
-    - French
-- Styling and theme switching
-- User-specific Watch-list
-- Ability to Rate movies
-- Sign-in with Google
-- Fix Carousel having unexpected behaviour
 
-## Backend
-- Improve performance by using:
-    - Intersection Observer
-    - Fetch lower size images from [TMDB API](https://developers.themoviedb.org/3/getting-started/introduction)
-- Watchlist API Routes
-- Rating API Routes
-- Genre API Route
-- Refactoring of file-structure to improve readability
-
-## Java Database Tool
-- JUnit Tests
-- Refactoring of some methods
-- Small fixes for pagination
