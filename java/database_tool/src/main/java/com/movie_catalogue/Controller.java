@@ -62,14 +62,16 @@ public class Controller {
         int index = 1;
         String userResponse;
         do {
-            System.out.println(printPagination(index, MOVIE_AMNT, local));
+            System.out.println(printPagination(index, MOVIE_AMNT, local));       
+            System.out.println("Enter the page number or press 'q' to exit.");
             userResponse = reader.nextLine();
-            try {
-                index = Integer.parseInt(userResponse);
-            } catch(NumberFormatException e) {
-                System.out.println("Invalid entry: "+ userResponse +"\n");
+            if (!userResponse.equals("q")) {
+                try {
+                    index = Integer.parseInt(userResponse);
+                } catch(NumberFormatException e) {
+                    System.out.println("Invalid entry: "+ userResponse +"\n");
+                }
             }
-            System.out.println("Press 'q' to exit.");
         } while(!userResponse.equals("q"));
     }
 
@@ -159,7 +161,7 @@ public class Controller {
         } else
             movies = getDbMovies();
         
-        if (pageIndex == 0)
+        if (pageIndex < 1)
             pageIndex = 1;
         if (pageIndex * MOVIE_AMNT > movies.size())
             pageIndex = (int) Math.ceil(movies.size() / (double) MOVIE_AMNT);
