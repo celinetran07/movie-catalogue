@@ -7,7 +7,13 @@ import { useTranslation } from 'react-i18next';
 import PopupLogIn from './PopupLogIn';
 import Translation from './Translation';
 
-
+/**
+ * Nav bar component which holds theme switcher, log in, 
+ * burger menu, search bar and home + watchlist buttons
+ * @param {*} props 
+ * @returns 
+ * @author Mate & Celine
+ */
 function Nav(props) {
   const { t } = useTranslation();
   const [userEmail, setUserEmail] = useState('');

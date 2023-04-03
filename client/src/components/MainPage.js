@@ -3,7 +3,13 @@ import Carousel from './Carousel';
 import '../Styles/MainPage.scss';
 
 
-
+/**
+ * Displays all the carousels and performs the fetch that passes the props of the movies to the
+ * carousel
+ * @param {*} props 
+ * @returns 
+ * @author Mate
+ */
 function MainPage(props) {
   const [allMovies, setAllMovies] = useState([]);
   const fetchMovies = async () => {

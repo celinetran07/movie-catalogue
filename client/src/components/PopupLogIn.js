@@ -7,7 +7,8 @@ import { useTranslation, Trans } from 'react-i18next';
 import '../Styles/Popup.scss';
 
 /**
- * A popup that contains a login form
+ * A popup that contains a login form, all google functions done by Harout
+ * @author Mate, Harout
  */
 function PopupLogIn(props) {
   // Initialize state variables
