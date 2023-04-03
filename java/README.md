@@ -2,6 +2,7 @@
 ### Java Tool Prerequisites
 - Built using Java 18.0.1
 - IDE that supports running Java code
+- Maven
 
 ### Java Application Features
 - CLI
@@ -29,5 +30,8 @@
     - `JAVA_DB`: The name of the MongoDB that will hold the movies
     - `JAVA_COL`: The name of the MongoDB collection that will hold the movies
     - `ATLAS_URI`: Your connection URI from MongoDB Atlas
-3. Launch the application.
-4. The CLI menu will guide you for the rest.
+3. Run Maven lifecycle methods:
+    - clean
+    - package
+4. Launch the application.
+5. The CLI menu will guide you for the rest.
