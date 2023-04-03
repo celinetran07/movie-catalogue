@@ -2,6 +2,12 @@ import { useState, useEffect, Fragment } from 'react';
 import MovieCard from './MovieCard';
 import '../Styles/Carousel.scss';
 
+/**
+ * This is a function which allows to put all the movies into a carousel for it to be displayed
+ * @param {*} param0 
+ * @returns 
+ * @author Mate
+ */
 function Carousel({ movies, show }) {
     //Index for tracking movies
     const [currentIndex, setCurrentIndex] = useState(0);

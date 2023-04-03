@@ -138,9 +138,11 @@ $color-light: #00897B;
     border-color: white;
     border-width: 2px;
     width: 10em;
-    height: 2em;
+    height: 3em;
     position: center;
     margin-top: 2em;
+    text-size-adjust: auto;
+    word-wrap: break-word;
 }
 
 .addwatchlist-button.theme-aqua {
@@ -150,9 +152,11 @@ $color-light: #00897B;
     border-color: white;
     border-width: 2px;
     width: 10em;
-    height: 2em;
+    height: 3em;
     position: center;
     margin-top: 2em;
+    text-size-adjust: auto;
+    word-wrap: break-word;
 }
 
 .addwatchlist-button.theme-light {
@@ -162,9 +166,11 @@ $color-light: #00897B;
     border-color: white;
     border-width: 2px;
     width: 10em;
-    height: 2em;
+    height: 3em;
     position: center;
     margin-top: 2em;
+    text-size-adjust: auto;
+    word-wrap: break-word;
 }
 
 .addwatchlist-button:hover {

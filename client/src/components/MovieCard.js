@@ -2,7 +2,12 @@ import { useState, useRef, useEffect } from "react";
 import placeholder from "../images/poster-placeholder.webp";
 import "../Styles/MovieCard.scss";
 import { Link } from "react-router-dom";
-
+/**
+ * Displays the movies in a movie card which gets put in the carousel
+ * @param {*} param0 
+ * @returns 
+ * @author Mate
+ */
 function MovieCard({ movie }) {
   // Use smaller image for the card images.
   const imageWidth = "w154";
