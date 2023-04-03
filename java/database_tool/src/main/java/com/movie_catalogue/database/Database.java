@@ -80,6 +80,11 @@ public class Database {
         }
     }
 
+    /**
+     * Remove a single movie based on title.
+     * 
+     * @param String title of the movie that will be removed.
+     */
     public void remove(String title) {
         // Try resource helps with cleanup after the resource is done being used.
         try (MongoClient mongoClient = MongoClients.create(env.getAtlasUri())) {
@@ -103,7 +108,6 @@ public class Database {
         try (MongoClient mongoClient = MongoClients.create(env.getAtlasUri())) {
             MongoDatabase db = mongoClient.getDatabase(this.databaseName).withCodecRegistry(pojoCodecRegistry);
             MongoCollection<Movie> collection = db.getCollection(this.collectionName, Movie.class);
-
             // Create the list that will be populated.
             List<Movie> dbMovies = new ArrayList<>();
             collection.find().into(dbMovies);

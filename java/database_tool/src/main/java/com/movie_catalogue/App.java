@@ -3,8 +3,9 @@ package com.movie_catalogue;
 import java.util.Scanner;
 
 /**
- * Hello world!
+ * Main application class. Handles user input into CLI.
  *
+ * @author Mathieu Laramée Pelosse
  */
 public class App {
     private static Controller controller = new Controller();
@@ -15,6 +16,7 @@ public class App {
         String response;
 
         System.out.println("\nWelcome to the Movie Upload Tool:");
+        // Action loop.
         do {
             System.out.println("[ 1 ] Select file to read movies from");
             System.out.println("[ 2 ] Display movies from database");
@@ -28,6 +30,7 @@ public class App {
             System.out.println(response);
         } while (!userInput.equals("exit"));
 
+        // Clean-up.
         reader.close();
     }
 
