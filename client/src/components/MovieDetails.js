@@ -26,7 +26,7 @@ function MovieDetails(props) {
   }, []);
 
   // Populated the movie details
-  useEffect(() => { data() },);
+  useEffect(() => { data() }, [movieId]);
   const data = async () => {
     const response = await fetch("./movies/details/" + movieId);
     let data = await response.json();
@@ -36,7 +36,7 @@ function MovieDetails(props) {
   };
 
   // Populates the user's ratings
-  useEffect(() => { ratings() },);
+  useEffect(() => { ratings() }, [movieId]);
   const ratings = async () => {
     const response = await fetch("./rating/ratings/" + movieId);
     let data = await response.json();
